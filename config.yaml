@@ -9,7 +9,8 @@ constants:                                  # FanGraphs Guts "wOBA and FIP Const
   2025: {lg_woba: 0.313055, woba_scale: 1.23167, wBB: 0.691497, wHBP: 0.722289}
   2026: {lg_woba: 0.316424, woba_scale: 1.23784, wBB: 0.698223, wHBP: 0.729169}
 bat_speed_split: median                     # median | terciles | sd
-min_batter_swings: 100                      # batters with fewer swings use the league median as their reference
+missing_bat_speed: drop                     # drop | controlled  (swings with no bat_speed)
+min_batter_swings: 100                     # batters with fewer swings use the league median as their reference
 shrink_k: 50                                # pseudo-count for shrinking small cells (see 4.3)
 platoon: all                                # all | same | opposite
 game_state: all                             # all | normal | late_close  (§4.8 robustness)
