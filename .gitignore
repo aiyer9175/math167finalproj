@@ -5,3 +5,4 @@ __pycache__/
 # raw/interim Statcast pulls: large, and MLB data shouldn't be redistributed
 data/
 .cache/
+logs/

@@ -1,0 +1,17 @@
+seasons: {estimate: 2025, check: 2025}     # robustness: estimate 2024 -> check 2025; 2026 as an extra check season
+pull_seasons: [2024, 2025, 2026]
+dates:
+  2024: ["2024-03-28", "2024-09-30"]        # excludes Seoul Series (3/20-21); see DECISIONS.md
+  2025: ["2025-03-27", "2025-09-28"]        # excludes Tokyo Series (3/18-19)
+  2026: ["2026-03-25", "2026-09-27"]
+constants:                                  # FILL FROM FANGRAPHS GUTS; code must fail if null
+  2024: {lg_woba: null, woba_scale: null, wBB: null, wHBP: null}
+  2025: {lg_woba: null, woba_scale: null, wBB: null, wHBP: null}
+  2026: {lg_woba: null, woba_scale: null, wBB: null, wHBP: null}
+bat_speed_split: median                     # median | terciles | sd
+min_batter_swings: 100                      # batters with fewer swings use the league median as their reference
+shrink_k: 50                                # pseudo-count for shrinking small cells (see 4.3)
+platoon: all                                # all | same | opposite
+game_state: all                             # all | normal | late_close  (§4.8 robustness)
+bootstrap_reps: 200
+seed: 0
