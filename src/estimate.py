@@ -169,6 +169,14 @@ def variant_name(scheme="simple", split="median", platoon="all", game_state="all
     return name
 
 
+def load_actions(season: int, cfg: dict, scheme=None, split=None, missing=None, platoon=None, game_state=None):
+    """Labeled pitches for one season mapped to a scheme's actions and subset. Returns (df, b_acts, p_acts, drops)."""
+    scheme, split = scheme or cfg["actions"], split or cfg["bat_speed_split"]
+    missing = missing or cfg["missing_bat_speed"]
+    df, b_acts, p_acts, drops = apply_scheme(pd.read_parquet(labeled_path(season, split)), scheme, split, missing)
+    return subset(df, platoon or cfg["platoon"], game_state or cfg["game_state"]), b_acts, p_acts, drops
+
+
 def default_variant(cfg: dict) -> str:
     return variant_name(cfg["actions"], cfg["bat_speed_split"], cfg["platoon"], cfg["game_state"],
                         cfg["missing_bat_speed"], cfg["shrink_k"], "xwoba", cfg)
@@ -200,10 +208,9 @@ def main(argv=None):
     k = cfg["shrink_k"] if args.shrink_k is None else args.shrink_k
     variant = variant_name(scheme, split, platoon, game_state, missing, k, args.bip_value, cfg)
 
-    df, b_acts, p_acts, drops = apply_scheme(pd.read_parquet(labeled_path(season, split)), scheme, split, missing)
+    df, b_acts, p_acts, drops = load_actions(season, cfg, scheme, split, missing, platoon, game_state)
     if len(drops) > 1:
         update_table(TABLES / "drops_log.csv", drops, {"season": season, "variant": variant})
-    df = subset(df, platoon, game_state)
     params = estimate_params(df, cfg["constants"][season], b_acts, p_acts, k, args.bip_value)
     params.update(season=season, variant=variant, n_pitches=len(df))
     with open(params_path(season, variant), "wb") as f:
