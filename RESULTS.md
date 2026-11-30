@@ -166,6 +166,82 @@ RE24 (runs to end of half-inning):
 | -23 | 2.021 | 1.412 | 0.624 |
 | 123 | 2.500 | 1.619 | 0.771 |
 
+## Robustness
+
+| name | group | eq_out_of_zone_w | obs_out_of_zone_w | eq_swing_w | obs_swing_w | batter_gain_per100 | pitcher_gain_per100 | value_corr | counts_with_saddle |
+|---|---|---|---|---|---|---|---|---|---|
+| main | main | 0.566 | 0.495 | 0.555 | 0.476 | 1.215 | 0.546 | 0.997 | 0 |
+| estimate 2024, check 2025 | season | 0.581 | 0.495 | 0.564 | 0.476 | 1.184 | 0.613 | 0.997 | 0 |
+| estimate 2025, check 2026 | season | 0.564 | 0.525 | 0.555 | 0.474 | 1.191 | 0.546 | 0.997 | 0 |
+| 2026 only (ABS season) | season | 0.600 | 0.525 | 0.585 | 0.474 | 1.232 | 0.895 | 0.994 | 0 |
+| same-side platoon | platoon | 0.568 | 0.490 | 0.551 | 0.478 | 1.241 | 0.528 | 0.997 | 0 |
+| opposite-side platoon | platoon | 0.566 | 0.499 | 0.557 | 0.474 | 1.214 | 0.550 | 0.998 | 0 |
+| no shrinkage (k=0) | shrinkage | 0.565 | 0.495 | 0.555 | 0.476 | 1.207 | 0.554 | 0.997 | 0 |
+| heavy shrinkage (k=200) | shrinkage | 0.567 | 0.495 | 0.554 | 0.476 | 1.235 | 0.529 | 0.997 | 0 |
+| realized wOBA for balls in play | valuation | 0.572 | 0.495 | 0.565 | 0.476 | 1.210 | 0.614 | 0.997 | 0 |
+| normal game state | game state | 0.570 | 0.494 | 0.550 | 0.474 | 1.229 | 0.509 | 0.997 | 0 |
+| late and close | game state | 0.544 | 0.504 | 0.565 | 0.482 | 1.267 | 0.543 | 0.997 | 0 |
+| waste split (zone/chase/waste) | actions | 0.461 | 0.495 | 0.479 | 0.476 | 1.965 | 1.145 | 0.998 | 0 |
+| fastball/secondary/chase | actions | 0.574 | 0.495 | 0.561 | 0.476 | 1.489 | 0.540 | 0.994 | 0 |
+| detailed 3x4, median split | detailed extension | 0.591 | 0.497 | 0.555 | 0.470 | 1.912 | 1.423 | 0.987 | 0 |
+| detailed 3x4, terciles | detailed extension | 0.593 | 0.497 | 0.562 | 0.470 | 2.167 | 1.570 | 0.985 | 0 |
+| detailed 3x4, sd split | detailed extension | 0.587 | 0.497 | 0.570 | 0.470 | 2.244 | 1.649 | 0.982 | 0 |
+| detailed 3x4, missing bat speed = controlled | detailed extension | 0.591 | 0.495 | 0.555 | 0.476 | 1.923 | 1.261 | 0.987 | 0 |
+
+Flags (count-level changes vs the main model):
+
+| variant | count | share | main_eq | variant_eq | variant_obs | reasons |
+|---|---|---|---|---|---|---|
+| late and close | 3-0 | out_of_zone | 0.129 | 0.025 | 0.403 | equilibrium moves -0.10 |
+| waste split (zone/chase/waste) | 0-0 | out_of_zone | 0.615 | 0.515 | 0.451 | equilibrium moves -0.10 |
+| waste split (zone/chase/waste) | 0-1 | out_of_zone | 0.639 | 0.527 | 0.540 | equilibrium moves -0.11 |
+| waste split (zone/chase/waste) | 0-2 | swing | 0.516 | 0.313 | 0.500 | equilibrium moves -0.20 |
+| waste split (zone/chase/waste) | 0-2 | out_of_zone | 0.804 | 0.644 | 0.676 | equilibrium moves -0.16; equilibrium-vs-observed direction flips |
+| waste split (zone/chase/waste) | 1-1 | out_of_zone | 0.542 | 0.448 | 0.489 | equilibrium-vs-observed direction flips |
+| waste split (zone/chase/waste) | 1-2 | swing | 0.578 | 0.383 | 0.571 | equilibrium moves -0.19 |
+| waste split (zone/chase/waste) | 1-2 | out_of_zone | 0.744 | 0.571 | 0.616 | equilibrium moves -0.17; equilibrium-vs-observed direction flips |
+| waste split (zone/chase/waste) | 2-2 | swing | 0.658 | 0.488 | 0.642 | equilibrium moves -0.17 |
+| waste split (zone/chase/waste) | 2-2 | out_of_zone | 0.579 | 0.428 | 0.524 | equilibrium moves -0.15; equilibrium-vs-observed direction flips |
+| waste split (zone/chase/waste) | 3-2 | swing | 0.829 | 0.704 | 0.706 | equilibrium moves -0.13 |
+| detailed 3x4, median split | 3-0 | swing | 0.780 | 0.263 | 0.082 | equilibrium moves -0.52 |
+| detailed 3x4, median split | 3-0 | out_of_zone | 0.129 | 0.000 | 0.370 | equilibrium moves -0.13; becomes a pure strategy |
+| detailed 3x4, terciles | 1-0 | out_of_zone | 0.492 | 0.593 | 0.440 | equilibrium moves +0.10 |
+| detailed 3x4, terciles | 2-1 | out_of_zone | 0.381 | 0.449 | 0.424 | equilibrium-vs-observed direction flips |
+| detailed 3x4, terciles | 3-0 | swing | 0.780 | 0.899 | 0.082 | equilibrium moves +0.12 |
+| detailed 3x4, terciles | 3-0 | out_of_zone | 0.129 | 0.005 | 0.370 | equilibrium moves -0.12 |
+| detailed 3x4, sd split | 2-1 | out_of_zone | 0.381 | 0.471 | 0.424 | equilibrium-vs-observed direction flips |
+| detailed 3x4, sd split | 3-0 | swing | 0.780 | 0.906 | 0.082 | equilibrium moves +0.13 |
+| detailed 3x4, sd split | 3-0 | out_of_zone | 0.129 | 0.001 | 0.370 | equilibrium moves -0.13 |
+| detailed 3x4, missing bat speed = controlled | 3-0 | swing | 0.780 | 0.263 | 0.083 | equilibrium moves -0.52 |
+| detailed 3x4, missing bat speed = controlled | 3-0 | out_of_zone | 0.129 | 0.000 | 0.370 | equilibrium moves -0.13; becomes a pure strategy |
+
+Bootstrap (games resampled):
+
+| quantity | p05 | p50 | p95 | reps |
+|---|---|---|---|---|
+| eq_out_of_zone_w | 0.561 | 0.566 | 0.572 | 200 |
+| obs_out_of_zone_w | 0.493 | 0.495 | 0.496 | 200 |
+| eq_swing_w | 0.550 | 0.555 | 0.559 | 200 |
+| obs_swing_w | 0.475 | 0.476 | 0.477 | 200 |
+| out_of_zone_gap | 0.067 | 0.072 | 0.078 | 200 |
+
+## 2x2 closed-form formulas vs LP
+
+| count | lp_p_take | lp_q_zone | lp_value | saddle_points | formula_p_take | formula_q_zone | formula_value | max_abs_diff |
+|---|---|---|---|---|---|---|---|---|
+| 0-0 | 0.5471 | 0.3854 | -0.0684 | [] | 0.5471 | 0.3854 | -0.0684 | 0.0000 |
+| 0-1 | 0.5224 | 0.3612 | -0.1042 | [] | 0.5224 | 0.3612 | -0.1042 | 0.0000 |
+| 0-2 | 0.4843 | 0.1960 | -0.1510 | [] | 0.4843 | 0.1960 | -0.1510 | 0.0000 |
+| 1-0 | 0.4532 | 0.5079 | -0.0478 | [] | 0.4532 | 0.5079 | -0.0478 | 0.0000 |
+| 1-1 | 0.4619 | 0.4580 | -0.0866 | [] | 0.4619 | 0.4580 | -0.0866 | 0.0000 |
+| 1-2 | 0.4223 | 0.2562 | -0.1380 | [] | 0.4223 | 0.2562 | -0.1380 | 0.0000 |
+| 2-0 | 0.3659 | 0.6440 | -0.0118 | [] | 0.3659 | 0.6440 | -0.0118 | 0.0000 |
+| 2-1 | 0.3414 | 0.6193 | -0.0556 | [] | 0.3414 | 0.6193 | -0.0556 | 0.0000 |
+| 2-2 | 0.3417 | 0.4206 | -0.1129 | [] | 0.3417 | 0.4206 | -0.1129 | 0.0000 |
+| 3-0 | 0.2199 | 0.8715 | 0.0615 | [] | 0.2199 | 0.8715 | 0.0615 | 0.0000 |
+| 3-1 | 0.1584 | 0.9352 | 0.0129 | [] | 0.1584 | 0.9352 | 0.0129 | 0.0000 |
+| 3-2 | 0.1708 | 0.7530 | -0.0455 | [] | 0.1708 | 0.7530 | -0.0455 | 0.0000 |
+
 ## How plate appearances end, from each count
 
 | count | ending | equilibrium | observed_mixes | observed_joint | actual |
@@ -220,6 +296,14 @@ RE24 (runs to end of half-inning):
 | 3-2 | inplay | 0.504 | 0.369 | 0.399 | 0.399 |
 
 ## Figures
+
+### fig10_all_matrices
+
+![fig10_all_matrices](outputs/figures/fig10_all_matrices.png)
+
+### fig11_robustness
+
+![fig11_robustness](outputs/figures/fig11_robustness.png)
 
 ### fig1_payoff_heatmaps
 

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from count_game import all_equilibria_table
-from src import baseline, compare, estimate, figures, labels, observed, situations
+from src import baseline, compare, estimate, figures, labels, observed, paper_tables, robustness, situations
 from src.estimate import default_variant, variant_name
 from src.labels import TABLES
 from src.pull import ROOT, load_config
@@ -88,6 +88,24 @@ def write_results(cfg: dict, summaries: dict):
         md_table(pd.read_csv(TABLES / "re24.csv").pivot(index="runners", columns="outs", values="re")
                  .reindex(situations.RUNNERS).reset_index()),
         "",
+        "## Robustness",
+        "",
+        md_table(pd.read_csv(TABLES / "robustness.csv")[["name", "group", "eq_out_of_zone_w", "obs_out_of_zone_w",
+                 "eq_swing_w", "obs_swing_w", "batter_gain_per100", "pitcher_gain_per100", "value_corr",
+                 "counts_with_saddle"]]),
+        "",
+        "Flags (count-level changes vs the main model):",
+        "",
+        md_table(pd.read_csv(TABLES / "robustness_flags.csv")),
+        "",
+        "Bootstrap (games resampled):",
+        "",
+        md_table(pd.read_csv(TABLES / "bootstrap_summary.csv")),
+        "",
+        "## 2x2 closed-form formulas vs LP",
+        "",
+        md_table(pd.read_csv(TABLES / "closed_form_check.csv"), 4),
+        "",
         "## How plate appearances end, from each count",
         "",
         md_table(pr),
@@ -134,6 +152,8 @@ def main():
     observed.main(["--season", str(chk)])
     baseline.main([])
     situations.main()
+    paper_tables.main()
+    robustness.main([])
     figures.main()
     write_results(cfg, summaries)
     print(pd.DataFrame(summaries).T.round(3).to_string())

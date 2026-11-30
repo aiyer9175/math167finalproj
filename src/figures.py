@@ -265,8 +265,65 @@ def fig_situations(counts=("0-0", "1-2", "3-1")):
     save(fig, "fig9_situations")
 
 
+def fig_all_matrices(suffix=""):
+    """All 12 payoff matrices laid out like the count ladder (balls across, strikes down)."""
+    eq = read("equilibrium_by_count", suffix).set_index("count")
+    mats = {c: pd.read_csv(TABLES / f"payoff_matrix_{c}{suffix}.csv", index_col=0) for c in COUNT_ORDER}
+    lim = max(np.abs(m.to_numpy() - eq.loc[c, "value"]).max() for c, m in mats.items())
+    norm = TwoSlopeNorm(0, -lim, lim)
+    fig, axes = plt.subplots(3, 4, figsize=(13, 8.4))
+    for c, m in mats.items():
+        b, s_ = map(int, c.split("-"))
+        ax = axes[s_, b]
+        v = eq.loc[c, "value"]
+        ax.imshow(m.to_numpy() - v, cmap=DIVERGING, norm=norm, aspect="auto")
+        for i in range(m.shape[0]):
+            for j in range(m.shape[1]):
+                ax.text(j, i, f"{m.iat[i, j]:+.3f}", ha="center", va="center", fontsize=10, color=INK)
+        ax.set_xticks(range(m.shape[1]), m.columns if s_ == 2 else [""] * m.shape[1])
+        ax.set_yticks(range(m.shape[0]), m.index if b == 0 else [""] * m.shape[0])
+        ax.tick_params(length=0, colors=INK2)
+        ax.grid(False)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        p_sw, q_ch = eq.loc[c, "p_swing"], eq.loc[c, "q_chase"]
+        ax.set_title(f"{c}  v {v:+.3f}  swing {p_sw:.0%}  chase {q_ch:.0%}", fontsize=9.5)
+    fig.suptitle("All 12 payoff matrices (runs, batter's view; balls across, strikes down). "
+                 "Warm = better than the count's value for the batter", x=0.01, ha="left", fontsize=12,
+                 fontweight="bold")
+    fig.tight_layout()
+    save(fig, "fig10_all_matrices")
+
+
+def fig_robustness():
+    """Equilibrium vs observed out-of-zone share (pitch-weighted) under each robustness variant."""
+    path = TABLES / "robustness.csv"
+    if not path.exists():
+        return
+    r = pd.read_csv(path).iloc[::-1].reset_index(drop=True)
+    boot = pd.read_csv(TABLES / "bootstrap_summary.csv").set_index("quantity") if (TABLES / "bootstrap_summary.csv").exists() else None
+    fig, ax = plt.subplots(figsize=(9, 0.38 * len(r) + 1.2))
+    y = np.arange(len(r))
+    ax.hlines(y, r["obs_out_of_zone_w"], r["eq_out_of_zone_w"], color=AXIS, lw=2, zorder=1)
+    ax.scatter(r["eq_out_of_zone_w"], y, s=60, color=MODEL, edgecolor=SURFACE, lw=2, zorder=3, label="Equilibrium")
+    ax.scatter(r["obs_out_of_zone_w"], y, s=60, color=OBSERVED, edgecolor=SURFACE, lw=2, zorder=3, label="Observed")
+    if boot is not None:
+        m = r.index[r["name"] == "main"][0]
+        lo, hi = boot.loc["eq_out_of_zone_w", ["p05", "p95"]]
+        ax.plot([lo, hi], [m - 0.3, m - 0.3], color=MODEL, lw=1.5)
+        ax.text(hi + 0.002, m - 0.3, "90% bootstrap interval", va="center", fontsize=8, color=INK2)
+    ax.set_yticks(y, [f"{n}  ({g})" if g != "main" else "main model" for n, g in zip(r["name"], r["group"])], fontsize=9)
+    ax.tick_params(axis="y", length=0, colors=INK2)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+    ax.grid(axis="y", visible=False)
+    ax.legend(loc="upper left", ncols=2)
+    ax.set_ylim(-0.7, len(r) + 0.4)
+    ax.set_title("Robustness: share of pitches out of the zone, equilibrium vs observed (pitch-weighted)")
+    save(fig, "fig11_robustness")
+
+
 def main():
-    for f in [fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
+    for f in [fig_all_matrices, fig_robustness, fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
               fig_pooled_vs_count, fig_reaction, fig_swing_by_location]:
         f()
     print("wrote", len(list(FIGS.glob("*.png"))), "figures to", FIGS)
