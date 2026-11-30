@@ -19,7 +19,7 @@ PA_KEY = ["game_pk", "at_bat_number"]
 TERMINAL_EVENTS = {"walk": "walk", "strikeout": "strikeout", "strikeout_double_play": "strikeout",
                    "hit_by_pitch": "hbp"}
 PA_KINDS = ["walk", "strikeout", "hbp", "inplay"]
-CONTEXT = ["inning", "bat_score", "fld_score", "stand", "p_throws"]  # first-pitch context, for subsets
+CONTEXT = ["inning", "bat_score", "fld_score", "stand", "p_throws", "batter", "pitcher"]  # first-pitch context, for subsets
 
 log = logging.getLogger("observed")
 
@@ -105,7 +105,7 @@ def empirical_count_values(visits: pd.DataFrame) -> pd.DataFrame:
 
 
 def pa_paths(season: int):
-    return INTERIM / f"pa_{season}_v2.parquet", INTERIM / f"visits_{season}_v2.parquet"
+    return INTERIM / f"pa_{season}_v3.parquet", INTERIM / f"visits_{season}_v3.parquet"
 
 
 def build_pa(season: int, cfg: dict):

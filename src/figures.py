@@ -322,8 +322,42 @@ def fig_robustness():
     save(fig, "fig11_robustness")
 
 
+def fig_type_matchups():
+    """0-0 value for every batter type x pitcher type game (2026 pitches, types from 2025), with 90% bootstrap."""
+    path = TABLES / "type_games.csv"
+    if not path.exists():
+        return
+    t = pd.read_csv(path)
+    t["b"] = t["batter_type"].str.split(" \\(").str[0]
+    v = t.pivot(index="pitcher_type", columns="b", values="value_0_0")
+    lo = t.pivot(index="pitcher_type", columns="b", values="value_0_0_p05").loc[v.index, v.columns]
+    hi = t.pivot(index="pitcher_type", columns="b", values="value_0_0_p95").loc[v.index, v.columns]
+    n = t.pivot(index="pitcher_type", columns="b", values="pitches").loc[v.index, v.columns]
+    mid = np.average(t["value_0_0"], weights=t["pitches"])
+    lim = 1.6 * np.abs(v.to_numpy() - mid).max()  # muted so the small interval text stays legible
+    fig, ax = plt.subplots(figsize=(10, 6.2))
+    ax.imshow(v.to_numpy() - mid, cmap=DIVERGING, norm=TwoSlopeNorm(0, -lim, lim), aspect="auto")
+    for i in range(v.shape[0]):
+        for j in range(v.shape[1]):
+            ax.text(j, i - 0.12, f"{v.iat[i, j]:+.3f}", ha="center", va="center", fontsize=11, color=INK,
+                    fontweight="bold")
+            ax.text(j, i + 0.2, f"[{lo.iat[i, j]:+.3f}, {hi.iat[i, j]:+.3f}]  n={n.iat[i, j] / 1000:.1f}k",
+                    ha="center", va="center", fontsize=7.5, color=INK2)
+    ax.set_xticks(range(v.shape[1]), v.columns)
+    ax.set_yticks(range(v.shape[0]), v.index)
+    ax.tick_params(length=0, colors=INK2)
+    ax.grid(False)
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title("Type vs type: value of the 0-0 count (runs, batter's view; warm = better for the batter)\n"
+                 "types from 2025 behavior, games estimated on 2026 pitches; 90% game-bootstrap interval",
+                 loc="left", fontsize=11)
+    fig.tight_layout()
+    save(fig, "fig12_type_matchups")
+
+
 def main():
-    for f in [fig_all_matrices, fig_robustness, fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
+    for f in [fig_type_matchups, fig_all_matrices, fig_robustness, fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
               fig_pooled_vs_count, fig_reaction, fig_swing_by_location]:
         f()
     print("wrote", len(list(FIGS.glob("*.png"))), "figures to", FIGS)

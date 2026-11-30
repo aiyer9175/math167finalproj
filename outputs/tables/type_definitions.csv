@@ -1,0 +1,12 @@
+side,type,players,pitches,examples,mean_chase_rate,mean_zone_swing_rate,mean_zone_rate,mean_whiff_rate,mean_arsenal_size,mean_starter_share,starters
+batter,"chaser, passive in zone (high chase, low zone swing)",50,89063,Elly De La Cruz; José Ramírez; Heliot Ramos; Jarren Duran; Cody Bellinger,0.3125986893375122,0.6369889076879084,,,,,
+batter,"free swinger (high chase, high zone swing)",102,183522,Cal Raleigh; Riley Greene; Manny Machado; Eugenio Suárez; Christian Walker,0.33161424832536235,0.7216246316370015,,,,,
+batter,"patient (low chase, low zone swing)",103,204673,Matt Olson; Kyle Schwarber; Geraldo Perdomo; Juan Soto; James Wood,0.2301140805586404,0.6175346185079432,,,,,
+batter,"selective attacker (low chase, high zone swing)",50,95791,Rafael Devers; Francisco Lindor; Willy Adames; Aaron Judge; Bryan Reynolds,0.2427796883182778,0.6942729363065319,,,,,
+pitcher,"edge/out-of-zone, misses bats, 2-3 pitches",38,47825,Dylan Cease; Kevin Gausman; Framber Valdez; Jack Flaherty; Spencer Strider,,,0.47381893604273584,0.3225107289170753,2.763157894736842,0.1367420042250231,5.0
+pitcher,"edge/out-of-zone, misses bats, 4+ pitches",70,112788,Carlos Rodón; Max Fried; Robbie Ray; Jesús Luzardo; Freddy Peralta,,,0.4799193070722474,0.291703919594674,4.4714285714285715,0.5550667887884505,38.0
+pitcher,"edge/out-of-zone, pitches to contact, any arsenal",74,135323,Logan Webb; Zac Gallen; Luis Castillo; Brandon Pfaadt; Brady Singer,,,0.4926847964047909,0.22496630116898983,4.8108108108108105,0.6779066809179896,51.0
+pitcher,"strike-thrower, misses bats, 2-3 pitches",32,36447,Cristopher Sánchez; Chris Sale; Hunter Greene; Ben Brown; Tony Santillan,,,0.5312250013542488,0.29959968135960247,2.71875,0.18246755733543418,7.0
+pitcher,"strike-thrower, misses bats, 4+ pitches",42,62432,Garrett Crochet; Tarik Skubal; Joe Ryan; Shane Baz; Bryan Woo,,,0.5301387445925946,0.28800324600760324,4.523809523809524,0.6361206497203613,26.0
+pitcher,"strike-thrower, pitches to contact, 2-3 pitches",28,31293,Lucas Giolito; Drew Rasmussen; Shota Imanaga; Tanner Gordon; Eduard Bazardo,,,0.5449207359466176,0.21642794226097434,2.75,0.18346059981783827,5.0
+pitcher,"strike-thrower, pitches to contact, 4+ pitches",80,136935,Yusei Kikuchi; Tanner Bibee; Jake Irvin; Sandy Alcantara; Mitch Keller,,,0.5298191830890613,0.2156530970404122,4.8125,0.6203037926220685,52.0

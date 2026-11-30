@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from count_game import all_equilibria_table
-from src import baseline, compare, estimate, figures, labels, observed, paper_tables, robustness, situations
+from src import baseline, compare, estimate, figures, labels, matchups, observed, paper_tables, robustness, situations
 from src.estimate import default_variant, variant_name
 from src.labels import TABLES
 from src.pull import ROOT, load_config
@@ -102,6 +102,14 @@ def write_results(cfg: dict, summaries: dict):
         "",
         md_table(pd.read_csv(TABLES / "bootstrap_summary.csv")),
         "",
+        "## Type vs type (types from 2025, games on 2026 pitches)",
+        "",
+        md_table(pd.read_csv(TABLES / "type_definitions.csv").drop(columns=["pitches"])),
+        "",
+        md_table(pd.read_csv(TABLES / "type_games.csv")[["batter_type", "pitcher_type", "pitches", "value_0_0",
+                 "value_0_0_p05", "value_0_0_p95", "eq_chase_w", "obs_chase_w", "batter_gain_per100",
+                 "pitcher_gain_per100", "actual_k_rate", "actual_bb_rate"]]),
+        "",
         "## 2x2 closed-form formulas vs LP",
         "",
         md_table(pd.read_csv(TABLES / "closed_form_check.csv"), 4),
@@ -154,6 +162,7 @@ def main():
     situations.main()
     paper_tables.main()
     robustness.main([])
+    matchups.main()
     figures.main()
     write_results(cfg, summaries)
     print(pd.DataFrame(summaries).T.round(3).to_string())
