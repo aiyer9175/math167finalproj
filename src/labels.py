@@ -1,7 +1,14 @@
 """§4.2: clean the raw pitches and label each with count, batter action, pitcher action and outcome.
 
-Usage: python -m src.labels --season 2025 [--split median|terciles|sd] [--missing-bat-speed drop|controlled]
-Writes data/interim/labeled_{season}_{split}_{missing}.parquet, and updates
+Every kept pitch gets: count, swing flag, pitch group, zone, outcome, and a bat-speed swing label (`speed_act`,
+used only by the detailed scheme). `apply_scheme` then maps these to the batter/pitcher actions of one of
+SCHEMES (see DECISIONS.md #18):
+    simple        take/swing x zone/chase                          (main model)
+    fb_secondary  take/swing x FB_zone/SEC_zone/chase              (variant)
+    detailed      take/controlled/max x FB_zone/BR_zone/OS_zone/chase (original spec model; extension)
+
+Usage: python -m src.labels --season 2025 [--split median|terciles|sd]
+Writes data/interim/labeled_{season}_{split}.parquet, and updates
 outputs/tables/drops_log.csv and outputs/tables/bat_speed_missingness.csv.
 """
 from __future__ import annotations
@@ -27,6 +34,11 @@ B_ACTS = {
     "median": ["take", "controlled", "max"],
     "terciles": ["take", "low", "mid", "high"],
     "sd": ["take", "controlled", "normal", "max"],
+}
+SCHEMES = {
+    "simple": (["take", "swing"], ["zone", "chase"]),
+    "fb_secondary": (["take", "swing"], ["FB_zone", "SEC_zone", "chase"]),
+    "detailed": (None, P_ACTS),  # batter actions depend on the bat-speed split
 }
 SWINGS = {"swinging_strike", "swinging_strike_blocked", "foul", "foul_tip", "hit_into_play"}
 OUTCOME_MAP = {
@@ -130,8 +142,7 @@ def bat_speed_missingness(swings: pd.DataFrame) -> pd.DataFrame:
     return t[["dimension", "level", "swings", "missing", "share_missing"]]
 
 
-def label_pitches(raw: pd.DataFrame, split: str = "median", min_batter_swings: int = 100,
-                  missing_bat_speed: str = "drop"):
+def label_pitches(raw: pd.DataFrame, split: str = "median", min_batter_swings: int = 100):
     """Clean and label one season. Returns (labeled, drops_table, missingness_table)."""
     raw = raw[[c for c in KEEP_COLS if c in raw.columns] + (["des"] if "des" in raw.columns else [])].copy()
     for c in raw.columns:  # Statcast comes with nullable dtypes (pd.NA); plain floats keep comparisons simple
@@ -161,7 +172,7 @@ def label_pitches(raw: pd.DataFrame, split: str = "median", min_batter_swings: i
 
     df = d.df.copy()
     df["pitch_group"] = pitch_group(df["pitch_type"])
-    df["p_act"] = pitcher_action(df["pitch_group"], df["zone"])
+    df["p_act_detail"] = pitcher_action(df["pitch_group"], df["zone"])
     df["outcome"] = df["description"].map(OUTCOME_MAP)
     df["swing"] = df["description"].isin(SWINGS)
     df["same_side"] = df["stand"] == df["p_throws"]
@@ -170,20 +181,41 @@ def label_pitches(raw: pd.DataFrame, split: str = "median", min_batter_swings: i
     missingness = bat_speed_missingness(swings)
     ref = bat_speed_reference(swings, split, min_batter_swings)
     aligned = ref.reindex(df["batter"]).set_index(df.index)
-    df["b_act"] = "take"
+    df["speed_act"] = "take"
     sw = df["swing"]
-    df.loc[sw, "b_act"] = swing_action(df.loc[sw, "bat_speed"], aligned.loc[sw], split)
-    no_bs = sw & df["bat_speed"].isna()
-    if missing_bat_speed == "drop":
-        d.df = df
-        d.drop("swing with missing bat_speed", no_bs)
-        df = d.df
-    elif missing_bat_speed == "controlled":
-        df.loc[no_bs, "b_act"] = "controlled" if split != "terciles" else "low"
-    else:
-        raise ValueError(f"unknown missing_bat_speed policy {missing_bat_speed!r}")
-    df["league_ref"] = aligned.loc[df.index, "league_ref"].fillna(True).astype(bool)
+    df.loc[sw, "speed_act"] = swing_action(df.loc[sw, "bat_speed"], aligned.loc[sw], split)
+    df.loc[sw & df["bat_speed"].isna(), "speed_act"] = np.nan
+    df["league_ref"] = aligned["league_ref"].fillna(True).astype(bool)
     return df.drop(columns=["des"], errors="ignore").reset_index(drop=True), d.table(), missingness
+
+
+def apply_scheme(df: pd.DataFrame, scheme: str = "simple", split: str = "median",
+                 missing_bat_speed: str = "drop"):
+    """Map labeled pitches to one scheme's actions (columns b_act, p_act).
+    Returns (df, b_acts, p_acts, drops_table); only the detailed scheme can drop rows."""
+    if scheme not in SCHEMES:
+        raise ValueError(f"unknown action scheme {scheme!r}")
+    d = DropLog(df.copy())
+    if scheme == "detailed":
+        no_bs = d.df["speed_act"].isna()
+        if missing_bat_speed == "drop":
+            d.drop("swing with missing bat_speed", no_bs)
+        elif missing_bat_speed == "controlled":
+            d.df.loc[no_bs, "speed_act"] = "low" if split == "terciles" else "controlled"
+        else:
+            raise ValueError(f"unknown missing_bat_speed policy {missing_bat_speed!r}")
+        out, b_acts = d.df.copy(), B_ACTS[split]
+        out["b_act"] = out["speed_act"]
+        out["p_act"] = out["p_act_detail"]
+    else:
+        out, b_acts = d.df.copy(), SCHEMES[scheme][0]
+        out["b_act"] = np.where(out["swing"], "swing", "take")
+        in_zone = out["zone"] <= 9
+        if scheme == "simple":
+            out["p_act"] = np.where(in_zone, "zone", "chase")
+        else:
+            out["p_act"] = np.where(~in_zone, "chase", np.where(out["pitch_group"] == "FB", "FB_zone", "SEC_zone"))
+    return out.reset_index(drop=True), list(b_acts), list(SCHEMES[scheme][1]), d.table()
 
 
 def action_shares(df: pd.DataFrame, col: str) -> pd.DataFrame:
@@ -203,34 +235,32 @@ def update_table(path, new: pd.DataFrame, keys: dict):
     new.to_csv(path, index=False)
 
 
-def labeled_path(season: int, split: str, missing: str):
-    return INTERIM / f"labeled_{season}_{split}_{missing}.parquet"
+def labeled_path(season: int, split: str):
+    return INTERIM / f"labeled_{season}_{split}.parquet"
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", type=int)
     ap.add_argument("--split")
-    ap.add_argument("--missing-bat-speed")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     season = args.season or cfg["seasons"]["estimate"]
     split = args.split or cfg["bat_speed_split"]
-    missing = args.missing_bat_speed or cfg["missing_bat_speed"]
 
     raw = pull_season(season, cfg)
-    df, drops, miss = label_pitches(raw, split, cfg["min_batter_swings"], missing)
+    df, drops, miss = label_pitches(raw, split, cfg["min_batter_swings"])
     INTERIM.mkdir(parents=True, exist_ok=True)
     TABLES.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(labeled_path(season, split, missing), index=False)
-    keys = {"season": season, "split": split, "missing_bat_speed": missing}
-    update_table(TABLES / "drops_log.csv", drops, keys)
+    df.to_parquet(labeled_path(season, split), index=False)
+    update_table(TABLES / "drops_log.csv", drops, {"season": season, "variant": "labels"})
     update_table(TABLES / "bat_speed_missingness.csv", miss, {"season": season})
     log.info("%d: kept %d of %d pitches", season, len(df), len(raw))
     print(drops.to_string(index=False, float_format=lambda x: f"{x:.4f}"))
+    simple, *_ = apply_scheme(df, "simple")
     for col in ["b_act", "p_act"]:
-        print(action_shares(df, col).round(3).to_string())
+        print(action_shares(simple, col).round(3).to_string())
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """§4.4 / §4.4b: solve the count game from estimated parameters and characterize all equilibria.
 
-Usage: python -m src.solve --season 2025 [--variant median_all]
+Usage: python -m src.solve --season 2025 [--variant simple_all]
 Writes equilibrium_by_count.csv, all_equilibria.csv and payoff_matrix_{b}-{s}.csv (x12) to outputs/tables/
 (with a _{season}_{variant} suffix for anything but the default run).
 """
@@ -12,7 +12,7 @@ import pickle
 import pandas as pd
 
 from count_game import all_equilibria_table, solve_count_game, solved_count_game_is_consistent
-from src.estimate import params_path
+from src.estimate import default_variant, params_path
 from src.labels import TABLES
 from src.pull import load_config
 
@@ -43,17 +43,18 @@ def save(sol, eq: pd.DataFrame, suffix: str = ""):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", type=int)
-    ap.add_argument("--variant", default="median_all")
+    ap.add_argument("--variant")
     args = ap.parse_args(argv)
     cfg = load_config()
     season = args.season or cfg["seasons"]["estimate"]
-    with open(params_path(season, args.variant), "rb") as f:
+    variant = args.variant or default_variant(cfg)
+    with open(params_path(season, variant), "rb") as f:
         params = pickle.load(f)
     sol = solve(params)
     eq = all_equilibria_table(sol)
     check_ranges(eq)
-    default = season == cfg["seasons"]["estimate"] and args.variant == "median_all"
-    save(sol, eq, "" if default else f"_{season}_{args.variant}")
+    default = season == cfg["seasons"]["estimate"] and variant == default_variant(cfg)
+    save(sol, eq, "" if default else f"_{season}_{variant}")
     print(sol.table().round(3).to_string(index=False))
     u = eq.groupby("count")["count_unique"].first()
     print("unique equilibrium in", int(u.sum()), "of 12 counts; non-unique:", u[~u].index.tolist())

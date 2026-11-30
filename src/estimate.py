@@ -4,9 +4,9 @@ For each count (b, s) and action pair (i, j): the pitch count n, outcome probabi
 order, and the mean run value of balls in play, with small cells shrunk toward the pooled cell for the same
 strike count and action pair.
 
-Usage: python -m src.estimate --season 2025 [--split ...] [--platoon all|same|opposite] [--game-state ...]
-Writes data/interim/params_{season}_{split}_{platoon}.pkl (plus a suffix for non-default variants) and
-updates outputs/tables/small_cells.csv.
+Usage: python -m src.estimate --season 2025 [--scheme simple|fb_secondary|detailed] [--split ...]
+                               [--platoon all|same|opposite] [--game-state ...]
+Writes data/interim/params_{season}_{variant}.pkl and updates outputs/tables/small_cells.csv and drops_log.csv.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 from count_game import OUTCOMES
-from src.labels import B_ACTS, INTERIM, P_ACTS, TABLES, labeled_path, update_table
+from src.labels import INTERIM, P_ACTS, TABLES, apply_scheme, labeled_path, update_table
 from src.pull import load_config
 
 COUNTS = [(b, s) for b in range(4) for s in range(3)]
@@ -153,19 +153,25 @@ def small_cells(params: dict) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["count", "b_act", "p_act", "n"])
 
 
-def variant_name(split="median", platoon="all", game_state="all", missing="drop", shrink_k=50, bip_value="xwoba",
-                 defaults=None) -> str:
-    """Spec name params_{season}_{split}_{platoon}, with suffixes only for non-default settings."""
-    name = f"{split}_{platoon}"
+def variant_name(scheme="simple", split="median", platoon="all", game_state="all", missing="drop", shrink_k=50,
+                 bip_value="xwoba", defaults=None) -> str:
+    """{scheme}_{platoon}, with suffixes only for non-default settings (bat-speed options only for detailed)."""
+    name = f"detailed-{split}" if scheme == "detailed" else scheme
+    name += f"_{platoon}"
     if game_state != "all":
         name += f"_{game_state}"
-    if missing != "drop":
+    if scheme == "detailed" and missing != "drop":
         name += f"_bs{missing}"
     if defaults is not None and shrink_k != defaults["shrink_k"]:
         name += f"_k{shrink_k:g}"
     if bip_value != "xwoba":
         name += f"_{bip_value}"
     return name
+
+
+def default_variant(cfg: dict) -> str:
+    return variant_name(cfg["actions"], cfg["bat_speed_split"], cfg["platoon"], cfg["game_state"],
+                        cfg["missing_bat_speed"], cfg["shrink_k"], "xwoba", cfg)
 
 
 def params_path(season: int, variant: str):
@@ -175,6 +181,7 @@ def params_path(season: int, variant: str):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--season", type=int)
+    ap.add_argument("--scheme")
     ap.add_argument("--split")
     ap.add_argument("--missing-bat-speed")
     ap.add_argument("--platoon")
@@ -185,15 +192,19 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     season = args.season or cfg["seasons"]["estimate"]
+    scheme = args.scheme or cfg["actions"]
     split = args.split or cfg["bat_speed_split"]
     missing = args.missing_bat_speed or cfg["missing_bat_speed"]
     platoon = args.platoon or cfg["platoon"]
     game_state = args.game_state or cfg["game_state"]
     k = cfg["shrink_k"] if args.shrink_k is None else args.shrink_k
+    variant = variant_name(scheme, split, platoon, game_state, missing, k, args.bip_value, cfg)
 
-    df = subset(pd.read_parquet(labeled_path(season, split, missing)), platoon, game_state)
-    params = estimate_params(df, cfg["constants"][season], B_ACTS[split], P_ACTS, k, args.bip_value)
-    variant = variant_name(split, platoon, game_state, missing, k, args.bip_value, cfg)
+    df, b_acts, p_acts, drops = apply_scheme(pd.read_parquet(labeled_path(season, split)), scheme, split, missing)
+    if len(drops) > 1:
+        update_table(TABLES / "drops_log.csv", drops, {"season": season, "variant": variant})
+    df = subset(df, platoon, game_state)
+    params = estimate_params(df, cfg["constants"][season], b_acts, p_acts, k, args.bip_value)
     params.update(season=season, variant=variant, n_pitches=len(df))
     with open(params_path(season, variant), "wb") as f:
         pickle.dump(params, f)

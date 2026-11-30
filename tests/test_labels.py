@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.labels import label_pitches
+from src.labels import apply_scheme, label_pitches
 
 
 def pitch(**kw):
@@ -30,11 +30,18 @@ def test_three_pitch_plate_appearance_by_hand():
               bat_speed=75.0, events="single"),
     ]
     df, drops, _ = label_pitches(frame(rows), min_batter_swings=100)
-    assert df["p_act"].tolist() == ["chase", "BR_zone", "OS_zone"]
+    assert df["p_act_detail"].tolist() == ["chase", "BR_zone", "OS_zone"]
     assert df["outcome"].tolist() == ["ball", "cstrike", "inplay"]
     # Only one swing, so the league median is that swing; 75 >= 75 -> max.
-    assert df["b_act"].tolist() == ["take", "take", "max"]
+    assert df["speed_act"].tolist() == ["take", "take", "max"]
     assert drops["n_dropped"].sum() == 0
+    simple, b, p, _ = apply_scheme(df, "simple")
+    assert (b, p) == (["take", "swing"], ["zone", "chase"])
+    assert simple["b_act"].tolist() == ["take", "take", "swing"]
+    assert simple["p_act"].tolist() == ["chase", "zone", "zone"]
+    fbs, _, p, _ = apply_scheme(df, "fb_secondary")
+    assert p == ["FB_zone", "SEC_zone", "chase"]
+    assert fbs["p_act"].tolist() == ["chase", "SEC_zone", "SEC_zone"]
 
 
 def test_every_filter_is_logged():
@@ -69,16 +76,20 @@ def test_batter_relative_median_and_league_fallback():
     rows = [pitch(batter=10, description="foul", bat_speed=v) for v in speeds]
     rows.append(pitch(batter=11, description="foul", bat_speed=70.0))
     df, _, _ = label_pitches(frame(rows), min_batter_swings=4)
-    assert df["b_act"].tolist() == ["controlled", "controlled", "max", "max", "max"]
+    assert df["speed_act"].tolist() == ["controlled", "controlled", "max", "max", "max"]
     assert df["league_ref"].tolist() == [False] * 4 + [True]
 
 
-def test_missing_bat_speed_drop_vs_controlled():
+def test_missing_bat_speed_only_matters_for_detailed_scheme():
     rows = [pitch(description="foul", bat_speed=70.0), pitch(description="swinging_strike", bat_speed=np.nan)]
-    dropped, drops, miss = label_pitches(frame(rows))
+    df, _, miss = label_pitches(frame(rows))
+    assert len(df) == 2
+    simple, *_ = apply_scheme(df, "simple")
+    assert simple["b_act"].tolist() == ["swing", "swing"]
+    dropped, _, _, drops = apply_scheme(df, "detailed")
     assert len(dropped) == 1
     assert drops.set_index("step").loc["swing with missing bat_speed", "n_dropped"] == 1
-    kept, _, _ = label_pitches(frame(rows), missing_bat_speed="controlled")
+    kept, *_ = apply_scheme(df, "detailed", missing_bat_speed="controlled")
     assert kept["b_act"].tolist() == ["max", "controlled"]
     by_desc = miss[miss["dimension"] == "description"].set_index("level")
     assert by_desc.loc["swinging_strike", "share_missing"] == 1.0
@@ -88,9 +99,11 @@ def test_take_rows_only_have_take_outcomes():
     rows = [pitch(description=d) for d in ["ball", "blocked_ball", "called_strike", "hit_by_pitch"]]
     rows += [pitch(description=d, bat_speed=70.0) for d in ["foul", "foul_tip", "swinging_strike_blocked"]]
     df, _, _ = label_pitches(frame(rows))
-    takes = df[df["b_act"] == "take"]
-    assert set(takes["outcome"]) == {"ball", "cstrike", "hbp"}
-    assert set(df.loc[df["b_act"] != "take", "outcome"]) == {"foul", "whiff"}
+    for scheme in ["simple", "detailed"]:
+        out, *_ = apply_scheme(df, scheme)
+        takes = out[out["b_act"] == "take"]
+        assert set(takes["outcome"]) == {"ball", "cstrike", "hbp"}
+        assert set(out.loc[out["b_act"] != "take", "outcome"]) == {"foul", "whiff"}
 
 
 def test_unmapped_descriptions_fail_above_limit():
@@ -106,4 +119,4 @@ def test_unmapped_descriptions_fail_above_limit():
 def test_alternative_splits(split, expected):
     rows = [pitch(description="foul", bat_speed=v) for v in [60, 61, 70, 70, 79, 80]]
     df, _, _ = label_pitches(frame(rows), split=split, min_batter_swings=1)
-    assert df["b_act"].tolist() == expected
+    assert df["speed_act"].tolist() == expected
