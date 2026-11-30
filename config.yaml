@@ -4,10 +4,10 @@ dates:
   2024: ["2024-03-28", "2024-09-30"]        # excludes Seoul Series (3/20-21); see DECISIONS.md
   2025: ["2025-03-27", "2025-09-28"]        # excludes Tokyo Series (3/18-19)
   2026: ["2026-03-25", "2026-09-27"]
-constants:                                  # FILL FROM FANGRAPHS GUTS; code must fail if null
-  2024: {lg_woba: null, woba_scale: null, wBB: null, wHBP: null}
-  2025: {lg_woba: null, woba_scale: null, wBB: null, wHBP: null}
-  2026: {lg_woba: null, woba_scale: null, wBB: null, wHBP: null}
+constants:                                  # FanGraphs Guts "wOBA and FIP Constants" (wOBA, wOBAScale, wBB, wHBP), copied 2026-11-30
+  2024: {lg_woba: 0.310179, woba_scale: 1.24245, wBB: 0.689131, wHBP: 0.720192}
+  2025: {lg_woba: 0.313055, woba_scale: 1.23167, wBB: 0.691497, wHBP: 0.722289}
+  2026: {lg_woba: 0.316424, woba_scale: 1.23784, wBB: 0.698223, wHBP: 0.729169}
 bat_speed_split: median                     # median | terciles | sd
 min_batter_swings: 100                      # batters with fewer swings use the league median as their reference
 shrink_k: 50                                # pseudo-count for shrinking small cells (see 4.3)
