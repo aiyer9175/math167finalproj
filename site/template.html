@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At-Bat Game Explorer</title>
+<meta name="description" content="Every MLB ball-strike count as a zero-sum game between batter and pitcher: payoff matrices, equilibrium vs observed, and type-vs-type matchups.">
+<style>
+:root {
+  --bg: #fcfcfb; --card: #ffffff; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781; --line: #e1e0d9; --axis: #c3c2b7;
+  --model: #2a78d6; --observed: #eb6834; --cool: 42,120,214; --warm: 196,60,58; --focus: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --card: #1c1c1a; --ink: #f0efec; --ink2: #bfbdb6; --muted: #8f8d86; --line: #2f2e2b; --axis: #4a4944;
+    --model: #5b9cf0; --observed: #f08a52; --cool: 91,156,240; --warm: 238,120,118; --focus: #5b9cf0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --card: #1c1c1a; --ink: #f0efec; --ink2: #bfbdb6; --muted: #8f8d86; --line: #2f2e2b; --axis: #4a4944;
+  --model: #5b9cf0; --observed: #f08a52; --cool: 91,156,240; --warm: 238,120,118; --focus: #5b9cf0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 28px 16px 64px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+h3 { font-size: 14px; margin: 0 0 8px; color: var(--ink2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+p { margin: 0 0 10px; }
+.lede { color: var(--ink2); max-width: 72ch; }
+.small { font-size: 13px; color: var(--ink2); }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-top: 18px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--ink2); min-width: 0; flex: 1 1 220px; }
+select, input[type=text] { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--axis);
+  border-radius: 6px; padding: 7px 9px; width: 100%; min-width: 0; }
+button { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--axis); border-radius: 6px;
+  padding: 6px 10px; cursor: pointer; }
+button:hover { border-color: var(--ink2); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 7px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 7px 12px; }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+.game-title { font-weight: 600; margin-top: 12px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.ladder { display: grid; grid-template-columns: 28px repeat(4, minmax(0, 1fr)); gap: 4px; }
+.ladder .hdr { font-size: 12px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.cell { border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px; text-align: center; cursor: pointer; background: var(--card);
+  font-variant-numeric: tabular-nums; min-width: 0; }
+.cell .c { font-size: 12px; color: var(--ink2); }
+.cell .v { font-size: 15px; font-weight: 600; }
+.cell[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: -1px; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.matrix td, .matrix th { padding: 10px 12px; text-align: center; border: 1px solid var(--line); }
+.matrix th { font-weight: 500; color: var(--ink2); font-size: 13px; background: transparent; }
+.matrix td { font-weight: 600; min-width: 84px; }
+.bars { display: grid; grid-template-columns: 64px minmax(0, 1fr) 46px; gap: 6px 8px; align-items: center; font-size: 13px; }
+.track { height: 10px; background: var(--line); border-radius: 5px; position: relative; overflow: hidden; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink2); margin: 6px 0 10px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.stat { font-size: 13px; color: var(--ink2); margin-top: 10px; }
+.stat b { color: var(--ink); }
+input[type=range] { width: 100%; accent-color: var(--ink); }
+.slider-row { display: grid; grid-template-columns: minmax(0, 1fr) 58px; gap: 10px; align-items: center; }
+.out { font-size: 14px; margin-top: 8px; min-height: 3em; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.scroll { overflow-x: auto; }
+.heat { font-size: 13px; width: 100%; min-width: 640px; }
+.heat th { font-weight: 500; color: var(--ink2); padding: 6px; text-align: left; vertical-align: bottom; }
+.heat td { padding: 0; border: 2px solid var(--card); }
+.heat td button { width: 100%; border: 0; border-radius: 4px; padding: 8px 4px; background: transparent; text-align: center;
+  font-variant-numeric: tabular-nums; }
+.heat td button .ci { display: block; font-size: 11px; color: var(--ink2); }
+.heat td button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: -2px; }
+.types { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.type { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.type b { display: block; font-size: 14px; margin-bottom: 2px; }
+.found { font-size: 13px; color: var(--ink2); margin-top: 6px; min-height: 1.5em; }
+footer { margin-top: 28px; font-size: 13px; color: var(--ink2); }
+a { color: var(--model); }
+.top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.theme { flex: none; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>The at-bat as a zero-sum game</h1><button class="theme" id="theme" aria-label="Toggle dark mode">◐</button></div>
+  <p class="lede">Each of the 12 ball-strike counts is a 2×2 game: the batter chooses <b>take</b> or <b>swing</b>, the pitcher
+    throws in the <b>zone</b> or <b>out of it (chase)</b>. Payoffs are run values; positive is good for the batter. The counts
+    link into one stochastic game solved backward from full counts. Pick a game, pick a count, and test your own mix.</p>
+
+  <section class="card" aria-labelledby="g-h">
+    <h2 id="g-h">Which game</h2>
+    <div class="controls" style="margin-top:10px">
+      <div class="seg" role="group" aria-label="Game">
+        <button id="g-league" aria-pressed="true">League</button>
+        <button id="g-types" aria-pressed="false">Type matchup</button>
+      </div>
+      <label>Batter type<select id="bt"></select></label>
+      <label>Pitcher type<select id="pt"></select></label>
+    </div>
+    <div class="controls" style="margin-top:10px">
+      <label>Find a batter<input type="text" id="find-b" list="list-b" placeholder="e.g. Luis Robert"></label>
+      <label>Find a pitcher<input type="text" id="find-p" list="list-p" placeholder="e.g. Nick Martinez"></label>
+    </div>
+    <datalist id="list-b"></datalist><datalist id="list-p"></datalist>
+    <div class="found" id="found"></div>
+    <div class="game-title" id="game-title"></div>
+    <div class="small" id="game-sub"></div>
+  </section>
+
+  <section class="card grid2">
+    <div>
+      <h3>Count values (runs, batter's view)</h3>
+      <div class="ladder" id="ladder" role="group" aria-label="Counts"></div>
+      <p class="small" style="margin-top:8px">Balls across, strikes down. Warmer = better for the batter, relative to this game's 0-0.</p>
+    </div>
+    <div>
+      <h3 id="m-h">Payoff matrix</h3>
+      <div class="scroll"><table class="matrix" id="matrix"></table></div>
+      <div class="legend"><span><span class="sw" style="background:var(--model)"></span>Equilibrium</span>
+        <span><span class="sw" style="background:var(--observed)"></span>Observed</span></div>
+      <div class="bars" id="bars"></div>
+      <div class="stat" id="stat"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Set your own mix</h2>
+    <p class="small">Fix one side's strategy at this count and see what the other side's best response is worth.
+      Gains are runs per 100 pitches at this count, compared with the equilibrium value.</p>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <h3>Pitcher: chase share</h3>
+        <div class="slider-row"><input type="range" id="sq" min="0" max="100" step="0.1" aria-label="Pitcher chase share"><span id="sq-v"></span></div>
+        <div class="btnrow"><button data-set="q-eq">Equilibrium</button><button data-set="q-obs">Observed</button>
+          <button data-set="q-0">All zone</button><button data-set="q-100">All chase</button></div>
+        <div class="out" id="sq-out"></div>
+      </div>
+      <div>
+        <h3>Batter: swing share</h3>
+        <div class="slider-row"><input type="range" id="sp" min="0" max="100" step="0.1" aria-label="Batter swing share"><span id="sp-v"></span></div>
+        <div class="btnrow"><button data-set="p-eq">Equilibrium</button><button data-set="p-obs">Observed</button>
+          <button data-set="p-0">Always take</button><button data-set="p-100">Always swing</button></div>
+        <div class="out" id="sp-out"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Type vs type: value of 0-0</h2>
+    <p class="small">Types come from 2025 behavior; each pairing's 12-count game is estimated on 2026 pitches between players of
+      those types. Brackets: 90% interval from resampling games. Click a cell to explore that game.</p>
+    <div class="scroll" style="margin-top:10px"><table class="heat" id="heat"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>The types</h2>
+    <p class="small">Median splits among 2025 regulars. Examples are the five players with the most pitches in each type.</p>
+    <h3 style="margin-top:12px">Batters</h3><div class="types" id="types-b"></div>
+    <h3 style="margin-top:16px">Pitchers</h3><div class="types" id="types-p"></div>
+  </section>
+
+  <footer>
+    <p><b>Read with care.</b> The model's batter commits before seeing the pitch's location, which real batters don't. That is the
+      main reason equilibrium and observed behavior differ (see the repository's DECISIONS.md and RESULTS.md).</p>
+    <p>Data: MLB Statcast via pybaseball. Code, tables and figures: <a href="https://github.com/aiyer9175/math167finalproj">github.com/aiyer9175/math167finalproj</a>.
+      Generated __GENERATED__.</p>
+  </footer>
+</main>
+<script>
+/*__SOLVER__*/
+const DATA = /*__DATA__*/;
+const COUNTS = ["0-0","1-0","2-0","3-0","0-1","1-1","2-1","3-1","0-2","1-2","2-2","3-2"];
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 3) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d);
+const pct = x => Math.round(100 * x) + "%";
+const TIE = 1e-4;  // runs per pitch; smaller differences count as indifference (slider steps are 0.1%)
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const short = t => t.split(" (")[0];
+const state = { mode: "league", bt: DATA.types.batter[0].type, pt: DATA.types.pitcher[0].type, count: "0-0" };
+
+function game() {
+  if (state.mode === "league") return DATA.league;
+  return DATA.types.games[state.bt + "||" + state.pt];
+}
+function tint(x, lim) {  // diverging fill on the card surface: warm = batter, cool = pitcher
+  const t = Math.max(-1, Math.min(1, x / lim));
+  return `rgba(var(${t >= 0 ? "--warm" : "--cool"}), ${(0.75 * Math.abs(t)).toFixed(3)})`;
+}
+
+function renderGame() {
+  const g = game();
+  $("g-league").setAttribute("aria-pressed", state.mode === "league");
+  $("g-types").setAttribute("aria-pressed", state.mode === "types");
+  $("bt").disabled = $("pt").disabled = state.mode === "league";
+  if (state.mode === "league") {
+    $("game-title").textContent = `League game, estimated on ${DATA.seasons.estimate}`;
+    $("game-sub").textContent = `${(g.pitches / 1000).toFixed(0)}k pitches. Observed shares from ${DATA.seasons.check}.`;
+  } else {
+    $("game-title").textContent = `${short(state.bt)} batters vs ${state.pt} pitchers`;
+    $("game-sub").textContent = `${(g.pitches / 1000).toFixed(1)}k pitches in ${DATA.seasons.games} (${g.batters} batters, ` +
+      `${g.pitchers} pitchers). 0-0 value ${fmt(g.v00)} [${fmt(g.lo)}, ${fmt(g.hi)}].`;
+  }
+  const v0 = g.counts["0-0"].value;
+  const lim = Math.max(...COUNTS.map(c => Math.abs(g.counts[c].value - v0)));
+  const L = $("ladder");
+  L.innerHTML = '<div></div>' + [0, 1, 2, 3].map(b => `<div class="hdr">${b} ball${b === 1 ? "" : "s"}</div>`).join("");
+  for (let s = 0; s < 3; s++) {
+    L.insertAdjacentHTML("beforeend", `<div class="hdr">${s}K</div>`);
+    for (let b = 0; b < 4; b++) {
+      const c = `${b}-${s}`, v = g.counts[c].value;
+      L.insertAdjacentHTML("beforeend", `<button class="cell" data-c="${c}" aria-pressed="${c === state.count}"
+        style="background:${tint(v - v0, lim)}"><div class="c">${c}</div><div class="v">${fmt(v)}</div></button>`);
+    }
+  }
+  L.querySelectorAll(".cell").forEach(el => el.onclick = () => { state.count = el.dataset.c; renderGame(); });
+  renderCount(true);
+  renderHeat();
+}
+
+function renderCount(resetSliders) {
+  const g = game(), k = g.counts[state.count], A = k.matrix, sol = solve2x2(A);
+  $("m-h").textContent = `Payoff matrix at ${state.count} (value ${fmt(sol.v)})`;
+  const lim = Math.max(...A.flat().map(x => Math.abs(x - sol.v)));
+  const td = (i, j) => `<td style="background:${tint(A[i][j] - sol.v, lim * 1.3)}">${fmt(A[i][j])}</td>`;
+  $("matrix").innerHTML = `<tr><th></th><th>zone</th><th>chase</th></tr>
+    <tr><th>take</th>${td(0, 0)}${td(0, 1)}</tr><tr><th>swing</th>${td(1, 0)}${td(1, 1)}</tr>`;
+  const bar = (lab, eq, obs) => `<div>${lab}</div><div><div class="track"><div class="fill" style="width:${100 * eq}%;background:var(--model)"></div></div>
+      <div class="track" style="margin-top:3px"><div class="fill" style="width:${100 * obs}%;background:var(--observed)"></div></div></div>
+      <div>${pct(eq)}<br><span class="muted">${pct(obs)}</span></div>`;
+  $("bars").innerHTML = bar("Swing", sol.p[1], k.obs_p[1]) + bar("Chase", sol.q[1], k.obs_q[1]);
+  const gb = batterGain(A, k.obs_q, sol.v), gp = pitcherGain(A, k.obs_p, sol.v);
+  $("stat").innerHTML = `Against the observed pitch mix, a best-responding batter gains <b>${(100 * gb).toFixed(2)}</b> runs/100 pitches;
+    against the observed swing rate, a best-responding pitcher gains <b>${(100 * gp).toFixed(2)}</b>. ` +
+    (sol.saddle ? "This count has a saddle point (both sides pure)." : "") + ` <span class="muted">n = ${k.n.toLocaleString()} pitches.</span>`;
+  if (resetSliders) { $("sq").value = (100 * sol.q[1]).toFixed(1); $("sp").value = (100 * sol.p[1]).toFixed(1); }
+  renderMix();
+}
+
+function renderMix() {
+  const k = game().counts[state.count], A = k.matrix, sol = solve2x2(A);
+  const qc = $("sq").value / 100, ps = $("sp").value / 100, q = [1 - qc, qc], p = [1 - ps, ps];
+  $("sq-v").textContent = (100 * qc).toFixed(1) + "%"; $("sp-v").textContent = (100 * ps).toFixed(1) + "%";
+  const r = rowPayoffs(A, q), best = r[1] > r[0] + TIE ? "swing" : r[0] > r[1] + TIE ? "take" : "either (indifferent, as at equilibrium)";
+  $("sq-out").innerHTML = `Take is worth ${fmt(r[0])}, swing ${fmt(r[1])}. Batter's best response: <b>${best}</b>,
+    gaining <b>${(100 * batterGain(A, q, sol.v)).toFixed(2)}</b> runs/100 pitches over the equilibrium value.`;
+  const c = colPayoffs(A, p), bestP = c[1] < c[0] - TIE ? "chase" : c[0] < c[1] - TIE ? "zone" : "either (indifferent, as at equilibrium)";
+  $("sp-out").innerHTML = `Zone is worth ${fmt(c[0])}, chase ${fmt(c[1])} to the batter. Pitcher's best response: <b>${bestP}</b>,
+    gaining <b>${(100 * pitcherGain(A, p, sol.v)).toFixed(2)}</b> runs/100 pitches.`;
+}
+
+function renderHeat() {
+  const T = DATA.types, gs = T.games;
+  const vals = Object.values(gs).map(g => g.v00), mid = vals.reduce((a, b) => a + b) / vals.length;
+  const lim = Math.max(...vals.map(v => Math.abs(v - mid))) * 1.4;
+  let h = "<tr><th>Pitcher type \\ batter type</th>" + T.batter.map(b => `<th>${esc(short(b.type))}</th>`).join("") + "</tr>";
+  for (const p of T.pitcher) {
+    h += `<tr><th>${esc(p.type)}</th>`;
+    for (const b of T.batter) {
+      const g = gs[b.type + "||" + p.type], on = state.mode === "types" && state.bt === b.type && state.pt === p.type;
+      h += `<td><button data-b="${esc(b.type)}" data-p="${esc(p.type)}" aria-pressed="${on}" style="background:${tint(g.v00 - mid, lim)}"
+        title="${(g.pitches / 1000).toFixed(1)}k pitches">${fmt(g.v00)}<span class="ci">[${fmt(g.lo)}, ${fmt(g.hi)}]</span></button></td>`;
+    }
+    h += "</tr>";
+  }
+  $("heat").innerHTML = h;
+  $("heat").querySelectorAll("button").forEach(el => el.onclick = () => {
+    Object.assign(state, { mode: "types", bt: el.dataset.b, pt: el.dataset.p });
+    $("bt").value = state.bt; $("pt").value = state.pt; renderGame();
+    $("game-title").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+}
+
+function init() {
+  const T = DATA.types;
+  $("bt").innerHTML = T.batter.map(b => `<option value="${esc(b.type)}">${esc(b.type)}</option>`).join("");
+  $("pt").innerHTML = T.pitcher.map(p => `<option value="${esc(p.type)}">${esc(p.type)}</option>`).join("");
+  $("bt").onchange = e => { state.bt = e.target.value; renderGame(); };
+  $("pt").onchange = e => { state.pt = e.target.value; renderGame(); };
+  $("g-league").onclick = () => { state.mode = "league"; renderGame(); };
+  $("g-types").onclick = () => { state.mode = "types"; renderGame(); };
+  $("sq").oninput = $("sp").oninput = renderMix;
+  document.querySelectorAll("[data-set]").forEach(el => el.onclick = () => {
+    const k = game().counts[state.count], sol = solve2x2(k.matrix), [side, what] = el.dataset.set.split("-");
+    const v = what === "eq" ? (side === "q" ? sol.q[1] : sol.p[1]) : what === "obs" ? (side === "q" ? k.obs_q[1] : k.obs_p[1]) : +what / 100;
+    $(side === "q" ? "sq" : "sp").value = (100 * v).toFixed(1); renderMix();
+  });
+  const byName = { B: {}, P: {} };
+  for (const [name, side, type, extra] of DATA.players) byName[side][name.toLowerCase()] = { name, type, extra };
+  $("list-b").innerHTML = DATA.players.filter(x => x[1] === "B").map(x => `<option value="${esc(x[0])}">`).join("");
+  $("list-p").innerHTML = DATA.players.filter(x => x[1] === "P").map(x => `<option value="${esc(x[0])}">`).join("");
+  const find = (side, input) => {
+    const hit = byName[side][input.value.trim().toLowerCase()];
+    if (!hit) { $("found").textContent = input.value.trim() ? "Not found (types cover 2025 regulars only)." : ""; return; }
+    state.mode = "types";
+    if (side === "B") { state.bt = hit.type; $("bt").value = hit.type; } else { state.pt = hit.type; $("pt").value = hit.type; }
+    $("found").textContent = `${hit.name}: ${hit.type}${hit.extra ? " · " + hit.extra : ""}`;
+    renderGame();
+  };
+  $("find-b").onchange = e => find("B", e.target); $("find-p").onchange = e => find("P", e.target);
+  const card = (t, lines) => `<div class="type"><b>${esc(t.type)}</b>${lines}<div class="muted">${esc(t.examples)}</div></div>`;
+  $("types-b").innerHTML = T.batter.map(b => card(b, `<div>${b.players} players · chase ${pct(b.chase)} · zone swing ${pct(b.zone_swing)}</div>`)).join("");
+  $("types-p").innerHTML = T.pitcher.map(p => card(p, `<div>${p.players} players (${p.starters} starters) · zone ${pct(p.zone)} · whiff ${pct(p.whiff)} · ${p.arsenal.toFixed(1)} pitches</div>`)).join("");
+  const root = document.documentElement;
+  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+  $("theme").onclick = () => {
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+  };
+  renderGame();
+}
+init();
+</script>
+</body>
+</html>

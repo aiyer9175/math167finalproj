@@ -225,6 +225,53 @@ Bootstrap (games resampled):
 | obs_swing_w | 0.475 | 0.476 | 0.477 | 200 |
 | out_of_zone_gap | 0.067 | 0.072 | 0.078 | 200 |
 
+## Type vs type (types from 2025, games on 2026 pitches)
+
+| side | type | players | examples | mean_chase_rate | mean_zone_swing_rate | mean_zone_rate | mean_whiff_rate | mean_arsenal_size | mean_starter_share | starters |
+|---|---|---|---|---|---|---|---|---|---|---|
+| batter | chaser, passive in zone (high chase, low zone swing) | 50 | Elly De La Cruz; José Ramírez; Heliot Ramos; Jarren Duran; Cody Bellinger | 0.313 | 0.637 | nan | nan | nan | nan | nan |
+| batter | free swinger (high chase, high zone swing) | 102 | Cal Raleigh; Riley Greene; Manny Machado; Eugenio Suárez; Christian Walker | 0.332 | 0.722 | nan | nan | nan | nan | nan |
+| batter | patient (low chase, low zone swing) | 103 | Matt Olson; Kyle Schwarber; Geraldo Perdomo; Juan Soto; James Wood | 0.230 | 0.618 | nan | nan | nan | nan | nan |
+| batter | selective attacker (low chase, high zone swing) | 50 | Rafael Devers; Francisco Lindor; Willy Adames; Aaron Judge; Bryan Reynolds | 0.243 | 0.694 | nan | nan | nan | nan | nan |
+| pitcher | edge/out-of-zone, misses bats, 2-3 pitches | 38 | Dylan Cease; Kevin Gausman; Framber Valdez; Jack Flaherty; Spencer Strider | nan | nan | 0.474 | 0.323 | 2.763 | 0.137 | 5.000 |
+| pitcher | edge/out-of-zone, misses bats, 4+ pitches | 70 | Carlos Rodón; Max Fried; Robbie Ray; Jesús Luzardo; Freddy Peralta | nan | nan | 0.480 | 0.292 | 4.471 | 0.555 | 38.000 |
+| pitcher | edge/out-of-zone, pitches to contact, any arsenal | 74 | Logan Webb; Zac Gallen; Luis Castillo; Brandon Pfaadt; Brady Singer | nan | nan | 0.493 | 0.225 | 4.811 | 0.678 | 51.000 |
+| pitcher | strike-thrower, misses bats, 2-3 pitches | 32 | Cristopher Sánchez; Chris Sale; Hunter Greene; Ben Brown; Tony Santillan | nan | nan | 0.531 | 0.300 | 2.719 | 0.182 | 7.000 |
+| pitcher | strike-thrower, misses bats, 4+ pitches | 42 | Garrett Crochet; Tarik Skubal; Joe Ryan; Shane Baz; Bryan Woo | nan | nan | 0.530 | 0.288 | 4.524 | 0.636 | 26.000 |
+| pitcher | strike-thrower, pitches to contact, 2-3 pitches | 28 | Lucas Giolito; Drew Rasmussen; Shota Imanaga; Tanner Gordon; Eduard Bazardo | nan | nan | 0.545 | 0.216 | 2.750 | 0.183 | 5.000 |
+| pitcher | strike-thrower, pitches to contact, 4+ pitches | 80 | Yusei Kikuchi; Tanner Bibee; Jake Irvin; Sandy Alcantara; Mitch Keller | nan | nan | 0.530 | 0.216 | 4.812 | 0.620 | 52.000 |
+
+| batter_type | pitcher_type | pitches | value_0_0 | value_0_0_p05 | value_0_0_p95 | eq_chase_w | obs_chase_w | batter_gain_per100 | pitcher_gain_per100 | actual_k_rate | actual_bb_rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| chaser, passive in zone (high chase, low zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | 3632 | -0.082 | -0.096 | -0.067 | 0.641 | 0.558 | 1.496 | 0.818 | 0.239 | 0.089 |
+| chaser, passive in zone (high chase, low zone swing) | edge/out-of-zone, misses bats, 4+ pitches | 8852 | -0.066 | -0.080 | -0.056 | 0.626 | 0.543 | 1.372 | 0.953 | 0.224 | 0.075 |
+| chaser, passive in zone (high chase, low zone swing) | edge/out-of-zone, pitches to contact, any arsenal | 9561 | -0.053 | -0.065 | -0.042 | 0.664 | 0.530 | 1.425 | 0.946 | 0.184 | 0.065 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, misses bats, 2-3 pitches | 3483 | -0.088 | -0.103 | -0.077 | 0.607 | 0.509 | 1.250 | 0.675 | 0.253 | 0.062 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, misses bats, 4+ pitches | 5375 | -0.080 | -0.095 | -0.069 | 0.647 | 0.516 | 1.694 | 0.666 | 0.223 | 0.070 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, pitches to contact, 2-3 pitches | 2504 | -0.069 | -0.088 | -0.055 | 0.583 | 0.504 | 1.542 | 0.731 | 0.192 | 0.086 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, pitches to contact, 4+ pitches | 9277 | -0.042 | -0.052 | -0.032 | 0.611 | 0.511 | 1.014 | 1.188 | 0.166 | 0.069 |
+| free swinger (high chase, high zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | 8633 | -0.082 | -0.091 | -0.069 | 0.626 | 0.569 | 1.550 | 0.757 | 0.267 | 0.094 |
+| free swinger (high chase, high zone swing) | edge/out-of-zone, misses bats, 4+ pitches | 22144 | -0.076 | -0.083 | -0.069 | 0.597 | 0.569 | 1.153 | 0.641 | 0.245 | 0.080 |
+| free swinger (high chase, high zone swing) | edge/out-of-zone, pitches to contact, any arsenal | 22823 | -0.057 | -0.063 | -0.051 | 0.609 | 0.544 | 1.310 | 0.542 | 0.198 | 0.074 |
+| free swinger (high chase, high zone swing) | strike-thrower, misses bats, 2-3 pitches | 7860 | -0.086 | -0.095 | -0.077 | 0.630 | 0.515 | 1.514 | 0.363 | 0.286 | 0.052 |
+| free swinger (high chase, high zone swing) | strike-thrower, misses bats, 4+ pitches | 13848 | -0.082 | -0.091 | -0.075 | 0.621 | 0.522 | 1.213 | 0.592 | 0.275 | 0.058 |
+| free swinger (high chase, high zone swing) | strike-thrower, pitches to contact, 2-3 pitches | 5777 | -0.074 | -0.084 | -0.063 | 0.613 | 0.520 | 1.433 | 0.673 | 0.198 | 0.077 |
+| free swinger (high chase, high zone swing) | strike-thrower, pitches to contact, 4+ pitches | 23028 | -0.056 | -0.064 | -0.048 | 0.633 | 0.513 | 1.253 | 0.526 | 0.193 | 0.063 |
+| patient (low chase, low zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | 7957 | -0.087 | -0.100 | -0.076 | 0.626 | 0.533 | 1.699 | 1.184 | 0.231 | 0.116 |
+| patient (low chase, low zone swing) | edge/out-of-zone, misses bats, 4+ pitches | 21367 | -0.076 | -0.084 | -0.069 | 0.608 | 0.535 | 1.413 | 1.028 | 0.239 | 0.112 |
+| patient (low chase, low zone swing) | edge/out-of-zone, pitches to contact, any arsenal | 23716 | -0.051 | -0.059 | -0.043 | 0.625 | 0.517 | 1.345 | 1.383 | 0.188 | 0.102 |
+| patient (low chase, low zone swing) | strike-thrower, misses bats, 2-3 pitches | 7795 | -0.085 | -0.096 | -0.072 | 0.650 | 0.509 | 1.749 | 0.963 | 0.258 | 0.088 |
+| patient (low chase, low zone swing) | strike-thrower, misses bats, 4+ pitches | 13027 | -0.078 | -0.086 | -0.069 | 0.602 | 0.498 | 1.643 | 0.767 | 0.245 | 0.086 |
+| patient (low chase, low zone swing) | strike-thrower, pitches to contact, 2-3 pitches | 5879 | -0.056 | -0.070 | -0.041 | 0.643 | 0.499 | 1.680 | 1.049 | 0.195 | 0.087 |
+| patient (low chase, low zone swing) | strike-thrower, pitches to contact, 4+ pitches | 22838 | -0.048 | -0.057 | -0.039 | 0.631 | 0.500 | 1.245 | 1.335 | 0.193 | 0.091 |
+| selective attacker (low chase, high zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | 3650 | -0.079 | -0.092 | -0.063 | 0.564 | 0.546 | 1.545 | 0.860 | 0.236 | 0.096 |
+| selective attacker (low chase, high zone swing) | edge/out-of-zone, misses bats, 4+ pitches | 10278 | -0.085 | -0.096 | -0.071 | 0.600 | 0.544 | 1.174 | 0.819 | 0.228 | 0.093 |
+| selective attacker (low chase, high zone swing) | edge/out-of-zone, pitches to contact, any arsenal | 10578 | -0.058 | -0.069 | -0.048 | 0.646 | 0.527 | 1.786 | 0.857 | 0.176 | 0.099 |
+| selective attacker (low chase, high zone swing) | strike-thrower, misses bats, 2-3 pitches | 4047 | -0.091 | -0.106 | -0.080 | 0.606 | 0.510 | 1.510 | 0.779 | 0.270 | 0.083 |
+| selective attacker (low chase, high zone swing) | strike-thrower, misses bats, 4+ pitches | 5945 | -0.092 | -0.102 | -0.080 | 0.592 | 0.520 | 1.417 | 0.577 | 0.274 | 0.085 |
+| selective attacker (low chase, high zone swing) | strike-thrower, pitches to contact, 2-3 pitches | 2717 | -0.078 | -0.096 | -0.060 | 0.593 | 0.502 | 1.346 | 0.954 | 0.214 | 0.091 |
+| selective attacker (low chase, high zone swing) | strike-thrower, pitches to contact, 4+ pitches | 10509 | -0.066 | -0.074 | -0.057 | 0.614 | 0.509 | 1.658 | 0.672 | 0.182 | 0.083 |
+
 ## 2x2 closed-form formulas vs LP
 
 | count | lp_p_take | lp_q_zone | lp_value | saddle_points | formula_p_take | formula_q_zone | formula_value | max_abs_diff |
@@ -304,6 +351,10 @@ Bootstrap (games resampled):
 ### fig11_robustness
 
 ![fig11_robustness](outputs/figures/fig11_robustness.png)
+
+### fig12_type_matchups
+
+![fig12_type_matchups](outputs/figures/fig12_type_matchups.png)
 
 ### fig1_payoff_heatmaps
 

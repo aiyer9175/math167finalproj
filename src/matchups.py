@@ -11,6 +11,7 @@ type_games.csv to outputs/tables/.
 from __future__ import annotations
 
 import logging
+import re
 import multiprocessing as mp
 import warnings
 
@@ -88,6 +89,12 @@ def pitcher_types(df: pd.DataFrame) -> pd.DataFrame:
     return t.reset_index()
 
 
+def title_name(s: str) -> str:
+    """Chadwick stores lowercase names; title-case them, keeping McX capitalized (mccutchen -> McCutchen)."""
+    s = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), str(s).title())
+    return re.sub(r"\b([B-DF-HJ-NP-TV-Z][b-df-hj-np-tv-z])\b", lambda m: m.group(1).upper(), s)  # Tj -> TJ
+
+
 def player_names(cfg: dict, batter_ids, pitcher_ids) -> dict:
     """MLBAM id -> 'First Last'. Pitchers from Statcast's player_name; batters from the Chadwick register."""
     path = INTERIM / "player_names.parquet"
@@ -103,7 +110,7 @@ def player_names(cfg: dict, batter_ids, pitcher_ids) -> dict:
             warnings.simplefilter("ignore")
             b = playerid_reverse_lookup([int(i) for i in batter_ids], key_type="mlbam")
         b = pd.DataFrame({"id": b["key_mlbam"].astype(int),
-                          "name": (b["name_first"].str.title() + " " + b["name_last"].str.title())})
+                          "name": [title_name(f) + " " + title_name(l) for f, l in zip(b["name_first"], b["name_last"])]})
         names = pd.concat([p, b]).drop_duplicates("id")
         names.to_parquet(path, index=False)
     m = dict(zip(names["id"], names["name"]))
@@ -143,7 +150,9 @@ def solve_pairings(cfg: dict, bt: pd.DataFrame, pt: pd.DataFrame):
             o = mc[mc["count"] == c].set_index(["player", "action"])
             by_count.append({"batter_type": bty, "pitcher_type": pty, "count": c, "n": int(o["n_pitches"].iloc[0]),
                              "value": sol.value[st], "eq_swing": sol.p[st][1], "obs_swing": o.loc[("batter", "swing"), "observed"],
-                             "eq_chase": sol.q[st][1], "obs_chase": o.loc[("pitcher", "chase"), "observed"]})
+                             "eq_chase": sol.q[st][1], "obs_chase": o.loc[("pitcher", "chase"), "observed"],
+                             **{f"m_{ba}_{pa}": sol.matrix[st][i, j] for i, ba in enumerate(b_acts)
+                                for j, pa in enumerate(p_acts)}})
         bc = pd.DataFrame(by_count[-12:])
         w = bc["n"] / bc["n"].sum()
         ex = out["exploitability"].set_index("count").loc["pitch-weighted"]

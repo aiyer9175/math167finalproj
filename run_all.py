@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from count_game import all_equilibria_table
-from src import baseline, compare, estimate, figures, labels, matchups, observed, paper_tables, robustness, situations
+from src import baseline, compare, estimate, figures, labels, matchups, observed, paper_tables, robustness, site, situations
 from src.estimate import default_variant, variant_name
 from src.labels import TABLES
 from src.pull import ROOT, load_config
@@ -165,6 +165,7 @@ def main():
     matchups.main()
     figures.main()
     write_results(cfg, summaries)
+    site.main()
     print(pd.DataFrame(summaries).T.round(3).to_string())
 
 
