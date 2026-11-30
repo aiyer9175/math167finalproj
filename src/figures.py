@@ -230,8 +230,43 @@ def fig_swing_by_location(suffix=""):
     save(fig, "fig8_swing_by_location")
 
 
+def fig_situations(counts=("0-0", "1-2", "3-1")):
+    """Equilibrium swing and chase shares at a few counts across base-out situations (RE24 payoffs)."""
+    path = TABLES / "situations_equilibria.csv"
+    if not path.exists():
+        return
+    eq = pd.read_csv(path)
+    sits = [s for s in eq["situation"].unique() if not s.startswith("all states")]
+    shades = ["#9ec5f4", "#5598e7", "#256abf", "#0d366b"]  # ordinal steps of one hue: situations are categories,
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)  # but ordered here only for reading
+    for ax, (action, title) in zip(axes, [("swing", "Batter: equilibrium swing share"),
+                                          ("chase", "Pitcher: equilibrium chase share")]):
+        t = eq[(eq["action"] == action) & eq["count"].isin(counts)].pivot_table(
+            index="count", columns="situation", values="lp_prob").loc[list(counts), sits]
+        x = np.arange(len(counts))
+        w = 0.8 / len(sits)
+        for k, sit in enumerate(sits):
+            xs = x + (k - (len(sits) - 1) / 2) * w
+            ax.bar(xs, t[sit], w - 0.02, color=shades[k], label=sit)
+            for xi, v in zip(xs, t[sit]):
+                if v < 0.005:  # a pure strategy: say so rather than leave an empty slot
+                    ax.text(xi, 0.01, "0", ha="center", va="bottom", fontsize=9, color=INK2)
+        ref = eq[(eq["action"] == action) & eq["count"].isin(counts) & eq["situation"].str.startswith("all states")]
+        ref = ref.set_index("count")["lp_prob"].loc[list(counts)]
+        ax.scatter(x, ref, marker="_", s=900, color=INK, lw=2, zorder=4, label="all states (reference)")
+        ax.set_xticks(x, counts)
+        ax.tick_params(axis="x", length=0, colors=INK2)
+        ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
+        ax.set_ylim(0, 1)
+        ax.set_title(title, fontsize=11)
+    axes[0].legend(loc="upper left", fontsize=8.5)
+    fig.suptitle("Same count, different situation (RE24 payoffs)", x=0.01, ha="left", fontsize=12, fontweight="bold")
+    fig.tight_layout()
+    save(fig, "fig9_situations")
+
+
 def main():
-    for f in [fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
+    for f in [fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
               fig_pooled_vs_count, fig_reaction, fig_swing_by_location]:
         f()
     print("wrote", len(list(FIGS.glob("*.png"))), "figures to", FIGS)

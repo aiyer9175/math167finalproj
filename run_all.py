@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from count_game import all_equilibria_table
-from src import baseline, compare, estimate, figures, labels, observed
+from src import baseline, compare, estimate, figures, labels, observed, situations
 from src.estimate import default_variant, variant_name
 from src.labels import TABLES
 from src.pull import ROOT, load_config
@@ -76,6 +76,18 @@ def write_results(cfg: dict, summaries: dict):
         "",
         md_table(base),
         "",
+        "## Situations (RE24 payoffs)",
+        "",
+        md_table(pd.read_csv(TABLES / "situations_terminal_values.csv")),
+        "",
+        md_table(pd.read_csv(TABLES / "situations_equilibria.csv").pivot_table(
+            index=["count", "player", "action"], columns="situation", values="lp_prob").reset_index()),
+        "",
+        "RE24 (runs to end of half-inning):",
+        "",
+        md_table(pd.read_csv(TABLES / "re24.csv").pivot(index="runners", columns="outs", values="re")
+                 .reindex(situations.RUNNERS).reset_index()),
+        "",
         "## How plate appearances end, from each count",
         "",
         md_table(pr),
@@ -121,6 +133,7 @@ def main():
         }
     observed.main(["--season", str(chk)])
     baseline.main([])
+    situations.main()
     figures.main()
     write_results(cfg, summaries)
     print(pd.DataFrame(summaries).T.round(3).to_string())
