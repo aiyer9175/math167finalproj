@@ -1,0 +1,23 @@
+variant,count,share,main_eq,variant_eq,variant_obs,reasons
+late and close,3-0,out_of_zone,0.12852352316721652,0.025438025579373424,0.4028268551236749,equilibrium moves -0.10
+waste split (zone/chase/waste),0-0,out_of_zone,0.6146435990556551,0.5145093937950316,0.45071095312152853,equilibrium moves -0.10
+waste split (zone/chase/waste),0-1,out_of_zone,0.6387631759669727,0.5268356937592669,0.5404430255187946,equilibrium moves -0.11
+waste split (zone/chase/waste),0-2,swing,0.5157013666936412,0.3133114082353662,0.4997485120295079,equilibrium moves -0.20
+waste split (zone/chase/waste),0-2,out_of_zone,0.8039866651184762,0.6441146842429916,0.6759787073518317,equilibrium moves -0.16; equilibrium-vs-observed direction flips
+waste split (zone/chase/waste),1-1,out_of_zone,0.5419927474568713,0.4482873651221905,0.48937161246612465,equilibrium-vs-observed direction flips
+waste split (zone/chase/waste),1-2,swing,0.5776555581459899,0.38291014863757544,0.5709325611214361,equilibrium moves -0.19
+waste split (zone/chase/waste),1-2,out_of_zone,0.7438232686816602,0.5712409708353644,0.6156516978576883,equilibrium moves -0.17; equilibrium-vs-observed direction flips
+waste split (zone/chase/waste),2-2,swing,0.6582775280656263,0.48802004149704903,0.6422976942034367,equilibrium moves -0.17
+waste split (zone/chase/waste),2-2,out_of_zone,0.5794483485945581,0.4277424665388423,0.5243408392694372,equilibrium moves -0.15; equilibrium-vs-observed direction flips
+waste split (zone/chase/waste),3-2,swing,0.8291688514142275,0.7035490147711335,0.7059943977591037,equilibrium moves -0.13
+"detailed 3x4, median split",3-0,swing,0.7801167260099111,0.26284715961216154,0.08205055783081483,equilibrium moves -0.52
+"detailed 3x4, median split",3-0,out_of_zone,0.12852352316721652,0.0,0.3700042366897331,equilibrium moves -0.13; becomes a pure strategy
+"detailed 3x4, terciles",1-0,out_of_zone,0.49208288752204166,0.5930923071882402,0.44021281312347593,equilibrium moves +0.10
+"detailed 3x4, terciles",2-1,out_of_zone,0.3806636188950462,0.44876955095025717,0.4244207121545883,equilibrium-vs-observed direction flips
+"detailed 3x4, terciles",3-0,swing,0.7801167260099111,0.8992780708933087,0.08205055783081483,equilibrium moves +0.12
+"detailed 3x4, terciles",3-0,out_of_zone,0.12852352316721652,0.004851560610060975,0.3700042366897331,equilibrium moves -0.12
+"detailed 3x4, sd split",2-1,out_of_zone,0.3806636188950462,0.47128926621204764,0.4244207121545883,equilibrium-vs-observed direction flips
+"detailed 3x4, sd split",3-0,swing,0.7801167260099111,0.9061276346431291,0.08205055783081483,equilibrium moves +0.13
+"detailed 3x4, sd split",3-0,out_of_zone,0.12852352316721652,0.0005998812275442788,0.3700042366897331,equilibrium moves -0.13
+"detailed 3x4, missing bat speed = controlled",3-0,swing,0.7801167260099111,0.26284715961216776,0.08295711060948086,equilibrium moves -0.52
+"detailed 3x4, missing bat speed = controlled",3-0,out_of_zone,0.12852352316721652,0.0,0.37020316027088035,equilibrium moves -0.13; becomes a pure strategy

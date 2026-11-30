@@ -5,6 +5,7 @@ used only by the detailed scheme). `apply_scheme` then maps these to the batter/
 SCHEMES (see DECISIONS.md #18):
     simple        take/swing x zone/chase                          (main model)
     fb_secondary  take/swing x FB_zone/SEC_zone/chase              (variant)
+    waste         take/swing x zone/chase/waste                    (robustness; DECISIONS.md #10)
     detailed      take/controlled/max x FB_zone/BR_zone/OS_zone/chase (original spec model; extension)
 
 Usage: python -m src.labels --season 2025 [--split median|terciles|sd]
@@ -38,6 +39,7 @@ B_ACTS = {
 SCHEMES = {
     "simple": (["take", "swing"], ["zone", "chase"]),
     "fb_secondary": (["take", "swing"], ["FB_zone", "SEC_zone", "chase"]),
+    "waste": (["take", "swing"], ["zone", "chase", "waste"]),
     "detailed": (None, P_ACTS),  # batter actions depend on the bat-speed split
 }
 SWINGS = {"swinging_strike", "swinging_strike_blocked", "foul", "foul_tip", "hit_into_play"}
@@ -189,6 +191,19 @@ def label_pitches(raw: pd.DataFrame, split: str = "median", min_batter_swings: i
     return df.drop(columns=["des"], errors="ignore").reset_index(drop=True), d.table(), missingness
 
 
+ZONE_HALF_WIDTH_FT = (17 / 2 + 1.45) / 12  # half the plate plus a ball's radius
+WASTE_SCALE = 2.0  # Savant-style attack zones: waste lies beyond 200% of the zone's half-size from its center
+
+
+def is_waste(df: pd.DataFrame) -> pd.Series:
+    """Out-of-zone pitch more than WASTE_SCALE zone half-sizes from the zone center (NaN if location unknown)."""
+    half_h = (df["sz_top"] - df["sz_bot"]) / 2
+    dx = df["plate_x"].abs() / ZONE_HALF_WIDTH_FT
+    dz = (df["plate_z"] - (df["sz_top"] + df["sz_bot"]) / 2).abs() / half_h
+    out = np.maximum(dx, dz) > WASTE_SCALE
+    return out.where(dx.notna() & dz.notna())
+
+
 def apply_scheme(df: pd.DataFrame, scheme: str = "simple", split: str = "median",
                  missing_bat_speed: str = "drop"):
     """Map labeled pitches to one scheme's actions (columns b_act, p_act).
@@ -208,10 +223,14 @@ def apply_scheme(df: pd.DataFrame, scheme: str = "simple", split: str = "median"
         out["b_act"] = out["speed_act"]
         out["p_act"] = out["p_act_detail"]
     else:
+        if scheme == "waste":
+            d.drop("out-of-zone pitch with unknown location", (d.df["zone"] > 9) & is_waste(d.df).isna())
         out, b_acts = d.df.copy(), SCHEMES[scheme][0]
         out["b_act"] = np.where(out["swing"], "swing", "take")
         in_zone = out["zone"] <= 9
-        if scheme == "simple":
+        if scheme == "waste":
+            out["p_act"] = np.where(in_zone, "zone", np.where(is_waste(out).fillna(False), "waste", "chase"))
+        elif scheme == "simple":
             out["p_act"] = np.where(in_zone, "zone", "chase")
         else:
             out["p_act"] = np.where(~in_zone, "chase", np.where(out["pitch_group"] == "FB", "FB_zone", "SEC_zone"))

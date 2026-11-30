@@ -1,4 +1,26 @@
 season,variant,step,n_dropped,n_remaining,share_of_start
+2025,detailed-median_all,start,0,704077,0.0
+2025,detailed-median_all,swing with missing bat_speed,7918,696159,0.011245929067417343
+2024,labels,start,0,711209,0.0
+2024,labels,bunt or pitchout (description),1505,709704,0.0021161149535509254
+2024,labels,intentional ball,0,709704,0.0
+2024,labels,automatic ball/strike (pitch clock),2382,707322,0.003349226458045385
+2024,labels,bunt in play (play text),1155,706167,0.0016239951969111751
+2024,labels,missing zone/pitch_type/balls/strikes,284,705883,0.0003993200311019686
+2024,labels,balls > 3 or strikes > 2,0,705883,0.0
+2024,labels,zone not in 1-9 or 11-14,0,705883,0.0
+2024,labels,pitch_type outside FB/BR/OS groups,2324,703559,0.0032676751840879405
+2024,labels,unmapped description,0,703559,0.0
+2026,labels,start,0,716792,0.0
+2026,labels,bunt or pitchout (description),1875,714917,0.002615821605151843
+2026,labels,intentional ball,0,714917,0.0
+2026,labels,automatic ball/strike (pitch clock),2309,712608,0.00322129711269099
+2026,labels,bunt in play (play text),1589,711019,0.002216821616312682
+2026,labels,missing zone/pitch_type/balls/strikes,368,710651,0.0005133985870378018
+2026,labels,balls > 3 or strikes > 2,0,710651,0.0
+2026,labels,zone not in 1-9 or 11-14,0,710651,0.0
+2026,labels,pitch_type outside FB/BR/OS groups,2374,708277,0.003311978928336254
+2026,labels,unmapped description,0,708277,0.0
 2025,labels,start,0,711897,0.0
 2025,labels,bunt or pitchout (description),1540,710357,0.002163234288106285
 2025,labels,intentional ball,0,710357,0.0
@@ -15,5 +37,9 @@ season,variant,step,n_dropped,n_remaining,share_of_start
 2025,plate_appearances,PA: catcher interference,85,180073,0.0004639510067736847
 2025,plate_appearances,"PA: no terminal outcome (truncated PA, etc.)",435,179638,0.0023743375052535627
 2025,plate_appearances,PA: ball in play with no xwOBA/woba_value,0,179638,0.0
-2025,detailed-median_all,start,0,704077,0.0
-2025,detailed-median_all,swing with missing bat_speed,7918,696159,0.011245929067417343
+2026,plate_appearances,PA: start,0,184288,0.0
+2026,plate_appearances,PA: intentional walk,545,183743,0.002957327661052266
+2026,plate_appearances,PA: PA with a bunt attempt,3109,180634,0.016870333391213754
+2026,plate_appearances,PA: catcher interference,82,180552,0.0004449557214794235
+2026,plate_appearances,"PA: no terminal outcome (truncated PA, etc.)",438,180114,0.002376714707414482
+2026,plate_appearances,PA: ball in play with no xwOBA/woba_value,0,180114,0.0

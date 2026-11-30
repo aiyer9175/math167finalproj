@@ -75,8 +75,9 @@ def bip_run_values(df: pd.DataFrame, lg_woba: float, woba_scale: float, bip_valu
 
 
 def estimate_params(df: pd.DataFrame, constants: dict, b_acts: list, p_acts: list = P_ACTS,
-                    shrink_k: float = 50, bip_value: str = "xwoba") -> dict:
-    """Cell counts, shrunk outcome probabilities and shrunk in-play values for every count and action pair."""
+                    shrink_k: float = 50, bip_value: str = "xwoba", weights: np.ndarray | None = None) -> dict:
+    """Cell counts, shrunk outcome probabilities and shrunk in-play values for every count and action pair.
+    `weights` (one per row) lets the bootstrap resample games without copying rows."""
     tv = terminal_values(constants)
     nB, nP, nO = len(b_acts), len(p_acts), len(OUTCOMES)
     bi = df["b_act"].map({a: i for i, a in enumerate(b_acts)})
@@ -88,12 +89,13 @@ def estimate_params(df: pd.DataFrame, constants: dict, b_acts: list, p_acts: lis
     bi, pj, ok = bi.to_numpy(int), pj.to_numpy(int), ok.to_numpy(int)
 
     # Outcome counts C[b, s, i, j, o] and in-play value sums.
+    w = np.ones(len(df)) if weights is None else np.asarray(weights, float)
     C = np.zeros((4, 3, nB, nP, nO))
-    np.add.at(C, (b, s, bi, pj, ok), 1)
+    np.add.at(C, (b, s, bi, pj, ok), w)
     ipv, n_fallback = bip_run_values(df, constants["lg_woba"], constants["woba_scale"], bip_value)
     is_ip = (df["outcome"] == "inplay").to_numpy()
     V = np.zeros((4, 3, nB, nP))
-    np.add.at(V, (b[is_ip], s[is_ip], bi[is_ip], pj[is_ip]), ipv.to_numpy())
+    np.add.at(V, (b[is_ip], s[is_ip], bi[is_ip], pj[is_ip]), ipv.to_numpy() * w[is_ip])
 
     # Pooled over ball counts, same strike count and action pair; then over everything as a last resort.
     C_pool, V_pool = C.sum(axis=0), V.sum(axis=0)
@@ -118,7 +120,8 @@ def estimate_params(df: pd.DataFrame, constants: dict, b_acts: list, p_acts: lis
         m_all = np.divide(V_all, nip_all, out=np.full((nB, nP), np.nan), where=nip_all > 0)
         m_pool = np.where(np.isnan(m_pool), m_all, m_pool)
         m_cell = np.divide(V[bb, ss], nip, out=np.zeros((nB, nP)), where=nip > 0)
-        val = (nip * m_cell + shrink_k * np.nan_to_num(m_pool)) / (nip + shrink_k)
+        with np.errstate(invalid="ignore"):  # 0/0 only where no ball in play is possible (masked below)
+            val = (nip * m_cell + shrink_k * np.nan_to_num(m_pool)) / (nip + shrink_k)
         # NaN where a ball in play is impossible (P(inplay) = 0, e.g. take).
         inplay_val[(bb, ss)] = np.where(probs[(bb, ss)][..., OUTCOMES.index("inplay")] > 0, val, np.nan)
         n[(bb, ss)] = nc

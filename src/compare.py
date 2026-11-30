@@ -141,19 +141,14 @@ def predicted_rates(params: dict, sol, mixes: dict, joint: dict, emp: pd.DataFra
     return pd.DataFrame(rows)
 
 
-def run(variant: str, cfg: dict, season: int | None = None) -> dict:
-    """All §4.6 outputs for one estimated variant; check season defaults to config seasons.check."""
-    with open(params_path(season or cfg["seasons"]["estimate"], variant), "rb") as f:
-        params = pickle.load(f)
-    check = cfg["seasons"]["check"]
-    scheme = "detailed" if variant.startswith("detailed") else variant.split("_all")[0].split("_same")[0].split("_opposite")[0]
-    split = variant.split("-")[1].split("_")[0] if scheme == "detailed" else None
-    df, b_acts, p_acts, _ = load_actions(check, cfg, scheme, split)
-    assert b_acts == params["batter_actions"] and p_acts == params["pitcher_actions"]
+def evaluate(params: dict, df: pd.DataFrame, visits: pd.DataFrame) -> dict:
+    """All §4.6 outputs for estimated `params` against observed pitches `df` and PA visits `visits`
+    (already mapped to the same actions and subset)."""
+    b_acts, p_acts = params["batter_actions"], params["pitcher_actions"]
     sol = solve(params)
     obs = observed_mix(df, b_acts, p_acts)
     mixes = mix_arrays(obs, b_acts, p_acts)
-    emp = empirical_count_values(build_pa(check, cfg)[1])
+    emp = empirical_count_values(visits)
     vv, stats = value_validation(sol, emp)
     mc = mix_comparison(sol, obs)
     return {"sol": sol, "params": params, "mix_comparison": mc,
@@ -161,6 +156,18 @@ def run(variant: str, cfg: dict, season: int | None = None) -> dict:
             "exploitability": exploitability_table(sol, mixes, obs), "value_validation": vv, "value_stats": stats,
             "swing_zone_dependence": dependence_table(df, b_acts, p_acts),
             "predicted_rates": predicted_rates(params, sol, mixes, observed_joint(df, b_acts, p_acts), emp)}
+
+
+def run(variant: str, cfg: dict, season: int | None = None) -> dict:
+    """§4.6 outputs for a saved variant (full-sample subsets only); check season = config seasons.check."""
+    with open(params_path(season or cfg["seasons"]["estimate"], variant), "rb") as f:
+        params = pickle.load(f)
+    check = cfg["seasons"]["check"]
+    scheme = "detailed" if variant.startswith("detailed") else variant.split("_all")[0].split("_same")[0].split("_opposite")[0]
+    split = variant.split("-")[1].split("_")[0] if scheme == "detailed" else None
+    df, b_acts, p_acts, _ = load_actions(check, cfg, scheme, split)
+    assert b_acts == params["batter_actions"] and p_acts == params["pitcher_actions"]
+    return evaluate(params, df, build_pa(check, cfg)[1])
 
 
 TABLE_NAMES = ["chase_by_count", "mix_comparison", "exploitability", "value_validation", "swing_zone_dependence",

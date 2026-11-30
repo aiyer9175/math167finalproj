@@ -120,3 +120,17 @@ def test_alternative_splits(split, expected):
     rows = [pitch(description="foul", bat_speed=v) for v in [60, 61, 70, 70, 79, 80]]
     df, _, _ = label_pitches(frame(rows), split=split, min_batter_swings=1)
     assert df["speed_act"].tolist() == expected
+
+
+def test_waste_split():
+    # Zone center at 2.5 ft, half-height 1 ft; half-width ~0.83 ft.
+    rows = [pitch(zone=5, plate_x=0.0, plate_z=2.5),            # in zone
+            pitch(zone=12, plate_x=0.0, plate_z=4.0),           # 1.5 half-heights up: chase
+            pitch(zone=12, plate_x=0.0, plate_z=5.0),           # 2.5 half-heights up: waste
+            pitch(zone=14, plate_x=2.0, plate_z=2.5),           # ~2.4 half-widths out: waste
+            pitch(zone=13, plate_x=np.nan, plate_z=2.5)]        # unknown location: dropped
+    df, _, _ = label_pitches(frame(rows))
+    out, b, p, drops = apply_scheme(df, "waste")
+    assert p == ["zone", "chase", "waste"]
+    assert out["p_act"].tolist() == ["zone", "chase", "waste", "waste"]
+    assert drops.set_index("step").loc["out-of-zone pitch with unknown location", "n_dropped"] == 1

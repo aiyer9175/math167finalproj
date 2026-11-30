@@ -19,6 +19,7 @@ PA_KEY = ["game_pk", "at_bat_number"]
 TERMINAL_EVENTS = {"walk": "walk", "strikeout": "strikeout", "strikeout_double_play": "strikeout",
                    "hit_by_pitch": "hbp"}
 PA_KINDS = ["walk", "strikeout", "hbp", "inplay"]
+CONTEXT = ["inning", "bat_score", "fld_score", "stand", "p_throws"]  # first-pitch context, for subsets
 
 log = logging.getLogger("observed")
 
@@ -44,16 +45,22 @@ def pa_outcomes(raw: pd.DataFrame, constants: dict, bip_value: str = "xwoba"):
     the §2 run scale; plus every count each such PA passed through. Returns (pa, visits, drops_table)."""
     tv = terminal_values(constants)
     cols = PA_KEY + ["pitch_number", "balls", "strikes", "description", "events", "des",
-                     "estimated_woba_using_speedangle", "woba_value"]
+                     "estimated_woba_using_speedangle", "woba_value"] + CONTEXT
     df = raw[[c for c in cols if c in raw.columns]].copy()
-    for c in ["balls", "strikes", "estimated_woba_using_speedangle", "woba_value"]:
-        df[c] = df[c].astype("float64")
+    for c in ["balls", "strikes", "estimated_woba_using_speedangle", "woba_value", "inning", "bat_score",
+              "fld_score"]:
+        if c in df.columns:
+            df[c] = df[c].astype("float64")
     df = df.sort_values(PA_KEY + ["pitch_number"])
     desc = df["description"].astype(str)
     des = df["des"].astype(str) if "des" in df.columns else pd.Series("", index=df.index)
     bunt = desc.str.contains("bunt") | ((desc == "hit_into_play") & des.str.contains("bunt", case=False))
 
     pa = df.groupby(PA_KEY).tail(1).set_index(PA_KEY)
+    first = df.groupby(PA_KEY).head(1).set_index(PA_KEY)
+    for c in CONTEXT:
+        if c in first.columns:
+            pa[c] = first[c]  # game state at the start of the PA
     pa["has_bunt"] = bunt.groupby([df[k] for k in PA_KEY]).any()
     kind = pa["events"].map(TERMINAL_EVENTS)
     kind[pa["description"] == "hit_into_play"] = "inplay"
@@ -78,8 +85,12 @@ def pa_outcomes(raw: pd.DataFrame, constants: dict, bip_value: str = "xwoba"):
 
     visits = df[["game_pk", "at_bat_number", "balls", "strikes"]].drop_duplicates()
     visits = visits[(visits["balls"] <= 3) & (visits["strikes"] <= 2)]
-    visits = visits.merge(pa[["kind", "value"]].reset_index(), on=PA_KEY, how="inner")
-    return pa.reset_index()[PA_KEY + ["kind", "value"]], visits, d.table()
+    ctx = [c for c in CONTEXT if c in pa.columns]
+    if {"stand", "p_throws"} <= set(ctx):
+        pa["same_side"] = pa["stand"] == pa["p_throws"]
+        ctx.append("same_side")
+    visits = visits.merge(pa[["kind", "value"] + ctx].reset_index(), on=PA_KEY, how="inner")
+    return pa.reset_index()[PA_KEY + ["kind", "value"] + ctx], visits, d.table()
 
 
 def empirical_count_values(visits: pd.DataFrame) -> pd.DataFrame:
@@ -94,7 +105,7 @@ def empirical_count_values(visits: pd.DataFrame) -> pd.DataFrame:
 
 
 def pa_paths(season: int):
-    return INTERIM / f"pa_{season}.parquet", INTERIM / f"visits_{season}.parquet"
+    return INTERIM / f"pa_{season}_v2.parquet", INTERIM / f"visits_{season}_v2.parquet"
 
 
 def build_pa(season: int, cfg: dict):
@@ -102,7 +113,7 @@ def build_pa(season: int, cfg: dict):
     pa_p, vis_p = pa_paths(season)
     if pa_p.exists() and vis_p.exists():
         return pd.read_parquet(pa_p), pd.read_parquet(vis_p)
-    pa, visits, drops = pa_outcomes(pull_season(season, cfg), cfg["constants"][season])
+    pa, visits, drops = pa_outcomes(pull_season(season, cfg), cfg["constants"][season], cfg.get("bip_value", "xwoba"))
     pa.to_parquet(pa_p, index=False)
     visits.to_parquet(vis_p, index=False)
     update_table(TABLES / "drops_log.csv", drops.assign(step="PA: " + drops["step"]),
