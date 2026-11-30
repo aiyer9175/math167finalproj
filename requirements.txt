@@ -1,0 +1,9 @@
+pybaseball
+pandas
+numpy
+scipy
+pyarrow
+pyyaml
+matplotlib
+pytest
+streamlit
