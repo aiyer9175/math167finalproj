@@ -21,8 +21,8 @@ over all 12 counts (24 targets, 1 parameter). Validation uses what the fit never
 walk rates, and the pitcher's out-of-zone share.
 
 Usage: python -m src.reading
-Writes reading_sweep.csv, reading_by_count.csv, reading_calibration.csv, reading_walk_check.csv and
-reading_bootstrap.csv to outputs/tables/.
+Writes reading_sweep.csv, reading_by_count.csv, reading_calibration.csv, reading_walk_check.csv,
+reading_bootstrap.csv and reading_grid.csv (every count at every p, for the site) to outputs/tables/.
 """
 from __future__ import annotations
 
@@ -46,6 +46,14 @@ GRID = np.round(np.linspace(0, 1, 101), 2)
 SANITY_COUNTS = ["3-0", "3-1", "3-2"]
 EXCLUDE_SENSITIVITY = ("3-0", "3-1")  # best single-count p is 0.5 there: no read helps the model match them
 SWING_Z, SWING_C = [2, 3], [1, 3]  # plans from full_game: (0,0), (0,1), (1,0), (1,1) = (row if read zone, if read chase)
+
+
+def calibrated_p() -> float | None:
+    """p* from reading_calibration.csv, if src.reading has been run."""
+    path = TABLES / "reading_calibration.csv"
+    if not path.exists():
+        return None
+    return float(pd.read_csv(path).set_index("calibration").filter(like="calibrated p*", axis=0)["p"].iloc[0])
 
 
 def plan_matrix(A: np.ndarray, p: float) -> np.ndarray:
@@ -120,7 +128,20 @@ def observed(df: pd.DataFrame, weights: np.ndarray | None = None) -> pd.DataFram
                      "obs_swing_zone": (w[z] * sw[z]).sum() / nz, "obs_swing_chase": (w[~z] * sw[~z]).sum() / nc})
     t = pd.DataFrame(rows)
     t["p_min_feasible"] = 0.5 + 0.5 * (t["obs_swing_zone"] - t["obs_swing_chase"]).clip(lower=0)
+    t["p_min_exact"] = [min_read(z, c) for z, c in zip(t["obs_swing_zone"], t["obs_swing_chase"])]
     return t
+
+
+def min_read(z: float, c: float) -> float:
+    """Lowest p >= 0.5 at which some (s_Z, s_C) in [0, 1]^2 gives swing rates z on zone and c on chase pitches.
+
+    The reachable rates at p form the parallelogram (0,0), (1,1), (p,1-p), (1-p,p), which grows with p; each bound
+    keeps one of s_Z, s_C inside [0, 1]. The gap bound p_min_feasible (|z - c| <= 2p - 1) is necessary, not sufficient:
+    it misses that a reader cannot swing much less on chase pitches relative to zone pitches (s_C >= 0 needs
+    p >= z / (z + c))."""
+    s = z + c
+    frac = lambda a, b: a / b if b > 1e-12 else 0.0
+    return max(0.5, frac(c, s), frac(z, s), frac(1 - c, 2 - s), frac(1 - z, 2 - s))
 
 
 def count_rows(params: dict, res: dict, obs: pd.DataFrame, p: float) -> pd.DataFrame:
@@ -137,12 +158,13 @@ def count_rows(params: dict, res: dict, obs: pd.DataFrame, p: float) -> pd.DataF
         swing_obs = np.array([o.loc[c, "obs_swing_zone"], o.loc[c, "obs_swing_chase"]])
         obs_payoff = (1 - swing_obs) * A[0] + swing_obs * A[1]   # per pitcher column (zone, chase)
         rows.append({"p": p, "count": c, "n": int(o.loc[c, "n"]), "value": V,
+                     **{f"m_{ba}_{pa}": A[i, j] for i, ba in enumerate(("take", "swing")) for j, pa in enumerate(("zone", "chase"))},
                      "eq_chase": r["q_chase"], "obs_chase": o.loc[c, "obs_chase"],
                      "s_Z": r["s_Z"], "s_C": r["s_C"],
                      "eq_swing_zone": r["swing_zone"], "obs_swing_zone": o.loc[c, "obs_swing_zone"],
                      "eq_swing_chase": r["swing_chase"], "obs_swing_chase": o.loc[c, "obs_swing_chase"],
                      "eq_swing": r["swing"], "obs_swing": o.loc[c, "obs_swing"],
-                     "p_min_feasible": o.loc[c, "p_min_feasible"],
+                     "p_min_feasible": o.loc[c, "p_min_feasible"], "p_min_exact": o.loc[c, "p_min_exact"],
                      "batter_gain_per100": 100 * ((plan_matrix(A, p) @ qo).max() - V),
                      "pitcher_gain_per100": 100 * (V - obs_payoff.min()),
                      **{k: r[k] for k in ["s_Z_lo", "s_Z_hi", "s_C_lo", "s_C_hi", "q_chase_lo", "q_chase_hi"] if k in r}})
@@ -229,9 +251,10 @@ def run(cfg: dict):
         res = solve_reading_game(params, p, ranges)
         return res, count_rows(params, res, obs, p)
 
-    sweep, br = [], []
+    sweep, br, grid = [], [], []
     for p in GRID:
         res, t = at(p)
+        grid.append(t)
         sweep.append(summarize(params, res, t, obs, emp))
         br.append({"p": p, "br_fit_rmse": np.sqrt(fit_loss(best_response_swings(params, res, obs, p), obs)),
                    **{f"loss_{c}": l for c, l in per_count_loss(t, obs).items()}})
@@ -263,6 +286,8 @@ def run(cfg: dict):
     calib["p_br_best_response_fit"] = p_br
     calib["br_fit_rmse_at_p_br"] = float(upper["br_fit_rmse"].min())
     calib["p_min_feasible_max"] = obs["p_min_feasible"].max()
+    calib["p_min_exact_min"] = obs["p_min_exact"].min()
+    calib["p_min_exact_max"] = obs["p_min_exact"].max()
     # Revealed command (decision 32): if every pitcher aims for the zone at 3-0 / 3-1, the share landing in it.
     three = obs[obs["count"].isin(["3-0", "3-1"])]
     calib["revealed_command_3_0"] = 1 - obs.set_index("count").loc["3-0", "obs_chase"]
@@ -272,7 +297,8 @@ def run(cfg: dict):
     walks = pd.concat([walk_check(params, solved[p][0], obs, p) for p in (0.5, p_star)], ignore_index=True)
     e = emp.set_index("count")
     walks["actual_walk_rate"], walks["actual_strikeout_rate"] = e.loc["0-0", "emp_walk"], e.loc["0-0", "emp_strikeout"]
-    return sweep, by_count, calib, walks
+    grid = pd.concat(grid + [solved[p_star][1]], ignore_index=True).sort_values(["p", "count"], kind="stable")
+    return sweep, by_count, calib, walks, grid
 
 
 
@@ -359,7 +385,8 @@ def bootstrap(cfg: dict, reps: int = BOOT_REPS, workers: int = 4) -> pd.DataFram
 
 def main():
     cfg = load_config()
-    sweep, by_count, calib, walks = run(cfg)
+    sweep, by_count, calib, walks, grid = run(cfg)
+    grid.to_csv(TABLES / "reading_grid.csv", index=False)
     walks.to_csv(TABLES / "reading_walk_check.csv", index=False)
     sweep.drop(columns=[c for c in sweep if c.startswith("loss_")]).to_csv(TABLES / "reading_sweep.csv", index=False)
     by_count.to_csv(TABLES / "reading_by_count.csv", index=False)

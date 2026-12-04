@@ -77,3 +77,14 @@ def test_walk_check_reference_and_reach():
         rows += [{"balls": b, "strikes": s, "p_act": a, "swing": x} for a in ("zone", "chase") for x in (True, False)]
     t = walk_check(params, solve_reading_game(params, 0.7), observed(pd.DataFrame(rows)), 0.7)
     assert len(t) == 4 and t["walk_rate"].between(0, 1).all() and t["reach_3_balls"].between(0, 1).all()
+
+
+def test_exact_min_read():
+    from src.reading import min_read
+    assert min_read(0.75, 0.25) == pytest.approx(0.75)        # on the edge from (0,0) to (p, 1-p): gap bound is exact
+    assert min_read(0.444, 0.157) == pytest.approx(0.444 / 0.601)  # low overall swing: stricter than the gap bound 0.64
+    rng = np.random.default_rng(5)
+    for _ in range(200):
+        p, sZ, sC = rng.uniform(0.5, 1), rng.uniform(), rng.uniform()
+        z, c = p * sZ + (1 - p) * sC, (1 - p) * sZ + p * sC
+        assert min_read(z, c) <= p + 1e-9

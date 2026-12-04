@@ -218,6 +218,8 @@ Calibration (p* fit to swing rates on zone and chase pitches; value, strikeout /
 | p_br_best_response_fit | 0.690 | 0.690 | 0.690 |
 | br_fit_rmse_at_p_br | 0.163 | 0.163 | 0.163 |
 | p_min_feasible_max | 0.771 | 0.771 | 0.771 |
+| p_min_exact_min | 0.731 | 0.731 | 0.731 |
+| p_min_exact_max | 0.843 | 0.843 | 0.843 |
 | revealed_command_3_0 | 0.630 | 0.630 | 0.630 |
 | revealed_command_3_0_3_1 | 0.628 | 0.628 | 0.628 |
 | per_count_p_min | 0.500 | 0.500 | 0.500 |
@@ -246,20 +248,20 @@ Sweep over read accuracy p (selected values; full table in `reading_sweep.csv`):
 
 By count at the calibrated p* (s_Z, s_C = swing probability when the read says zone / chase):
 
-| count | n | value | s_Z | s_C | eq_swing_zone | obs_swing_zone | eq_swing_chase | obs_swing_chase | eq_chase | obs_chase | p_min_feasible | best_p_this_count | batter_gain_per100 | pitcher_gain_per100 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0-0 | 180040 | -0.028 | 0.931 | 0.000 | 0.644 | 0.444 | 0.287 | 0.157 | 0.718 | 0.451 | 0.643 | 0.620 | 0.092 | 1.046 |
-| 0-1 | 91462 | -0.067 | 1.000 | 0.005 | 0.693 | 0.737 | 0.312 | 0.279 | 0.340 | 0.540 | 0.729 | 0.730 | 0.005 | -0.163 |
-| 0-2 | 47716 | -0.120 | 0.960 | 0.000 | 0.664 | 0.866 | 0.296 | 0.324 | 0.852 | 0.676 | 0.771 | 0.740 | 0.074 | 0.142 |
-| 1-0 | 68324 | -0.013 | 1.000 | 0.156 | 0.740 | 0.589 | 0.417 | 0.217 | 0.252 | 0.438 | 0.686 | 0.650 | 0.158 | 0.671 |
-| 1-1 | 70848 | -0.053 | 1.000 | 0.115 | 0.727 | 0.771 | 0.388 | 0.309 | 0.294 | 0.489 | 0.731 | 0.760 | 0.135 | -0.250 |
-| 1-2 | 69411 | -0.108 | 1.000 | 0.090 | 0.719 | 0.883 | 0.371 | 0.376 | 0.499 | 0.616 | 0.754 | 0.740 | 0.092 | 0.033 |
-| 2-0 | 23016 | 0.014 | 1.000 | 0.342 | 0.797 | 0.551 | 0.545 | 0.191 | 0.179 | 0.399 | 0.680 | 0.570 | 0.578 | 1.097 |
-| 2-1 | 36397 | -0.029 | 1.000 | 0.377 | 0.808 | 0.777 | 0.569 | 0.316 | 0.202 | 0.421 | 0.730 | 0.800 | 0.642 | 0.157 |
-| 2-2 | 59242 | -0.086 | 1.000 | 0.301 | 0.784 | 0.887 | 0.517 | 0.421 | 0.377 | 0.524 | 0.733 | 0.820 | 0.536 | -1.047 |
-| 3-0 | 7088 | 0.073 | 1.000 | 0.660 | 0.895 | 0.114 | 0.765 | 0.029 | 0.056 | 0.370 | 0.543 | 0.500 | 5.433 | 2.722 |
-| 3-1 | 14833 | 0.025 | 1.000 | 0.768 | 0.928 | 0.708 | 0.839 | 0.256 | 0.024 | 0.372 | 0.726 | 0.500 | 8.762 | 0.371 |
-| 3-2 | 35700 | -0.028 | 1.000 | 0.710 | 0.910 | 0.886 | 0.799 | 0.437 | 0.135 | 0.401 | 0.725 | 0.940 | 5.954 | 0.334 |
+| count | n | value | s_Z | s_C | eq_swing_zone | obs_swing_zone | eq_swing_chase | obs_swing_chase | eq_chase | obs_chase | p_min_feasible | p_min_exact | best_p_this_count | batter_gain_per100 | pitcher_gain_per100 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0-0 | 180040 | -0.028 | 0.931 | 0.000 | 0.644 | 0.444 | 0.287 | 0.157 | 0.718 | 0.451 | 0.643 | 0.739 | 0.620 | 0.092 | 1.046 |
+| 0-1 | 91462 | -0.067 | 1.000 | 0.005 | 0.693 | 0.737 | 0.312 | 0.279 | 0.340 | 0.540 | 0.729 | 0.732 | 0.730 | 0.005 | -0.163 |
+| 0-2 | 47716 | -0.120 | 0.960 | 0.000 | 0.664 | 0.866 | 0.296 | 0.324 | 0.852 | 0.676 | 0.771 | 0.835 | 0.740 | 0.074 | 0.142 |
+| 1-0 | 68324 | -0.013 | 1.000 | 0.156 | 0.740 | 0.589 | 0.417 | 0.217 | 0.252 | 0.438 | 0.686 | 0.731 | 0.650 | 0.158 | 0.671 |
+| 1-1 | 70848 | -0.053 | 1.000 | 0.115 | 0.727 | 0.771 | 0.388 | 0.309 | 0.294 | 0.489 | 0.731 | 0.751 | 0.760 | 0.135 | -0.250 |
+| 1-2 | 69411 | -0.108 | 1.000 | 0.090 | 0.719 | 0.883 | 0.371 | 0.376 | 0.499 | 0.616 | 0.754 | 0.843 | 0.740 | 0.092 | 0.033 |
+| 2-0 | 23016 | 0.014 | 1.000 | 0.342 | 0.797 | 0.551 | 0.545 | 0.191 | 0.179 | 0.399 | 0.680 | 0.742 | 0.570 | 0.578 | 1.097 |
+| 2-1 | 36397 | -0.029 | 1.000 | 0.377 | 0.808 | 0.777 | 0.569 | 0.316 | 0.202 | 0.421 | 0.730 | 0.754 | 0.800 | 0.642 | 0.157 |
+| 2-2 | 59242 | -0.086 | 1.000 | 0.301 | 0.784 | 0.887 | 0.517 | 0.421 | 0.377 | 0.524 | 0.733 | 0.836 | 0.820 | 0.536 | -1.047 |
+| 3-0 | 7088 | 0.073 | 1.000 | 0.660 | 0.895 | 0.114 | 0.765 | 0.029 | 0.056 | 0.370 | 0.543 | 0.796 | 0.500 | 5.433 | 2.722 |
+| 3-1 | 14833 | 0.025 | 1.000 | 0.768 | 0.928 | 0.708 | 0.839 | 0.256 | 0.024 | 0.372 | 0.726 | 0.735 | 0.500 | 8.762 | 0.371 |
+| 3-2 | 35700 | -0.028 | 1.000 | 0.710 | 0.910 | 0.886 | 0.799 | 0.437 | 0.135 | 0.401 | 0.725 | 0.832 | 0.940 | 5.954 | 0.334 |
 
 Walk check: how PAs end from 0-0 when some counts are played the real way (decision 32):
 
@@ -386,6 +388,39 @@ Type stability, 2025 -> 2026 (same rule, each season's own medians):
 | selective attacker (low chase, high zone swing) | strike-thrower, misses bats, 4+ pitches | 5945 | -0.092 | -0.102 | -0.080 | 0.592 | 0.520 | 1.417 | 0.577 | 0.274 | 0.085 |
 | selective attacker (low chase, high zone swing) | strike-thrower, pitches to contact, 2-3 pitches | 2717 | -0.078 | -0.096 | -0.060 | 0.593 | 0.502 | 1.346 | 0.954 | 0.214 | 0.091 |
 | selective attacker (low chase, high zone swing) | strike-thrower, pitches to contact, 4+ pitches | 10509 | -0.066 | -0.074 | -0.057 | 0.614 | 0.509 | 1.658 | 0.672 | 0.182 | 0.083 |
+
+The same type games at the league's calibrated read p* (same p for every type; decisions 29, 38):
+
+| batter_type | pitcher_type | value_0_0_read | value_0_0_read_p05 | value_0_0_read_p95 | eq_chase_w_read | batter_gain_per100_read | pitcher_gain_per100_read |
+|---|---|---|---|---|---|---|---|
+| chaser, passive in zone (high chase, low zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | -0.053 | -0.069 | -0.039 | 0.462 | 1.045 | 0.541 |
+| chaser, passive in zone (high chase, low zone swing) | edge/out-of-zone, misses bats, 4+ pitches | -0.027 | -0.043 | -0.019 | 0.587 | 0.789 | 0.681 |
+| chaser, passive in zone (high chase, low zone swing) | edge/out-of-zone, pitches to contact, any arsenal | -0.021 | -0.035 | -0.014 | 0.544 | 0.683 | 0.638 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, misses bats, 2-3 pitches | -0.054 | -0.072 | -0.041 | 0.469 | 0.748 | 0.431 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, misses bats, 4+ pitches | -0.045 | -0.060 | -0.035 | 0.525 | 0.843 | 0.618 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, pitches to contact, 2-3 pitches | -0.031 | -0.056 | -0.018 | 0.457 | 0.823 | 0.454 |
+| chaser, passive in zone (high chase, low zone swing) | strike-thrower, pitches to contact, 4+ pitches | -0.012 | -0.026 | -0.006 | 0.386 | 0.595 | 0.374 |
+| free swinger (high chase, high zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | -0.049 | -0.061 | -0.037 | 0.423 | 1.126 | 0.328 |
+| free swinger (high chase, high zone swing) | edge/out-of-zone, misses bats, 4+ pitches | -0.037 | -0.046 | -0.032 | 0.469 | 0.886 | 0.246 |
+| free swinger (high chase, high zone swing) | edge/out-of-zone, pitches to contact, any arsenal | -0.017 | -0.025 | -0.009 | 0.515 | 0.869 | 0.186 |
+| free swinger (high chase, high zone swing) | strike-thrower, misses bats, 2-3 pitches | -0.042 | -0.055 | -0.033 | 0.570 | 0.676 | 0.520 |
+| free swinger (high chase, high zone swing) | strike-thrower, misses bats, 4+ pitches | -0.043 | -0.054 | -0.036 | 0.503 | 0.655 | 0.335 |
+| free swinger (high chase, high zone swing) | strike-thrower, pitches to contact, 2-3 pitches | -0.037 | -0.050 | -0.025 | 0.362 | 0.794 | 0.482 |
+| free swinger (high chase, high zone swing) | strike-thrower, pitches to contact, 4+ pitches | -0.017 | -0.026 | -0.010 | 0.542 | 0.599 | 0.204 |
+| patient (low chase, low zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | -0.057 | -0.071 | -0.051 | 0.536 | 1.171 | 0.417 |
+| patient (low chase, low zone swing) | edge/out-of-zone, misses bats, 4+ pitches | -0.040 | -0.050 | -0.034 | 0.503 | 0.976 | 0.402 |
+| patient (low chase, low zone swing) | edge/out-of-zone, pitches to contact, any arsenal | -0.018 | -0.027 | -0.013 | 0.468 | 0.842 | 0.306 |
+| patient (low chase, low zone swing) | strike-thrower, misses bats, 2-3 pitches | -0.053 | -0.065 | -0.039 | 0.562 | 0.985 | 0.363 |
+| patient (low chase, low zone swing) | strike-thrower, misses bats, 4+ pitches | -0.034 | -0.046 | -0.025 | 0.560 | 0.844 | 0.469 |
+| patient (low chase, low zone swing) | strike-thrower, pitches to contact, 2-3 pitches | -0.017 | -0.031 | -0.003 | 0.488 | 0.780 | 0.364 |
+| patient (low chase, low zone swing) | strike-thrower, pitches to contact, 4+ pitches | -0.012 | -0.021 | -0.005 | 0.521 | 0.683 | 0.419 |
+| selective attacker (low chase, high zone swing) | edge/out-of-zone, misses bats, 2-3 pitches | -0.035 | -0.051 | -0.022 | 0.373 | 1.147 | 0.265 |
+| selective attacker (low chase, high zone swing) | edge/out-of-zone, misses bats, 4+ pitches | -0.049 | -0.060 | -0.041 | 0.363 | 0.919 | 0.271 |
+| selective attacker (low chase, high zone swing) | edge/out-of-zone, pitches to contact, any arsenal | -0.019 | -0.031 | -0.010 | 0.539 | 0.960 | -0.008 |
+| selective attacker (low chase, high zone swing) | strike-thrower, misses bats, 2-3 pitches | -0.059 | -0.077 | -0.046 | 0.508 | 0.954 | 0.355 |
+| selective attacker (low chase, high zone swing) | strike-thrower, misses bats, 4+ pitches | -0.052 | -0.064 | -0.037 | 0.461 | 0.898 | 0.349 |
+| selective attacker (low chase, high zone swing) | strike-thrower, pitches to contact, 2-3 pitches | -0.049 | -0.069 | -0.035 | 0.435 | 0.924 | 0.478 |
+| selective attacker (low chase, high zone swing) | strike-thrower, pitches to contact, 4+ pitches | -0.026 | -0.037 | -0.018 | 0.510 | 0.838 | 0.123 |
 
 ## 2x2 closed-form formulas vs LP
 

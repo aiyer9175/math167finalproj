@@ -90,7 +90,9 @@ Main model: 2025 regular season, about 704k pitches; batter take/swing x pitcher
 - Swing rates (pitch-weighted), p* vs observed:
   - on zone pitches 73% vs 67%;
   - on chase pitches 40% vs 28%.
-- Lower bound on p from the observed zone/chase swing gap: 0.54-0.77 by count (0-2 highest), above p* in some counts.
+- Lower bound on p from real swing rates (#37): the exact bound is 0.73-0.84 by count, above p* in every count (0-0 0.74; two-strike counts 0.83-0.84).
+  - The zone/chase gap alone gives only 0.54-0.77; the binding limit is that real batters swing too little at chase pitches relative to zone pitches for a reader at p*.
+  - So p* is a best fit, not a read that reproduces real swings; real batters read better than p* (consistent with the 0-0 value matching at p ~ 0.85).
 - Per-count best p: 0.57-0.82 for nine counts; 0.5 at 3-0 and 3-1; 0.94 at 3-2.
 - Pitcher exploitability at p = 0.5 is -0.61: real batters beat any blind batter, direct evidence of reading.
 - Kuhn: behavior strategies were unique in every count; plan mixes need not be.
@@ -131,12 +133,15 @@ Main model: 2025 regular season, about 704k pitches; batter take/swing x pitcher
   - 4 batter x 7 pitcher types; types from 2025, games on 2026 pitches.
   - Stability 2025 -> 2026: 65% of batters, 54% of pitchers keep their type.
   - Whiff ability dominates: bat-missers -0.08 to -0.09 per PA, contact pitchers -0.04 to -0.06.
+  - At p* (same read for every type, #38): every 0-0 value rises (mean -0.072 blind -> -0.036); the ordering is mostly kept (rank correlation 0.94 across the 28 games).
+    - Bat-missing pitcher types -0.059 to -0.027, contact types -0.049 to -0.012: pitcher whiff still matters most, but the ranges overlap.
+    - Batter types barely differ on average (-0.033 to -0.041 at p*; selective attackers lowest in both versions).
   - Example batters (stable in both seasons, clear of the median): chaser, passive in zone: Luis Arráez, Nico Hoerner; free swinger: Cal Raleigh, Julio Rodríguez; patient: Geraldo Perdomo, Juan Soto; selective attacker: Bryan Reynolds, Dansby Swanson. Full lists in `type_definitions.csv`.
 
 ## Limitations (for the paper's limitations section)
 
 - Markov in the count: no pitch-sequence memory; no times through the order.
-- One symmetric read p; batter knows p.
+- One symmetric read p; batter knows p. It cannot match both swing level and zone/chase pattern (#37).
 - Perfect pitcher command: landed location treated as chosen (#32).
 - Selection: cells conditioned on chosen actions (swings at chase pitches are the hittable-looking ones).
 - ABS challenges not identifiable.

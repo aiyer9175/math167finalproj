@@ -24,6 +24,7 @@ from src.estimate import COUNTS, estimate_params, load_actions
 from src.labels import INTERIM, TABLES
 from src.observed import build_pa, count_label
 from src.pull import load_config, pull_season
+from src.reading import calibrated_p, count_rows, observed as read_observed, solve_reading_game
 from src.solve import solve
 
 TYPE_SEASON, GAME_SEASON = 2025, 2026
@@ -189,6 +190,7 @@ def solve_pairings(cfg: dict, bt: pd.DataFrame, pt: pd.DataFrame):
     df = df.assign(btype=df["batter"].map(bmap), ptype=df["pitcher"].map(pmap)).dropna(subset=["btype", "ptype"])
     visits = visits.assign(btype=visits["batter"].map(bmap), ptype=visits["pitcher"].map(pmap))
     const = cfg["constants"][GAME_SEASON]
+    p_star = calibrated_p()  # the league's read accuracy, applied to every type (no per-type p)
     by_count, summary = [], []
     for (bty, pty), g in df.groupby(["btype", "ptype"]):
         params = estimate_params(g, const, b_acts, p_acts, cfg["shrink_k"])
@@ -203,6 +205,18 @@ def solve_pairings(cfg: dict, bt: pd.DataFrame, pt: pd.DataFrame):
                              "eq_chase": sol.q[st][1], "obs_chase": o.loc[("pitcher", "chase"), "observed"],
                              **{f"m_{ba}_{pa}": sol.matrix[st][i, j] for i, ba in enumerate(b_acts)
                                 for j, pa in enumerate(p_acts)}})
+        read = {}
+        if p_star is not None:
+            rt = count_rows(params, solve_reading_game(params, p_star), read_observed(g), p_star).set_index("count")
+            cols = ["value", "m_take_zone", "m_take_chase", "m_swing_zone", "m_swing_chase", "eq_chase", "s_Z", "s_C",
+                    "eq_swing_zone", "obs_swing_zone", "eq_swing_chase", "obs_swing_chase", "batter_gain_per100",
+                    "pitcher_gain_per100"]
+            for row in by_count[-12:]:
+                row.update({f"read_{k}": rt.loc[row["count"], k] for k in cols})
+            w_read = rt["n"] / rt["n"].sum()
+            read = {"value_0_0_read": rt.loc["0-0", "value"], "eq_chase_w_read": (w_read * rt["eq_chase"]).sum(),
+                    "batter_gain_per100_read": (w_read * rt["batter_gain_per100"]).sum(),
+                    "pitcher_gain_per100_read": (w_read * rt["pitcher_gain_per100"]).sum()}
         bc = pd.DataFrame(by_count[-12:])
         w = bc["n"] / bc["n"].sum()
         ex = out["exploitability"].set_index("count").loc["pitch-weighted"]
@@ -217,7 +231,8 @@ def solve_pairings(cfg: dict, bt: pd.DataFrame, pt: pd.DataFrame):
                         "actual_k_rate": pr.loc[("0-0", "strikeout"), "actual"],
                         "actual_bb_rate": pr.loc[("0-0", "walk"), "actual"],
                         "unique_counts": int(eq_all.groupby("count")["count_unique"].first().sum()),
-                        "counts_with_saddle": int((eq_all.groupby("count")["saddle_points"].first().map(len) > 0).sum())})
+                        "counts_with_saddle": int((eq_all.groupby("count")["saddle_points"].first().map(len) > 0).sum()),
+                        **read})
         log.info("%s vs %s: %d pitches, v(0-0) %+.3f", bty, pty, len(g), sol.value[(0, 0)])
     return pd.DataFrame(by_count), pd.DataFrame(summary)
 
@@ -225,8 +240,8 @@ def solve_pairings(cfg: dict, bt: pd.DataFrame, pt: pd.DataFrame):
 _BOOT = {}
 
 
-def _boot_init(groups, n_games, const, b_acts, p_acts, k, seed):
-    _BOOT.update(groups=groups, n_games=n_games, const=const, b_acts=b_acts, p_acts=p_acts, k=k, seed=seed)
+def _boot_init(groups, n_games, const, b_acts, p_acts, k, seed, p_star):
+    _BOOT.update(groups=groups, n_games=n_games, const=const, b_acts=b_acts, p_acts=p_acts, k=k, seed=seed, p_star=p_star)
 
 
 def _boot_rep(r: int) -> list[dict]:
@@ -235,8 +250,11 @@ def _boot_rep(r: int) -> list[dict]:
     mult = np.bincount(rng.integers(0, B["n_games"], B["n_games"]), minlength=B["n_games"])
     rows = []
     for (bty, pty), (g, game_idx) in B["groups"].items():
-        sol = solve(estimate_params(g, B["const"], B["b_acts"], B["p_acts"], B["k"], weights=mult[game_idx]))
-        rows.append({"rep": r, "batter_type": bty, "pitcher_type": pty, "value_0_0": sol.value[(0, 0)]})
+        params = estimate_params(g, B["const"], B["b_acts"], B["p_acts"], B["k"], weights=mult[game_idx])
+        row = {"rep": r, "batter_type": bty, "pitcher_type": pty, "value_0_0": solve(params).value[(0, 0)]}
+        if B["p_star"] is not None:
+            row["value_0_0_read"] = solve_reading_game(params, B["p_star"])[(0, 0)]["value"]
+        rows.append(row)
     return rows
 
 
@@ -248,11 +266,14 @@ def bootstrap_values(cfg: dict, bt: pd.DataFrame, pt: pd.DataFrame, reps: int, w
     games, idx = np.unique(df["game_pk"].to_numpy(), return_inverse=True)
     df = df.assign(game_idx=idx)
     groups = {k: (g, g["game_idx"].to_numpy()) for k, g in df.groupby(["btype", "ptype"])}
-    init = (groups, len(games), cfg["constants"][GAME_SEASON], b_acts, p_acts, cfg["shrink_k"], cfg["seed"])
+    init = (groups, len(games), cfg["constants"][GAME_SEASON], b_acts, p_acts, cfg["shrink_k"], cfg["seed"], calibrated_p())
     with mp.get_context("fork").Pool(workers, initializer=_boot_init, initargs=init) as pool:
         long = pd.DataFrame([row for rows in pool.map(_boot_rep, range(reps)) for row in rows])
-    out = long.groupby(["batter_type", "pitcher_type"])["value_0_0"].quantile([0.05, 0.95]).unstack()
-    return out.rename(columns={0.05: "value_0_0_p05", 0.95: "value_0_0_p95"}).reset_index()
+    out = []
+    for col in [c for c in ("value_0_0", "value_0_0_read") if c in long]:
+        q = long.groupby(["batter_type", "pitcher_type"])[col].quantile([0.05, 0.95]).unstack()
+        out.append(q.rename(columns={0.05: f"{col}_p05", 0.95: f"{col}_p95"}))
+    return pd.concat(out, axis=1).reset_index()
 
 
 def main():
