@@ -91,6 +91,9 @@ a { color: var(--model); }
   <p class="lede">Each of the 12 ball-strike counts is a 2×2 game: the batter chooses <b>take</b> or <b>swing</b>, the pitcher
     throws in the <b>zone</b> or <b>out of it (chase)</b>. Payoffs are run values; positive is good for the batter. The counts
     link into one stochastic game solved backward from full counts. Pick a game, pick a count, and test your own mix.</p>
+  <p class="lede small">Everything on this page is the <b>blind</b> version (read accuracy p = 0.5): the batter commits before seeing
+    where the pitch is going. The pitch-reading extension, where the batter's read is right with probability p (calibrated
+    p* &asymp; 0.69, from Mario and Andrew's model), is in the repository's RESULTS.md.</p>
 
   <section class="card" aria-labelledby="g-h">
     <h2 id="g-h">Which game</h2>
@@ -159,14 +162,18 @@ a { color: var(--model); }
 
   <section class="card">
     <h2>The types</h2>
-    <p class="small">Median splits among 2025 regulars. Examples are the five players with the most pitches in each type.</p>
+    <p class="small">Median splits among 2025 regulars. Examples are the most-used players who keep their type in 2026 and sit
+      clearly away from every median split in both seasons. About 65% of batters and 54% of pitchers keep their type from
+      2025 to 2026, so types are tendencies, not fixed labels.</p>
     <h3 style="margin-top:12px">Batters</h3><div class="types" id="types-b"></div>
     <h3 style="margin-top:16px">Pitchers</h3><div class="types" id="types-p"></div>
   </section>
 
   <footer>
-    <p><b>Read with care.</b> The model's batter commits before seeing the pitch's location, which real batters don't. That is the
-      main reason equilibrium and observed behavior differ (see the repository's DECISIONS.md and RESULTS.md).</p>
+    <p><b>Read with care.</b> This page's batter commits before seeing the pitch's location, which real batters don't. Letting
+      the batter read the pitch (p &asymp; 0.69) closes most of the gap between equilibrium and observed pitcher behavior; 3-ball
+      counts and walk rates still differ from reality, most likely because the model's pitchers have perfect command (see the
+      repository's DECISIONS.md #28-32 and RESULTS.md).</p>
     <p>Data: MLB Statcast via pybaseball. Code, tables and figures: <a href="https://github.com/aiyer9175/math167finalproj">github.com/aiyer9175/math167finalproj</a>.
       Generated __GENERATED__.</p>
   </footer>
