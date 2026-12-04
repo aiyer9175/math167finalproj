@@ -261,6 +261,19 @@ By count at the calibrated p* (s_Z, s_C = swing probability when the read says z
 | 3-1 | 14833 | 0.025 | 1.000 | 0.768 | 0.928 | 0.708 | 0.839 | 0.256 | 0.024 | 0.372 | 0.726 | 0.500 | 8.762 | 0.371 |
 | 3-2 | 35700 | -0.028 | 1.000 | 0.710 | 0.910 | 0.886 | 0.799 | 0.437 | 0.135 | 0.401 | 0.725 | 0.940 | 5.954 | 0.334 |
 
+Walk check: how PAs end from 0-0 when some counts are played the real way (decision 32):
+
+| p | version | walk_rate | strikeout_rate | inplay_rate | reach_3_balls | actual_walk_rate | actual_strikeout_rate |
+|---|---|---|---|---|---|---|---|
+| 0.500 | equilibrium everywhere | 0.010 | 0.354 | 0.628 | 0.108 | 0.082 | 0.224 |
+| 0.500 | real pitchers at 3 balls, equilibrium elsewhere | 0.014 | 0.355 | 0.622 | 0.108 | 0.082 | 0.224 |
+| 0.500 | real pitchers and batters at 3 balls, equilibrium elsewhere | 0.040 | 0.342 | 0.609 | 0.108 | 0.082 | 0.224 |
+| 0.500 | real play everywhere (reference) | 0.082 | 0.225 | 0.682 | 0.200 | 0.082 | 0.224 |
+| 0.691 | equilibrium everywhere | 0.005 | 0.258 | 0.729 | 0.085 | 0.082 | 0.224 |
+| 0.691 | real pitchers at 3 balls, equilibrium elsewhere | 0.011 | 0.260 | 0.720 | 0.085 | 0.082 | 0.224 |
+| 0.691 | real pitchers and batters at 3 balls, equilibrium elsewhere | 0.030 | 0.254 | 0.707 | 0.085 | 0.082 | 0.224 |
+| 0.691 | real play everywhere (reference) | 0.082 | 0.225 | 0.682 | 0.200 | 0.082 | 0.224 |
+
 ## Robustness
 
 | name | group | eq_out_of_zone_w | obs_out_of_zone_w | eq_swing_w | obs_swing_w | batter_gain_per100 | pitcher_gain_per100 | value_corr | counts_with_saddle |

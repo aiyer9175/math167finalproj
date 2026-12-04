@@ -65,3 +65,15 @@ def test_observed_lower_bound_on_p():
     o = observed(pd.DataFrame(rows))
     assert o["obs_swing_zone"].iloc[0] == 0.75 and o["obs_swing_chase"].iloc[0] == 0.25
     assert o["p_min_feasible"].iloc[0] == pytest.approx(0.75)  # gap 0.5 needs 2p - 1 >= 0.5
+
+
+def test_walk_check_reference_and_reach():
+    from src.reading import joint_from, reach_three_balls, walk_check
+    params = toy_params(4)
+    always_ball = {st: joint_from(1.0, 0.0, 0.0) for st in COUNTS}          # every pitch a taken chase pitch
+    assert reach_three_balls(params["probs"], always_ball) > 0.7
+    rows = []
+    for (b, s) in COUNTS:
+        rows += [{"balls": b, "strikes": s, "p_act": a, "swing": x} for a in ("zone", "chase") for x in (True, False)]
+    t = walk_check(params, solve_reading_game(params, 0.7), observed(pd.DataFrame(rows)), 0.7)
+    assert len(t) == 4 and t["walk_rate"].between(0, 1).all() and t["reach_3_balls"].between(0, 1).all()

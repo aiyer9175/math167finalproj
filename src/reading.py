@@ -21,7 +21,8 @@ over all 12 counts (24 targets, 1 parameter). Validation uses what the fit never
 walk rates, and the pitcher's out-of-zone share.
 
 Usage: python -m src.reading
-Writes reading_sweep.csv, reading_by_count.csv, reading_calibration.csv to outputs/tables/.
+Writes reading_sweep.csv, reading_by_count.csv, reading_calibration.csv, reading_walk_check.csv and
+reading_bootstrap.csv to outputs/tables/.
 """
 from __future__ import annotations
 
@@ -268,8 +269,59 @@ def run(cfg: dict):
     calib["revealed_command_3_0_3_1"] = 1 - (three["n_chase"].sum() / three["n"].sum())
     calib["per_count_p_min"] = min(per_count_p.values())
     calib["per_count_p_max"] = max(per_count_p.values())
-    return sweep, by_count, calib
+    walks = pd.concat([walk_check(params, solved[p][0], obs, p) for p in (0.5, p_star)], ignore_index=True)
+    e = emp.set_index("count")
+    walks["actual_walk_rate"], walks["actual_strikeout_rate"] = e.loc["0-0", "emp_walk"], e.loc["0-0", "emp_strikeout"]
+    return sweep, by_count, calib, walks
 
+
+
+THREE_BALL = [(3, 0), (3, 1), (3, 2)]
+
+
+def joint_from(q_chase: float, swing_zone: float, swing_chase: float) -> np.ndarray:
+    """Distribution over (take, swing) x (zone, chase) from the pitcher's chase share and swing rates by location."""
+    return np.array([[(1 - q_chase) * (1 - swing_zone), q_chase * (1 - swing_chase)],
+                     [(1 - q_chase) * swing_zone, q_chase * swing_chase]])
+
+
+def reach_three_balls(probs: dict, joint: dict) -> float:
+    """P(a PA starting at 0-0 ever reaches a 3-ball count), given each count's distribution over action pairs."""
+    mass = {st: 0.0 for st in COUNTS}
+    mass[(0, 0)] = 1.0
+    hit = 0.0
+    for b in range(4):
+        for s in range(3):
+            if b == 3:
+                hit += mass[(b, s)]
+                continue
+            pi = np.einsum("ij,ijk->k", joint[(b, s)], np.asarray(probs[(b, s)], float))
+            m = mass[(b, s)] / (1 - (pi[_O["foul"]] if s == 2 else 0.0))   # two-strike fouls loop back
+            mass[(b + 1, s)] += m * pi[_O["ball"]]
+            if s < 2:
+                mass[(b, s + 1)] += m * (pi[_O["cstrike"]] + pi[_O["whiff"]] + pi[_O["foul"]])
+    return hit
+
+
+def walk_check(params: dict, res: dict, obs: pd.DataFrame, p: float) -> pd.DataFrame:
+    """How PAs end from 0-0 when the 3-ball counts are played the real way and every other count the equilibrium
+    way (decision 32): does the missing-walks failure live in the 3-ball counts, and on which side?"""
+    o = obs.set_index("count")
+    eq = {st: joint_from(res[st]["q_chase"], res[st]["swing_zone"], res[st]["swing_chase"]) for st in COUNTS}
+    real = {st: joint_from(o.loc[count_label(*st), "obs_chase"], o.loc[count_label(*st), "obs_swing_zone"],
+                           o.loc[count_label(*st), "obs_swing_chase"]) for st in COUNTS}
+    pitcher_only = {st: joint_from(o.loc[count_label(*st), "obs_chase"], res[st]["swing_zone"], res[st]["swing_chase"])
+                    for st in COUNTS}
+    versions = {"equilibrium everywhere": eq,
+                "real pitchers at 3 balls, equilibrium elsewhere": {**eq, **{st: pitcher_only[st] for st in THREE_BALL}},
+                "real pitchers and batters at 3 balls, equilibrium elsewhere": {**eq, **{st: real[st] for st in THREE_BALL}},
+                "real play everywhere (reference)": real}
+    rows = []
+    for name, joint in versions.items():
+        ends = absorption(params["probs"], joint)[(0, 0)]
+        rows.append({"p": p, "version": name, "walk_rate": ends["walk"], "strikeout_rate": ends["strikeout"],
+                     "inplay_rate": ends["inplay"], "reach_3_balls": reach_three_balls(params["probs"], joint)})
+    return pd.DataFrame(rows)
 
 
 _BOOT = {}
@@ -307,7 +359,8 @@ def bootstrap(cfg: dict, reps: int = BOOT_REPS, workers: int = 4) -> pd.DataFram
 
 def main():
     cfg = load_config()
-    sweep, by_count, calib = run(cfg)
+    sweep, by_count, calib, walks = run(cfg)
+    walks.to_csv(TABLES / "reading_walk_check.csv", index=False)
     sweep.drop(columns=[c for c in sweep if c.startswith("loss_")]).to_csv(TABLES / "reading_sweep.csv", index=False)
     by_count.to_csv(TABLES / "reading_by_count.csv", index=False)
     boot = bootstrap(cfg)

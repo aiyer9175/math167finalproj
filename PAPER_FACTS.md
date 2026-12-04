@@ -50,6 +50,18 @@ Main model: 2025 regular season, about 704k pitches; batter take/swing x pitcher
 
 - Equilibrium walk rate 1.0% (blind) / 0.5% (p*) vs 8.2% actual.
 - Reading does not fix it: the best p at 3-0 and 3-1 is 0.5.
+- Walk check (`reading_walk_check.csv`), walk rate from 0-0:
+
+| | blind | p* |
+|---|---|---|
+| equilibrium everywhere | 1.0% | 0.5% |
+| real pitchers at 3 balls, equilibrium elsewhere | 1.4% | 1.1% |
+| real pitchers and batters at 3 balls, equilibrium elsewhere | 4.0% | 3.0% |
+| real play everywhere (actual) | 8.2% | 8.2% |
+
+- PAs reaching a 3-ball count: 20% real vs 10.8% (blind) / 8.5% (p*) in equilibrium.
+- So the missing walks have two similar-sized parts: half as many PAs reach 3 balls (equilibrium batters swing more, pitchers throw fewer balls earlier), and equilibrium play at 3 balls rarely converts them. Pitcher command at 3 balls alone barely helps (the equilibrium batter keeps swinging at chase pitches).
+- The estimated game itself is not the problem: fed real behavior in every count, it reproduces 8.2% walks and 22.5% strikeouts (#21).
 - Likely cause: command. Statcast records where the pitch landed, not where it was aimed. At 3-0, 37% of pitches miss the zone; with the bases loaded and 2 out (a ball forces in a run), 30% still miss (76 pitches).
 - Revealed league command from 3-0: 63% of pitches land in the zone when (presumably) aimed there.
 - 3-2 swing on zone pitches matches: 91% at p* vs 89% observed.
