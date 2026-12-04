@@ -23,6 +23,11 @@ Main model: 2025 regular season, about 704k pitches; batter take/swing x pitcher
 
 ## B2. Method
 
+- Data and seasons (#36): MLB Statcast regular seasons, never pooled.
+  - 2025 (main): model, reading extension, baseline, situations. Most recent full season before ABS challenges.
+  - 2024: out-of-sample check (estimate 2024, check 2025).
+  - 2026 (ABS season): robustness checks and the type-vs-type games (types defined from 2025 behavior).
+  - Each season uses its own FanGraphs constants for the run scale.
 - Shapley stochastic game: states = 12 counts; zero-sum 2x2 stage game in each; outcomes ball, called strike, whiff, foul, in play, HBP.
 - Payoff: runs above average per PA, from the batter's side.
   - Walk +0.307, HBP +0.332, strikeout -0.254 (2025 FanGraphs constants: lg wOBA .313, scale 1.232).
