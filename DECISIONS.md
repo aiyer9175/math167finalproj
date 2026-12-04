@@ -2,6 +2,22 @@
 
 Every judgment call that departs from or fills a gap in the spec, with a one-line reason. Feeds paper §4 and Q&A prep.
 
+## How the model evolved (read this first)
+
+The log below is chronological. The arc it records: the model moved from a simultaneous game toward one where the batter
+**perceives the pitch before he swings**, and that perception is what the project measures.
+
+1. **3x4 by pitch type** (the spec's original; #2, #11, #18): batter take / controlled / max swing x pitcher fastball / breaking / offspeed in zone / chase.
+   Collapsed onto one or two pitch types; the 2 x n theorem says any such model must (#34).
+2. **Blind 2x2** (#18 onward): take / swing x zone / chase, played simultaneously. Fits the shape of count values but leaves the
+   batter with no information when he decides: equilibrium pitchers throw out of the zone too much, the batter is badly off,
+   and real batters beat every blind batter.
+3. **4x2 reading game** (#28-31, #37-39; Mario and Andrew's model): the batter gets a read of the location, right with
+   probability p, and plans an action for each read. p = 0.5 is the blind 2x2; p = 1 is the fully sequential game. The
+   calibrated p\* = 0.69 places real at-bats between the two and is the headline. This is the main model.
+4. **What is still missing** (#32): the 3-ball counts and walks, most likely pitcher command, the pitcher-side counterpart of
+   the read (Future work).
+
 | # | Date | Decision | Reason |
 |---|---|---|---|
 | 1 | 2026-11-30 | Exclude the 2024 Seoul and 2025 Tokyo regular-season games (config start dates 3/28/2024, 3/27/2025). | Negligible sample (2 games/season, <0.1% of pitches); neutral foreign parks played about a week before every other team's opener, right out of spring training. |
@@ -42,6 +58,7 @@ Every judgment call that departs from or fills a gap in the spec, with a one-lin
 | 36 | 2026-12-03 | **Which season each part uses** (seasons are never pooled). 2025: main model, pitch-reading extension, pooled baseline, paper tables, and situations (2025 RE24 from actual runs, not xwOBA). 2024: robustness "estimate 2024, check 2025". 2026: robustness "2026 only" and "estimate 2025, check 2026" (2025 estimates compared with 2026 behavior); type-vs-type games (types defined from 2025 behavior). Every season converts walks, HBPs and balls in play to runs with **its own** FanGraphs constants (league wOBA, wOBA scale, wBB, wHBP; `config.yaml`, copied 2026-11-30); 2025: .313, 1.232. | 2025 is the main season because it is the most recent full season before ABS challenges (2026), which can change called-pitch outcomes (#5, #8); 2024 then serves as the earlier, out-of-sample check. Own-season constants keep each season on the same "runs above average" scale as the league run environment shifts. Types and their games use different seasons so the same pitches never both define a type and estimate its game (#25). |
 | 37 | 2026-12-03 | **Exact lower bound on p (corrects #31a).** A batter reading at p can produce swing rates (z on zone pitches, c on chase pitches) only inside the parallelogram with corners (0,0), (1,1), (p, 1-p), (1-p, p). Besides the gap |z - c| <= 2p - 1, this needs c/z >= (1-p)/p (he cannot swing much less on chase pitches relative to zone pitches), and the same for takes. The exact minimum p (`p_min_exact`, `src.reading.min_read`) is 0.73-0.84 in all 12 counts (0-0 0.74; two-strike counts 0.83-0.84), versus 0.54-0.77 from the gap alone. All are above p\* = 0.69. | Found while building the site's mix sliders. p\* is unchanged: it is the least-squares fit of equilibrium swing rates, not a read that reproduces real swings exactly. The bound says real batters' swing patterns need a better read than p\* in every count, consistent with the 0-0 value matching reality only at p ~ 0.85 (#30). The single symmetric p cannot fit both the overall swing level and the zone/chase pattern at once; a reader whose accuracy differs for zone and chase pitches is future work. |
 | 38 | 2026-12-03 | **Site with the read (docs/index.html).** The league game opens at p\* with a slider over p = 0.50-1.00 (step 0.01, plus p\* exactly); every value comes from a precomputed grid (`reading_grid.csv`), and the page's own JS only rebuilds the 4x2 plan matrix and best responses. Type games have a blind / p\* switch (the same p\* for every type; no per-type p, #29). Best-matchups ranking sorts the other side's types by 0-0 value; a new tier starts when a row's 90% interval no longer overlaps the tier's first row. Player lookup points the ranking at the player's 2025 type and notes a different 2026 type. Situations show real, blind and p\* equilibrium rates. | Only p >= 0.5 is shown because p and 1 - p give the same game (#29). Tests: the page's data reproduce the blind model at p = 0.5 and `reading_by_count.csv` at p\*; the JS plan matrix matches `full_game` (`tests/test_site.py`). |
+| 39 | 2026-12-03 | **The reading game is the main model; perception is the theme.** RESULTS.md and PAPER_FACTS.md lead with the 4x2 reading game, and present the blind 2x2 as its p = 0.5 case and as a stage in how the model evolved. Framing: p measures information, from simultaneous (p = 0.5) to fully sequential (p = 1: the pitcher commits and the batter sees the location); p\* = 0.69 says where real at-bats sit. The model is not purely sequential: the pitcher commits and the batter acts on a noisy read. | Team decision. The read is what changes the conclusions (the out-of-zone gap, the 0-0 value, strikeouts, exploitability), and it gives the paper one quantity to report: how well batters perceive the pitch. No numbers change; earlier entries stay as written. |
 
 ## Future work (recorded, not built)
 

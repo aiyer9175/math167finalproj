@@ -280,7 +280,7 @@ def run(cfg: dict):
     by_count["sanity_count"] = by_count["count"].isin(SANITY_COUNTS)
 
     s05, sst, sex = (summarize(params, *solved[p], obs, emp) for p in (0.5, p_star, p_ex))
-    calib = pd.DataFrame([{"calibration": "p = 0.5 (blind: main model)", **s05},
+    calib = pd.DataFrame([{"calibration": "p = 0.5 (blind core: simultaneous 2x2)", **s05},
                           {"calibration": "calibrated p* (equilibrium swing rates)", **sst},
                           {"calibration": "sensitivity: calibrated without 3-0 and 3-1", **sex}])
     calib["p_br_best_response_fit"] = p_br
