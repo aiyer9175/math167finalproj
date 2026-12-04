@@ -356,8 +356,57 @@ def fig_type_matchups():
     save(fig, "fig12_type_matchups")
 
 
+def fig_reading():
+    """Pitch reading (DECISIONS.md #28): what changes as the batter's read accuracy p goes from 0 to 1."""
+    path = TABLES / "reading_sweep.csv"
+    if not path.exists():
+        return
+    s = pd.read_csv(path)
+    cal = pd.read_csv(TABLES / "reading_calibration.csv").set_index("calibration")
+    p_star = cal.loc[cal.index.str.startswith("calibrated"), "p"].iloc[0]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.4))
+
+    def finish(ax, title, ylabel, pct=True):
+        ax.axvline(0.5, color=AXIS, lw=1)
+        ax.axvline(p_star, color=INK2, lw=1, ls=":")
+        ax.text(p_star, 1.0, f" p* = {p_star:.2f}", transform=ax.get_xaxis_transform(), ha="left", va="top",
+                fontsize=9, color=INK2)
+        ax.text(0.5, 0.0, " blind\n (main model)", transform=ax.get_xaxis_transform(), ha="left", va="bottom",
+                fontsize=8, color=MUTED)
+        if pct:
+            ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+        ax.set_xlabel("Read accuracy p")
+        ax.set_ylabel(ylabel)
+        ax.set_title(title)
+
+    ax = axes[0]
+    ax.plot(s["p"], s["value_0_0"], color=MODEL, lw=2)
+    ax.axhline(s["empirical_value_0_0"].iloc[0], color=OBSERVED, lw=1.5, ls="--")
+    ax.text(0.02, s["empirical_value_0_0"].iloc[0], "actual", color=INK2, fontsize=9, va="bottom")
+    finish(ax, "Value of 0-0", "Runs vs average PA", pct=False)
+
+    ax = axes[1]
+    for col, obs, name in (("eq_swing_zone_w", "obs_swing_zone_w", "zone pitches"),
+                           ("eq_swing_chase_w", "obs_swing_chase_w", "chase pitches")):
+        ls = "-" if name.startswith("zone") else (0, (4, 2))
+        ax.plot(s["p"], s[col], color=MODEL, lw=2, ls=ls, label=f"Equilibrium, {name}")
+        ax.axhline(s[obs].iloc[0], color=OBSERVED, lw=1.5, ls=ls, label=f"Observed, {name}")
+    ax.legend(loc="upper center", fontsize=8, ncols=2, bbox_to_anchor=(0.5, -0.2))
+    finish(ax, "Swing rate on zone vs chase pitches", "Swing rate (pitch-weighted)")
+
+    ax = axes[2]
+    ax.plot(s["p"], s["eq_chase_w"], color=MODEL, lw=2, label="Equilibrium")
+    ax.axhline(s["obs_chase_w"].iloc[0], color=OBSERVED, lw=1.5, ls="--", label="Observed")
+    ax.legend(loc="upper center", fontsize=8, ncols=2, bbox_to_anchor=(0.5, -0.2))
+    finish(ax, "Pitches out of the zone", "Share of pitches (pitch-weighted)")
+    for ax in axes:
+        ax.set_xlim(0, 1.0)
+    fig.tight_layout(w_pad=3)
+    save(fig, "fig13_reading")
+
+
 def main():
-    for f in [fig_type_matchups, fig_all_matrices, fig_robustness, fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
+    for f in [fig_reading, fig_type_matchups, fig_all_matrices, fig_robustness, fig_situations, fig_payoff_heatmaps, fig_mix_comparison, fig_exploitability, fig_value_scatter, fig_count_ladder,
               fig_pooled_vs_count, fig_reaction, fig_swing_by_location]:
         f()
     print("wrote", len(list(FIGS.glob("*.png"))), "figures to", FIGS)

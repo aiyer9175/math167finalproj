@@ -1,306 +1,306 @@
-batter,name,pitches,chase_rate,zone_swing_rate,high_chase,high_zone_swing,type
-457705.0,Andrew McCutchen,2266,0.20636363636363636,0.6903945111492281,False,True,"selective attacker (low chase, high zone swing)"
-467793.0,Carlos Santana,1976,0.25,0.6580578512396694,False,False,"patient (low chase, low zone swing)"
-500743.0,Miguel Rojas,1110,0.25547445255474455,0.6245551601423488,False,False,"patient (low chase, low zone swing)"
-502054.0,Tommy Pham,1701,0.1994645247657296,0.6058700209643606,False,False,"patient (low chase, low zone swing)"
-502671.0,Paul Goldschmidt,2087,0.27419354838709675,0.663013698630137,False,False,"patient (low chase, low zone swing)"
-514888.0,José Altuve,2283,0.3832145684877276,0.6294117647058823,True,False,"chaser, passive in zone (high chase, low zone swing)"
-516782.0,Starling Marte,1236,0.29692832764505117,0.6738461538461539,True,True,"free swinger (high chase, high zone swing)"
-518692.0,Freddie Freeman,2380,0.28453267162944584,0.7617421007685738,True,True,"free swinger (high chase, high zone swing)"
-519317.0,Giancarlo Stanton,1214,0.25483870967741934,0.5808080808080808,False,False,"patient (low chase, low zone swing)"
-521692.0,Salvador Pérez,2262,0.42174629324546953,0.75,True,True,"free swinger (high chase, high zone swing)"
-527038.0,Wilmer Flores,1913,0.2941810344827586,0.63248730964467,True,False,"chaser, passive in zone (high chase, low zone swing)"
-542303.0,Marcell Ozuna,2632,0.22432629278951202,0.5806195393169182,False,False,"patient (low chase, low zone swing)"
-543309.0,Kyle Higashioka,1262,0.27495908346972175,0.6129032258064516,True,False,"chaser, passive in zone (high chase, low zone swing)"
-543760.0,Marcus Semien,2073,0.23479087452471484,0.752203721841332,False,True,"selective attacker (low chase, high zone swing)"
-543807.0,George Springer,2301,0.20442477876106194,0.7105038428693424,False,True,"selective attacker (low chase, high zone swing)"
-545341.0,Randal Grichuk,1065,0.3159922928709056,0.652014652014652,True,False,"chaser, passive in zone (high chase, low zone swing)"
-545361.0,Mike Trout,2477,0.20695364238410596,0.5594956658786446,False,False,"patient (low chase, low zone swing)"
-547180.0,Bryce Harper,2154,0.3542345276872964,0.7904967602591793,True,True,"free swinger (high chase, high zone swing)"
-553869.0,Elías Díaz,1034,0.29862475442043224,0.7295238095238096,True,True,"free swinger (high chase, high zone swing)"
-553993.0,Eugenio Suárez,2598,0.31346749226006193,0.6952526799387443,True,True,"free swinger (high chase, high zone swing)"
-571448.0,Nolan Arenado,1586,0.33948339483394835,0.6494178525226391,True,False,"chaser, passive in zone (high chase, low zone swing)"
-571657.0,Kyle Farmer,1100,0.29959514170040485,0.636963696369637,True,False,"chaser, passive in zone (high chase, low zone swing)"
-571970.0,Max Muncy,1594,0.19851116625310175,0.6522842639593909,False,False,"patient (low chase, low zone swing)"
-572191.0,Michael Taylor,1221,0.29549248747913187,0.6945337620578779,True,True,"free swinger (high chase, high zone swing)"
-572233.0,Christian Walker,2507,0.28122481869460114,0.759083728278041,True,True,"free swinger (high chase, high zone swing)"
-573262.0,Mike Yastrzemski,2291,0.218804920913884,0.6097137901127494,False,False,"patient (low chase, low zone swing)"
-575929.0,Willson Contreras,2156,0.3007518796992481,0.6639194139194139,True,False,"chaser, passive in zone (high chase, low zone swing)"
-578428.0,Jose Iglesias,1361,0.33689024390243905,0.548936170212766,True,False,"chaser, passive in zone (high chase, low zone swing)"
-592206.0,Nick Castellanos,2153,0.41146278870829767,0.7987804878048781,True,True,"free swinger (high chase, high zone swing)"
-592450.0,Aaron Judge,2627,0.22503617945007237,0.6714859437751004,False,True,"selective attacker (low chase, high zone swing)"
-592518.0,Manny Machado,2641,0.2978723404255319,0.700377358490566,True,True,"free swinger (high chase, high zone swing)"
-592626.0,Joc Pederson,1226,0.2651162790697674,0.6351118760757315,False,False,"patient (low chase, low zone swing)"
-592663.0,J. T. Realmuto,2183,0.32466367713004485,0.6591760299625468,True,False,"chaser, passive in zone (high chase, low zone swing)"
-592885.0,Christian Yelich,2581,0.2550943396226415,0.6640127388535032,False,False,"patient (low chase, low zone swing)"
-593428.0,Xander Bogaerts,2095,0.23593287265547877,0.5878003696857671,False,False,"patient (low chase, low zone swing)"
-593871.0,Jorge Polanco,2010,0.2685274302213667,0.6694129763130793,False,True,"selective attacker (low chase, high zone swing)"
-595777.0,Jurickson Profar,1570,0.2396486825595985,0.6597671410090556,False,False,"patient (low chase, low zone swing)"
-595879.0,Javier Báez,1533,0.4610705596107056,0.6554149085794655,True,False,"chaser, passive in zone (high chase, low zone swing)"
-596019.0,Francisco Lindor,2926,0.2649332396345748,0.6719893546240852,False,True,"selective attacker (low chase, high zone swing)"
-596115.0,Trevor Story,2453,0.3518987341772152,0.7239747634069401,True,True,"free swinger (high chase, high zone swing)"
-596146.0,Max Kepler,1810,0.26864035087719296,0.700445434298441,False,True,"selective attacker (low chase, high zone swing)"
-602104.0,Ramón Urías,1492,0.2774018944519621,0.701195219123506,True,True,"free swinger (high chase, high zone swing)"
-605137.0,Josh Bell,2094,0.2685609532538955,0.6899302093718843,False,True,"selective attacker (low chase, high zone swing)"
-605141.0,Mookie Betts,2460,0.21612635078969245,0.5990453460620525,False,False,"patient (low chase, low zone swing)"
-605170.0,Víctor Caratini,1417,0.23460410557184752,0.6816326530612244,False,True,"selective attacker (low chase, high zone swing)"
-606192.0,Teoscar Hernández,2105,0.29939516129032256,0.6828391734052112,True,True,"free swinger (high chase, high zone swing)"
-606466.0,Ketel Marte,2086,0.24814126394052044,0.6712871287128713,False,True,"selective attacker (low chase, high zone swing)"
-607043.0,Brandon Nimmo,2589,0.24448217317487267,0.6612331679659815,False,False,"patient (low chase, low zone swing)"
-607208.0,Trea Turner,2388,0.3112745098039216,0.7276632302405498,True,True,"free swinger (high chase, high zone swing)"
-608070.0,José Ramírez,2662,0.2907647907647908,0.6606583072100314,True,False,"chaser, passive in zone (high chase, low zone swing)"
-608324.0,Alex Bregman,1936,0.1984815618221258,0.5956607495069034,False,False,"patient (low chase, low zone swing)"
-608348.0,Carson Kelly,1638,0.22208588957055214,0.6767922235722965,False,True,"selective attacker (low chase, high zone swing)"
-608369.0,Corey Seager,1667,0.22977725674091443,0.7813267813267813,False,True,"selective attacker (low chase, high zone swing)"
-609280.0,Miguel Andújar,1210,0.357487922705314,0.7232597623089984,True,True,"free swinger (high chase, high zone swing)"
-620443.0,Luis Torrens,1063,0.2598752598752599,0.6838487972508591,False,True,"selective attacker (low chase, high zone swing)"
-621020.0,Dansby Swanson,2476,0.2531328320802005,0.7372947615324472,False,True,"selective attacker (low chase, high zone swing)"
-621043.0,Carlos Correa,2308,0.2891360136869119,0.6435469710272168,True,False,"chaser, passive in zone (high chase, low zone swing)"
-621438.0,Tyrone Taylor,1236,0.3026086956521739,0.6505295007564297,True,False,"chaser, passive in zone (high chase, low zone swing)"
-621439.0,Byron Buxton,2027,0.29429133858267714,0.7418397626112759,True,True,"free swinger (high chase, high zone swing)"
-621493.0,Taylor Ward,2785,0.2055800293685756,0.5390021082220661,False,False,"patient (low chase, low zone swing)"
-621566.0,Matt Olson,3159,0.24860853432282004,0.6653696498054474,False,False,"patient (low chase, low zone swing)"
-624413.0,Pete Alonso,2799,0.2742049469964664,0.6567919075144508,False,False,"patient (low chase, low zone swing)"
-624424.0,Michael Conforto,2015,0.23255813953488372,0.6617933723196882,False,False,"patient (low chase, low zone swing)"
-624428.0,Adam Frazier,1821,0.29553264604810997,0.7067510548523207,True,True,"free swinger (high chase, high zone swing)"
-624431.0,Jose Trevino,1056,0.3207171314741036,0.5938628158844765,True,False,"chaser, passive in zone (high chase, low zone swing)"
-624585.0,Jorge Soler,1290,0.24548192771084337,0.6565495207667732,False,False,"patient (low chase, low zone swing)"
-630105.0,Jake Cronenworth,2157,0.21916508538899432,0.6183136899365367,False,False,"patient (low chase, low zone swing)"
-641355.0,Cody Bellinger,2584,0.3012967200610221,0.6684996072270227,True,False,"chaser, passive in zone (high chase, low zone swing)"
-641487.0,J. P. Crawford,2704,0.2178060413354531,0.6479944674965422,False,False,"patient (low chase, low zone swing)"
-641598.0,Mitch Garver,1161,0.20572450805008943,0.5946843853820598,False,False,"patient (low chase, low zone swing)"
-641680.0,Jonah Heim,1699,0.29963459196102316,0.6788154897494305,True,True,"free swinger (high chase, high zone swing)"
-641857.0,Ryan McMahon,2479,0.2477291494632535,0.6435331230283912,False,False,"patient (low chase, low zone swing)"
-642133.0,Rowdy Tellez,1280,0.3018867924528302,0.59472049689441,True,False,"chaser, passive in zone (high chase, low zone swing)"
-642715.0,Willy Adames,2789,0.2682926829268293,0.6787296898079763,False,True,"selective attacker (low chase, high zone swing)"
-643217.0,Andrew Benintendi,1716,0.28863636363636364,0.7272727272727273,True,True,"free swinger (high chase, high zone swing)"
-643289.0,Mauricio Dubón,1326,0.34603658536585363,0.7194029850746269,True,True,"free swinger (high chase, high zone swing)"
-643376.0,Danny Jansen,1341,0.19631901840490798,0.6531204644412192,False,False,"patient (low chase, low zone swing)"
-643396.0,Isiah Kiner-Falefa,1613,0.3177570093457944,0.6307870370370371,True,False,"chaser, passive in zone (high chase, low zone swing)"
-643446.0,Jeff McNeil,1707,0.26841448189762795,0.7560706401766004,False,True,"selective attacker (low chase, high zone swing)"
-643565.0,Mike Tauchman,1589,0.23796791443850268,0.6706302021403091,False,True,"selective attacker (low chase, high zone swing)"
-645277.0,Ozzie Albies,2389,0.3349019607843137,0.7782764811490126,True,True,"free swinger (high chase, high zone swing)"
-646240.0,Rafael Devers,3042,0.2580025608194622,0.702027027027027,False,True,"selective attacker (low chase, high zone swing)"
-647304.0,Josh Naylor,2011,0.36991485335856195,0.7253668763102725,True,True,"free swinger (high chase, high zone swing)"
-647351.0,Abraham Toro,1091,0.3502626970227671,0.6557692307692308,True,False,"chaser, passive in zone (high chase, low zone swing)"
-649966.0,Luis Urías,1297,0.22913256955810146,0.5932944606413995,False,False,"patient (low chase, low zone swing)"
-650333.0,Luis Arráez,2429,0.3365638766519824,0.6182380216383307,True,False,"chaser, passive in zone (high chase, low zone swing)"
-650402.0,Gleyber Torres,2651,0.1711509715994021,0.6488956587966489,False,False,"patient (low chase, low zone swing)"
-650489.0,Willi Castro,1732,0.3168433451118963,0.7214043035107588,True,True,"free swinger (high chase, high zone swing)"
-650490.0,Yandy Díaz,2511,0.2404237978810106,0.6378504672897196,False,False,"patient (low chase, low zone swing)"
-650859.0,Luis Rengifo,2001,0.30390143737166325,0.7147030185004869,True,True,"free swinger (high chase, high zone swing)"
-656180.0,Riley Adams,1154,0.3093145869947276,0.6512820512820513,True,False,"chaser, passive in zone (high chase, low zone swing)"
-656305.0,Matt Chapman,2206,0.2,0.6376554174067496,False,False,"patient (low chase, low zone swing)"
-656555.0,Rhys Hoskins,1426,0.19971469329529243,0.6013793103448276,False,False,"patient (low chase, low zone swing)"
-656716.0,Zach McKinstry,2030,0.26557711950970375,0.653663177925785,False,False,"patient (low chase, low zone swing)"
-656775.0,Cedric Mullins,2069,0.260019550342131,0.6854684512428298,False,True,"selective attacker (low chase, high zone swing)"
-656811.0,Ryan O'Hearn,2153,0.2677746999076639,0.6663551401869159,False,False,"patient (low chase, low zone swing)"
-656941.0,Kyle Schwarber,3027,0.2160454832596336,0.6398891966759003,False,False,"patient (low chase, low zone swing)"
-656976.0,Pavin Smith,1255,0.22682119205298013,0.5729646697388633,False,False,"patient (low chase, low zone swing)"
-657656.0,Ramón Laureano,1986,0.25717321997874604,0.6717703349282297,False,True,"selective attacker (low chase, high zone swing)"
-657757.0,Gavin Sheets,2274,0.31302170283806346,0.5947955390334573,True,False,"chaser, passive in zone (high chase, low zone swing)"
-660162.0,Yoán Moncada,1125,0.24210526315789474,0.6612612612612613,False,False,"patient (low chase, low zone swing)"
-660271.0,Shohei Ohtani,2823,0.26025554808338935,0.6586826347305389,False,False,"patient (low chase, low zone swing)"
-660670.0,Ronald Acuña,1735,0.23271889400921658,0.6920415224913494,False,True,"selective attacker (low chase, high zone swing)"
-660821.0,Jesús Sánchez,1921,0.3066933066933067,0.6945652173913044,True,True,"free swinger (high chase, high zone swing)"
-661388.0,William Contreras,2554,0.2529182879377432,0.6784869976359338,False,True,"selective attacker (low chase, high zone swing)"
-663457.0,Lars Nootbaar,2349,0.21795989537925023,0.5582362728785357,False,False,"patient (low chase, low zone swing)"
-663538.0,Nico Hoerner,2292,0.3250460405156538,0.632669983416252,True,False,"chaser, passive in zone (high chase, low zone swing)"
-663586.0,Austin Riley,1789,0.27855477855477856,0.7228786251342643,True,True,"free swinger (high chase, high zone swing)"
-663616.0,Trevor Larnach,2191,0.2748433303491495,0.6229050279329609,False,False,"patient (low chase, low zone swing)"
-663624.0,Ryan Mountcastle,1352,0.3944281524926686,0.7582089552238805,True,True,"free swinger (high chase, high zone swing)"
-663647.0,Ke'Bryan Hayes,2140,0.26799242424242425,0.6060885608856088,False,False,"patient (low chase, low zone swing)"
-663656.0,Kyle Tucker,2270,0.17534246575342466,0.7063829787234043,False,True,"selective attacker (low chase, high zone swing)"
-663697.0,Jonathan India,2333,0.1865530303030303,0.5787000783085356,False,False,"patient (low chase, low zone swing)"
-663698.0,Joey Bart,1345,0.23174157303370788,0.5955766192733017,False,False,"patient (low chase, low zone swing)"
-663728.0,Cal Raleigh,2828,0.3185088293001962,0.75211701308699,True,True,"free swinger (high chase, high zone swing)"
-663757.0,Trent Grisham,2377,0.17213842058562556,0.5792,False,False,"patient (low chase, low zone swing)"
-663853.0,Romy Gonzalez,1232,0.3498402555910543,0.7343234323432343,True,True,"free swinger (high chase, high zone swing)"
-663886.0,Tyler Stephenson,1376,0.25072886297376096,0.6202898550724638,False,False,"patient (low chase, low zone swing)"
-663968.0,Jake Mangum,1423,0.43676470588235294,0.784656796769852,True,True,"free swinger (high chase, high zone swing)"
-663993.0,Nathaniel Lowe,2598,0.2403846153846154,0.6392592592592593,False,False,"patient (low chase, low zone swing)"
-664023.0,Ian Happ,2669,0.2083000798084597,0.6348870056497176,False,False,"patient (low chase, low zone swing)"
-664034.0,TY France,1858,0.31374606505771246,0.7348066298342542,True,True,"free swinger (high chase, high zone swing)"
-664040.0,Brandon Lowe,2131,0.31888246628131023,0.7785910338517841,True,True,"free swinger (high chase, high zone swing)"
-664056.0,Harrison Bader,1921,0.32773938795656465,0.6508810572687225,True,False,"chaser, passive in zone (high chase, low zone swing)"
-664238.0,Dylan Moore,1007,0.2484076433121019,0.6958955223880597,False,True,"selective attacker (low chase, high zone swing)"
-664702.0,Myles Straw,1070,0.27291666666666664,0.611864406779661,False,False,"patient (low chase, low zone swing)"
-664728.0,Kyle Isbel,1416,0.2673716012084592,0.6007957559681698,False,False,"patient (low chase, low zone swing)"
-664761.0,Alec Bohm,1780,0.26322263222632225,0.6690796277145812,False,True,"selective attacker (low chase, high zone swing)"
-664770.0,Nathan Lukes,1637,0.3142857142857143,0.6401384083044983,True,False,"chaser, passive in zone (high chase, low zone swing)"
-664774.0,Lamonte Wade,1034,0.16869918699186992,0.6217712177121771,False,False,"patient (low chase, low zone swing)"
-665019.0,Kody Clemens,1512,0.2737276478679505,0.6738853503184713,False,True,"selective attacker (low chase, high zone swing)"
-665161.0,Jeremy Peña,1774,0.35501066098081024,0.6842105263157895,True,True,"free swinger (high chase, high zone swing)"
-665487.0,Fernando Tatís,2619,0.24411134903640258,0.7011494252873564,False,True,"selective attacker (low chase, high zone swing)"
-665489.0,Vladimir Guerrero,2492,0.21555915721231766,0.624006359300477,False,False,"patient (low chase, low zone swing)"
-665742.0,Juan Soto,2953,0.157543391188251,0.5539518900343643,False,False,"patient (low chase, low zone swing)"
-665833.0,Oneil Cruz,2233,0.28213419563459985,0.5823293172690763,True,False,"chaser, passive in zone (high chase, low zone swing)"
-665862.0,Jazz Chisholm,2114,0.26752767527675275,0.6786407766990291,False,True,"selective attacker (low chase, high zone swing)"
-665926.0,Andrés Giménez,1443,0.34502923976608185,0.6693017127799736,True,True,"free swinger (high chase, high zone swing)"
-665966.0,Carlos Narváez,1812,0.2976324689966178,0.6735135135135135,True,True,"free swinger (high chase, high zone swing)"
-666018.0,Jonathan Aranda,1706,0.2797118847539016,0.6849942726231386,True,True,"free swinger (high chase, high zone swing)"
-666023.0,Freddy Fermin,1345,0.30637636080870917,0.7236467236467237,True,True,"free swinger (high chase, high zone swing)"
-666134.0,Nolan Jones,1691,0.2653061224489796,0.6328555678059536,False,False,"patient (low chase, low zone swing)"
-666139.0,Josh Lowe,1814,0.3687089715536105,0.7155555555555555,True,True,"free swinger (high chase, high zone swing)"
-666158.0,Gavin Lux,2042,0.19461077844311378,0.6509615384615385,False,False,"patient (low chase, low zone swing)"
-666160.0,Mickey Moniak,1590,0.37831021437578816,0.7465495608531995,True,True,"free swinger (high chase, high zone swing)"
-666176.0,Jo Adell,2218,0.3275862068965517,0.7429111531190926,True,True,"free swinger (high chase, high zone swing)"
-666182.0,Bo Bichette,2293,0.35135135135135137,0.7204688908926962,True,True,"free swinger (high chase, high zone swing)"
-666185.0,Dylan Carlson,1009,0.1891891891891892,0.6818181818181818,False,True,"selective attacker (low chase, high zone swing)"
-666310.0,Bo Naylor,1672,0.25566750629722923,0.6617312072892938,False,False,"patient (low chase, low zone swing)"
-666624.0,Christopher Morel,1175,0.30944625407166126,0.786096256684492,True,True,"free swinger (high chase, high zone swing)"
-666969.0,Adolis García,2142,0.3575268817204301,0.6978557504873294,True,True,"free swinger (high chase, high zone swing)"
-666971.0,Lourdes Gurriel,1992,0.3454913880445795,0.6955223880597015,True,True,"free swinger (high chase, high zone swing)"
-667472.0,Dane Myers,1227,0.23166023166023167,0.6036671368124118,False,False,"patient (low chase, low zone swing)"
-667670.0,Brent Rooker,2567,0.26521412471825695,0.7532362459546925,False,True,"selective attacker (low chase, high zone swing)"
-668227.0,Randy Arozarena,2867,0.25227750525578135,0.6256944444444444,False,False,"patient (low chase, low zone swing)"
-668709.0,JJ Bleday,1321,0.24696969696969698,0.6414523449319214,False,False,"patient (low chase, low zone swing)"
-668715.0,Spencer Steer,2295,0.24713740458015268,0.673616680032077,False,True,"selective attacker (low chase, high zone swing)"
-668804.0,Bryan Reynolds,2626,0.25757575757575757,0.7350689127105666,False,True,"selective attacker (low chase, high zone swing)"
-668901.0,Mark Vientos,1759,0.32992036405005687,0.7079545454545455,True,True,"free swinger (high chase, high zone swing)"
-668904.0,Royce Lewis,1516,0.31343283582089554,0.6957637997432606,True,True,"free swinger (high chase, high zone swing)"
-668930.0,Brice Turang,2746,0.2366412213740458,0.6239554317548747,False,False,"patient (low chase, low zone swing)"
-668939.0,Adley Rutschman,1484,0.2162534435261708,0.5883905013192612,False,False,"patient (low chase, low zone swing)"
-669016.0,Brandon Marsh,1635,0.2862232779097387,0.6569987389659521,True,False,"chaser, passive in zone (high chase, low zone swing)"
-669065.0,Kyle Stowers,1706,0.2781065088757396,0.794425087108014,True,True,"free swinger (high chase, high zone swing)"
-669127.0,Shea Langeliers,1922,0.31921487603305787,0.7316561844863732,True,True,"free swinger (high chase, high zone swing)"
-669221.0,Sean Murphy,1354,0.2596599690880989,0.6803394625176803,False,True,"selective attacker (low chase, high zone swing)"
-669224.0,Austin Wells,1791,0.29105322763306907,0.7147577092511013,True,True,"free swinger (high chase, high zone swing)"
-669242.0,Tommy Edman,1306,0.2805872756933116,0.6493506493506493,True,False,"chaser, passive in zone (high chase, low zone swing)"
-669257.0,Will Smith,1879,0.19558011049723756,0.5708418891170431,False,False,"patient (low chase, low zone swing)"
-669289.0,Santiago Espinal,1280,0.2348111658456486,0.6408345752608048,False,False,"patient (low chase, low zone swing)"
-669357.0,Nolan Gorman,1648,0.2767527675276753,0.665868263473054,True,False,"chaser, passive in zone (high chase, low zone swing)"
-669364.0,Xavier Edwards,2201,0.2580340264650284,0.6824146981627297,False,True,"selective attacker (low chase, high zone swing)"
-669394.0,Jake Burger,1308,0.3919523099850969,0.7142857142857143,True,True,"free swinger (high chase, high zone swing)"
-669397.0,Nick Allen,1549,0.24686192468619247,0.6730769230769231,False,True,"selective attacker (low chase, high zone swing)"
-669477.0,Casey Schmitt,1321,0.3144560357675112,0.7215384615384616,True,True,"free swinger (high chase, high zone swing)"
-669701.0,Josh Smith,2250,0.25471698113207547,0.6260504201680672,False,False,"patient (low chase, low zone swing)"
-669707.0,Jared Triolo,1439,0.23931623931623933,0.683853459972863,False,True,"selective attacker (low chase, high zone swing)"
-669720.0,Austin Hays,1548,0.3428927680798005,0.710455764075067,True,True,"free swinger (high chase, high zone swing)"
-669743.0,Alex Call,1291,0.17465753424657535,0.545968882602546,False,False,"patient (low chase, low zone swing)"
-669911.0,Michael Toglia,1353,0.30802919708029197,0.6736526946107785,True,True,"free swinger (high chase, high zone swing)"
-670242.0,Matt Wallner,1544,0.28608923884514437,0.7212276214833759,True,True,"free swinger (high chase, high zone swing)"
-670623.0,Isaac Paredes,1939,0.21421215242018538,0.6053719008264463,False,False,"patient (low chase, low zone swing)"
-670764.0,Taylor Walls,1245,0.20404411764705882,0.6348074179743224,False,False,"patient (low chase, low zone swing)"
-670770.0,TJ Friedl,2588,0.174512987012987,0.5737463126843658,False,False,"patient (low chase, low zone swing)"
-671056.0,Iván Herrera,1808,0.250561797752809,0.6437908496732027,False,False,"patient (low chase, low zone swing)"
-671218.0,Heliot Ramos,2651,0.2986627043090639,0.6620689655172414,True,False,"chaser, passive in zone (high chase, low zone swing)"
-671277.0,Luis García,1825,0.3782654127481714,0.7142857142857143,True,True,"free swinger (high chase, high zone swing)"
-671289.0,Tyler Freeman,1622,0.2509505703422053,0.6458583433373349,False,False,"patient (low chase, low zone swing)"
-671732.0,Lawrence Butler,2490,0.26097366320830007,0.677445432497979,False,True,"selective attacker (low chase, high zone swing)"
-671739.0,Michael Harris,2151,0.4309090909090909,0.7098001902949572,True,True,"free swinger (high chase, high zone swing)"
-672275.0,Patrick Bailey,1706,0.28760529482551145,0.6788571428571428,True,True,"free swinger (high chase, high zone swing)"
-672356.0,Gabriel Arias,1789,0.3879310344827586,0.7700348432055749,True,True,"free swinger (high chase, high zone swing)"
-672386.0,Alejandro Kirk,1964,0.29246231155778896,0.6604747162022704,True,False,"chaser, passive in zone (high chase, low zone swing)"
-672515.0,Gabriel Moreno,1313,0.2583201267828843,0.6070381231671554,False,False,"patient (low chase, low zone swing)"
-672580.0,Maikel García,2504,0.2071251035625518,0.5774865073245952,False,False,"patient (low chase, low zone swing)"
-672640.0,Otto Lopez,2121,0.2932187201528176,0.62756052141527,True,False,"chaser, passive in zone (high chase, low zone swing)"
-672695.0,Geraldo Perdomo,2969,0.1863536316947909,0.5635118306351183,False,False,"patient (low chase, low zone swing)"
-672761.0,Wenceel Pérez,1520,0.32953105196451205,0.6757865937072504,True,True,"free swinger (high chase, high zone swing)"
-672820.0,Lenyn Sosa,2047,0.411313518696069,0.6135458167330677,True,False,"chaser, passive in zone (high chase, low zone swing)"
-673237.0,Yainer Diaz,1864,0.44660194174757284,0.7817745803357314,True,True,"free swinger (high chase, high zone swing)"
-673357.0,Luis Robert,1521,0.3241551939924906,0.7645429362880887,True,True,"free swinger (high chase, high zone swing)"
-673548.0,Seiya Suzuki,2667,0.20392156862745098,0.5912356321839081,False,False,"patient (low chase, low zone swing)"
-673962.0,Josh Jung,1921,0.3323076923076923,0.6955602536997886,True,True,"free swinger (high chase, high zone swing)"
-676059.0,Jordan Westburg,1297,0.26424050632911394,0.7263157894736842,False,True,"selective attacker (low chase, high zone swing)"
-676391.0,Ernie Clement,1844,0.36219640971488914,0.7157190635451505,True,True,"free swinger (high chase, high zone swing)"
-676475.0,Alec Burleson,1921,0.28870292887029286,0.694300518134715,True,True,"free swinger (high chase, high zone swing)"
-676572.0,Eric Wagaman,1954,0.25614754098360654,0.647239263803681,False,False,"patient (low chase, low zone swing)"
-676609.0,José Caballero,1459,0.27212681638044917,0.6168091168091168,False,False,"patient (low chase, low zone swing)"
-676694.0,Jake Meyers,1331,0.23483670295489892,0.688953488372093,False,True,"selective attacker (low chase, high zone swing)"
-676914.0,Davis Schneider,1006,0.20955882352941177,0.6818181818181818,False,True,"selective attacker (low chase, high zone swing)"
-677587.0,Brayan Rocchio,1390,0.30453879941434847,0.7029702970297029,True,True,"free swinger (high chase, high zone swing)"
-677594.0,Julio Rodríguez,2487,0.35901509134233517,0.752442996742671,True,True,"free swinger (high chase, high zone swing)"
-677800.0,Wilyer Abreu,1594,0.28738621586475943,0.7357575757575757,True,True,"free swinger (high chase, high zone swing)"
-677942.0,Blaze Alexander,1032,0.24497991967871485,0.6797752808988764,False,True,"selective attacker (low chase, high zone swing)"
-677950.0,Alek Thomas,1661,0.34595959595959597,0.6858457997698504,True,True,"free swinger (high chase, high zone swing)"
-677951.0,Bobby Witt,2504,0.3053557154276579,0.7166799680766162,True,True,"free swinger (high chase, high zone swing)"
-678246.0,Miguel Vargas,2313,0.21441281138790036,0.6963835155592936,False,True,"selective attacker (low chase, high zone swing)"
-678554.0,Curtis Mead,1011,0.27655310621242485,0.67578125,True,True,"free swinger (high chase, high zone swing)"
-678662.0,Ezequiel Tovar,1457,0.40803108808290156,0.8248175182481752,True,True,"free swinger (high chase, high zone swing)"
-678882.0,Ceddanne Rafaela,2099,0.418426103646833,0.7511825922421949,True,True,"free swinger (high chase, high zone swing)"
-679529.0,Spencer Torkelson,2621,0.22317262830482115,0.6599250936329588,False,False,"patient (low chase, low zone swing)"
-680574.0,Matt McLain,2347,0.26049700085689803,0.5966101694915255,False,False,"patient (low chase, low zone swing)"
-680718.0,Addison Barger,1933,0.308839190628328,0.6619718309859155,True,False,"chaser, passive in zone (high chase, low zone swing)"
-680757.0,Steven Kwan,2764,0.2246153846153846,0.5833333333333334,False,False,"patient (low chase, low zone swing)"
-680776.0,Jarren Duran,2606,0.31366691560866317,0.6416732438831886,True,False,"chaser, passive in zone (high chase, low zone swing)"
-680777.0,Ryan Jeffers,1872,0.2450261780104712,0.5398037077426391,False,False,"patient (low chase, low zone swing)"
-680779.0,Henry Davis,1061,0.3409090909090909,0.7560975609756098,True,True,"free swinger (high chase, high zone swing)"
-680977.0,Brendan Donovan,1910,0.2472885032537961,0.6093117408906883,False,False,"patient (low chase, low zone swing)"
-681082.0,Bryson Stott,2444,0.23488773747841105,0.5536547433903577,False,False,"patient (low chase, low zone swing)"
-681297.0,Colton Cowser,1471,0.23901098901098902,0.6016150740242261,False,False,"patient (low chase, low zone swing)"
-681351.0,Logan O'Hoppe,1757,0.3167220376522702,0.7377049180327869,True,True,"free swinger (high chase, high zone swing)"
-681393.0,Connor Norby,1238,0.3198707592891761,0.7641357027463651,True,True,"free swinger (high chase, high zone swing)"
-681460.0,Brooks Baldwin,1220,0.33169934640522875,0.7220394736842105,True,True,"free swinger (high chase, high zone swing)"
-681481.0,Kerry Carpenter,1732,0.339907192575406,0.7160919540229885,True,True,"free swinger (high chase, high zone swing)"
-681624.0,Andy Pages,2317,0.33674418604651163,0.7069243156199678,True,True,"free swinger (high chase, high zone swing)"
-681715.0,Heriberto Hernandez,1135,0.21314387211367672,0.6853146853146853,False,True,"selective attacker (low chase, high zone swing)"
-682177.0,Daniel Schneemann,1660,0.2587666263603386,0.6434573829531812,False,False,"patient (low chase, low zone swing)"
-682622.0,Noelvi Marte,1260,0.329635499207607,0.7074721780604134,True,True,"free swinger (high chase, high zone swing)"
-682626.0,Francisco Álvarez,1119,0.2802013422818792,0.6634799235181644,True,False,"chaser, passive in zone (high chase, low zone swing)"
-682657.0,Angel Martínez,1762,0.39125560538116594,0.6839080459770115,True,True,"free swinger (high chase, high zone swing)"
-682663.0,Agustín Ramírez,2110,0.3211091234347048,0.6995967741935484,True,True,"free swinger (high chase, high zone swing)"
-682829.0,Elly De La Cruz,2668,0.284992784992785,0.641965678627145,True,False,"chaser, passive in zone (high chase, low zone swing)"
-682928.0,CJ Abrams,2316,0.3250222617987533,0.6747694886839899,True,True,"free swinger (high chase, high zone swing)"
-682985.0,Riley Greene,2701,0.31366691560866317,0.7349486049926579,True,True,"free swinger (high chase, high zone swing)"
-682998.0,Corbin Carroll,2496,0.3166144200626959,0.6688524590163935,True,False,"chaser, passive in zone (high chase, low zone swing)"
-683002.0,Gunnar Henderson,2496,0.27684964200477324,0.6747376916868443,True,True,"free swinger (high chase, high zone swing)"
-683011.0,Anthony Volpe,2381,0.23754448398576514,0.6563245823389021,False,False,"patient (low chase, low zone swing)"
-683146.0,Brett Baty,1743,0.24849939975990396,0.6648351648351648,False,False,"patient (low chase, low zone swing)"
-683734.0,Andrew Vaughn,1718,0.28489702517162474,0.6587677725118484,True,False,"chaser, passive in zone (high chase, low zone swing)"
-683737.0,Michael Busch,2272,0.22530009233610343,0.6862910008410429,False,True,"selective attacker (low chase, high zone swing)"
-686217.0,Sal Frelick,2291,0.2592250922509225,0.5956917978458989,False,False,"patient (low chase, low zone swing)"
-686469.0,Vinnie Pasquantino,2567,0.3043137254901961,0.6509287925696594,True,False,"chaser, passive in zone (high chase, low zone swing)"
-686527.0,Dominic Canzone,1024,0.3678373382624769,0.6811594202898551,True,True,"free swinger (high chase, high zone swing)"
-686555.0,Isaac Collins,1777,0.18050541516245489,0.6448202959830867,False,False,"patient (low chase, low zone swing)"
-686611.0,Dylan Crews,1149,0.29401408450704225,0.6626506024096386,True,False,"chaser, passive in zone (high chase, low zone swing)"
-686668.0,Brenton Doyle,1943,0.29949238578680204,0.708768267223382,True,True,"free swinger (high chase, high zone swing)"
-686681.0,Michael Massey,1000,0.3737166324435318,0.6900584795321637,True,True,"free swinger (high chase, high zone swing)"
-686780.0,Pedro Pagés,1475,0.3582295988934993,0.6702127659574468,True,True,"free swinger (high chase, high zone swing)"
-686797.0,Brooks Lee,2003,0.317429406037001,0.6864754098360656,True,True,"free swinger (high chase, high zone swing)"
-686948.0,Drake Baldwin,1742,0.2868663594470046,0.7013729977116705,True,True,"free swinger (high chase, high zone swing)"
-687263.0,Zach Neto,2157,0.29982517482517484,0.6929911154985192,True,True,"free swinger (high chase, high zone swing)"
-687363.0,Victor Scott,1631,0.22560975609756098,0.717632552404439,False,True,"selective attacker (low chase, high zone swing)"
-687401.0,Joey Ortiz,1845,0.3277310924369748,0.5711462450592886,True,False,"chaser, passive in zone (high chase, low zone swing)"
-687462.0,Spencer Horwitz,1695,0.23200992555831265,0.671541057367829,False,True,"selective attacker (low chase, high zone swing)"
-687597.0,Jordan Beck,2319,0.2720970537261698,0.6686695278969957,False,False,"patient (low chase, low zone swing)"
-689414.0,Liam Hicks,1515,0.17342657342657342,0.55375,False,False,"patient (low chase, low zone swing)"
-690993.0,Colt Keith,1823,0.2533482142857143,0.6375404530744336,False,False,"patient (low chase, low zone swing)"
-691016.0,Tyler Soderstrom,2222,0.28832116788321166,0.6820603907637656,True,True,"free swinger (high chase, high zone swing)"
-691019.0,Kyle Teel,1220,0.233278955954323,0.6556836902800659,False,False,"patient (low chase, low zone swing)"
-691023.0,Jordan Walker,1541,0.33980582524271846,0.6722454672245467,True,True,"free swinger (high chase, high zone swing)"
-691026.0,Masyn Winn,2239,0.2554814108674929,0.619327731092437,False,False,"patient (low chase, low zone swing)"
-691176.0,Jasson Domínguez,1686,0.3082039911308204,0.7295918367346939,True,True,"free swinger (high chase, high zone swing)"
-691406.0,Junior Caminero,2481,0.32125984251968503,0.6969446738232865,True,True,"free swinger (high chase, high zone swing)"
-691594.0,Javier Sanoja,1187,0.3009009009009009,0.5933544303797469,True,False,"chaser, passive in zone (high chase, low zone swing)"
-691718.0,Pete Crow-Armstrong,2249,0.4097279472382523,0.8079150579150579,True,True,"free swinger (high chase, high zone swing)"
-691723.0,Coby Mayo,1123,0.2797074954296161,0.6163194444444444,True,False,"chaser, passive in zone (high chase, low zone swing)"
-692225.0,Kristian Campbell,1054,0.24091778202676864,0.608286252354049,False,False,"patient (low chase, low zone swing)"
-693304.0,Nick Gonzales,1399,0.31530139103554866,0.7952127659574468,True,True,"free swinger (high chase, high zone swing)"
-693307.0,Dillon Dingler,1780,0.30365853658536585,0.6427083333333333,True,False,"chaser, passive in zone (high chase, low zone swing)"
-694192.0,Jackson Chourio,2099,0.36778398510242083,0.7034146341463414,True,True,"free swinger (high chase, high zone swing)"
-694384.0,Nolan Schanuel,2141,0.23950381679389313,0.6514181152790485,False,False,"patient (low chase, low zone swing)"
-694671.0,Wyatt Langford,2323,0.23377703826955074,0.639607493309545,False,False,"patient (low chase, low zone swing)"
-695336.0,Thomas Saggese,1177,0.34035087719298246,0.6507413509060955,True,False,"chaser, passive in zone (high chase, low zone swing)"
-695578.0,James Wood,2886,0.24369747899159663,0.5576131687242798,False,False,"patient (low chase, low zone swing)"
-695657.0,Colson Montgomery,1082,0.3050847457627119,0.7023593466424682,True,True,"free swinger (high chase, high zone swing)"
-695734.0,Daylen Lile,1302,0.2673107890499195,0.7518355359765051,False,True,"selective attacker (low chase, high zone swing)"
-696100.0,Hunter Goodman,2147,0.3674008810572687,0.7539525691699605,True,True,"free swinger (high chase, high zone swing)"
-696285.0,Jacob Young,1317,0.22719734660033167,0.5882352941176471,False,False,"patient (low chase, low zone swing)"
-700242.0,Trey Sweeney,1185,0.2882882882882883,0.7,True,True,"free swinger (high chase, high zone swing)"
-700250.0,Ben Rice,2042,0.21253672869735554,0.6542605288932419,False,False,"patient (low chase, low zone swing)"
-700337.0,Edgar Quero,1580,0.19148936170212766,0.6845714285714286,False,True,"selective attacker (low chase, high zone swing)"
-700932.0,Kyle Manzardo,2016,0.2744479495268139,0.6704225352112676,False,True,"selective attacker (low chase, high zone swing)"
-701350.0,Roman Anthony,1271,0.2018348623853211,0.5591572123176661,False,False,"patient (low chase, low zone swing)"
-701358.0,Cam Smith,2022,0.2955010224948875,0.6609195402298851,True,False,"chaser, passive in zone (high chase, low zone swing)"
-701538.0,Jackson Merrill,1690,0.3757292882147025,0.7935174069627852,True,True,"free swinger (high chase, high zone swing)"
-701762.0,Nick Kurtz,1944,0.22061855670103092,0.6386036960985626,False,False,"patient (low chase, low zone swing)"
-702284.0,Cole Young,1025,0.23232323232323232,0.6339622641509434,False,False,"patient (low chase, low zone swing)"
-702332.0,Caleb Durbin,1800,0.23821039903264812,0.6063720452209661,False,False,"patient (low chase, low zone swing)"
-702616.0,Jackson Holliday,2424,0.2209405501330967,0.6831148804934464,False,True,"selective attacker (low chase, high zone swing)"
-802415.0,Chandler Simpson,1485,0.29107981220657275,0.6158392434988179,True,False,"chaser, passive in zone (high chase, low zone swing)"
-805367.0,Chase Meidroth,2041,0.22164412070759626,0.5259259259259259,False,False,"patient (low chase, low zone swing)"
-805779.0,Jacob Wilson,1725,0.3206197854588796,0.664785553047404,True,False,"chaser, passive in zone (high chase, low zone swing)"
-807713.0,Matt Shaw,1673,0.2969543147208122,0.631638418079096,True,False,"chaser, passive in zone (high chase, low zone swing)"
-808982.0,Jung Hoo Lee,2338,0.2230281051677244,0.6453441295546559,False,False,"patient (low chase, low zone swing)"
-810938.0,Ben Williamson,1206,0.3333333333333333,0.6064814814814815,True,False,"chaser, passive in zone (high chase, low zone swing)"
+batter,name,pitches,chase_rate,zone_swing_rate,chase_pct,zone_swing_pct,high_chase,high_zone_swing,type,type_next,chase_pct_next,zone_swing_pct_next,in_next_season,same_type_next,clear_both_seasons
+457705.0,Andrew McCutchen,2266,0.20636363636363636,0.6903945111492281,0.09180327868852459,0.6786885245901639,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+467793.0,Carlos Santana,1976,0.25,0.6580578512396694,0.33114754098360655,0.4131147540983607,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+500743.0,Miguel Rojas,1110,0.25547445255474455,0.6245551601423488,0.36721311475409835,0.21967213114754097,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+502054.0,Tommy Pham,1701,0.1994645247657296,0.6058700209643606,0.06229508196721312,0.14754098360655737,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+502671.0,Paul Goldschmidt,2087,0.27419354838709675,0.663013698630137,0.4918032786885246,0.46557377049180326,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6788079470198676,0.40066225165562913,True,False,False
+514888.0,José Altuve,2283,0.3832145684877276,0.6294117647058823,0.9540983606557377,0.23278688524590163,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.8807947019867549,0.2847682119205298,True,True,True
+516782.0,Starling Marte,1236,0.29692832764505117,0.6738461538461539,0.6262295081967213,0.5573770491803278,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+518692.0,Freddie Freeman,2380,0.28453267162944584,0.7617421007685738,0.5475409836065573,0.9475409836065574,True,True,"free swinger (high chase, high zone swing)","selective attacker (low chase, high zone swing)",0.48013245033112584,0.8774834437086093,True,False,False
+519317.0,Giancarlo Stanton,1214,0.25483870967741934,0.5808080808080808,0.36065573770491804,0.07213114754098361,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+521692.0,Salvador Pérez,2262,0.42174629324546953,0.75,0.9868852459016394,0.9081967213114754,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9933774834437086,0.8377483443708609,True,True,True
+527038.0,Wilmer Flores,1913,0.2941810344827586,0.63248730964467,0.6098360655737705,0.24262295081967214,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+542303.0,Marcell Ozuna,2632,0.22432629278951202,0.5806195393169182,0.16721311475409836,0.06885245901639345,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.31788079470198677,0.16556291390728478,True,True,True
+543309.0,Kyle Higashioka,1262,0.27495908346972175,0.6129032258064516,0.5049180327868853,0.17704918032786884,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+543760.0,Marcus Semien,2073,0.23479087452471484,0.752203721841332,0.2262295081967213,0.921311475409836,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.3443708609271523,0.804635761589404,True,True,True
+543807.0,George Springer,2301,0.20442477876106194,0.7105038428693424,0.08196721311475409,0.7868852459016393,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.24172185430463577,0.8576158940397351,True,True,True
+545341.0,Randal Grichuk,1065,0.3159922928709056,0.652014652014652,0.7540983606557377,0.3737704918032787,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.8642384105960265,0.7615894039735099,True,False,True
+545361.0,Mike Trout,2477,0.20695364238410596,0.5594956658786446,0.09508196721311475,0.03934426229508197,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.039735099337748346,0.19205298013245034,True,True,True
+547180.0,Bryce Harper,2154,0.3542345276872964,0.7904967602591793,0.9016393442622951,0.980327868852459,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.6920529801324503,0.8675496688741722,True,True,True
+553869.0,Elías Díaz,1034,0.29862475442043224,0.7295238095238096,0.639344262295082,0.8655737704918033,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+553993.0,Eugenio Suárez,2598,0.31346749226006193,0.6952526799387443,0.7311475409836066,0.6983606557377049,True,True,"free swinger (high chase, high zone swing)","patient (low chase, low zone swing)",0.4205298013245033,0.423841059602649,True,False,False
+571448.0,Nolan Arenado,1586,0.33948339483394835,0.6494178525226391,0.8557377049180328,0.3475409836065574,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6622516556291391,0.2980132450331126,True,True,True
+571657.0,Kyle Farmer,1100,0.29959514170040485,0.636963696369637,0.6524590163934426,0.26557377049180325,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+571970.0,Max Muncy,1594,0.19851116625310175,0.6522842639593909,0.05901639344262295,0.3770491803278688,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.24834437086092714,0.4139072847682119,True,True,False
+572191.0,Michael Taylor,1221,0.29549248747913187,0.6945337620578779,0.6163934426229508,0.6918032786885245,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+572233.0,Christian Walker,2507,0.28122481869460114,0.759083728278041,0.5409836065573771,0.9442622950819672,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.652317880794702,0.8741721854304636,True,True,False
+573262.0,Mike Yastrzemski,2291,0.218804920913884,0.6097137901127494,0.14098360655737704,0.17049180327868851,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.2814569536423841,0.11589403973509933,True,True,True
+575929.0,Willson Contreras,2156,0.3007518796992481,0.6639194139194139,0.6622950819672131,0.4721311475409836,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.7715231788079471,0.5860927152317881,True,False,False
+578428.0,Jose Iglesias,1361,0.33689024390243905,0.548936170212766,0.8524590163934426,0.01639344262295082,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+592206.0,Nick Castellanos,2153,0.41146278870829767,0.7987804878048781,0.980327868852459,0.9934426229508196,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+592450.0,Aaron Judge,2627,0.22503617945007237,0.6714859437751004,0.1737704918032787,0.5278688524590164,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.30132450331125826,0.33112582781456956,True,False,False
+592518.0,Manny Machado,2641,0.2978723404255319,0.700377358490566,0.6360655737704918,0.7311475409836066,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.5695364238410596,0.5761589403973509,True,True,False
+592626.0,Joc Pederson,1226,0.2651162790697674,0.6351118760757315,0.43278688524590164,0.26229508196721313,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5033112582781457,0.3741721854304636,True,False,False
+592663.0,J. T. Realmuto,2183,0.32466367713004485,0.6591760299625468,0.8032786885245902,0.42295081967213116,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5298013245033113,0.36423841059602646,True,True,False
+592885.0,Christian Yelich,2581,0.2550943396226415,0.6640127388535032,0.3639344262295082,0.47540983606557374,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.18211920529801323,0.6026490066225165,True,False,False
+593428.0,Xander Bogaerts,2095,0.23593287265547877,0.5878003696857671,0.23934426229508196,0.08196721311475409,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.1291390728476821,0.15894039735099338,True,True,True
+593871.0,Jorge Polanco,2010,0.2685274302213667,0.6694129763130793,0.46885245901639344,0.5114754098360655,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+595777.0,Jurickson Profar,1570,0.2396486825595985,0.6597671410090556,0.26557377049180325,0.4262295081967213,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+595879.0,Javier Báez,1533,0.4610705596107056,0.6554149085794655,1.0,0.3901639344262295,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+596019.0,Francisco Lindor,2926,0.2649332396345748,0.6719893546240852,0.42950819672131146,0.5377049180327869,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.49337748344370863,0.45364238410596025,True,False,False
+596115.0,Trevor Story,2453,0.3518987341772152,0.7239747634069401,0.898360655737705,0.8491803278688524,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+596146.0,Max Kepler,1810,0.26864035087719296,0.700445434298441,0.47540983606557374,0.7344262295081967,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+602104.0,Ramón Urías,1492,0.2774018944519621,0.701195219123506,0.5180327868852459,0.740983606557377,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+605137.0,Josh Bell,2094,0.2685609532538955,0.6899302093718843,0.4721311475409836,0.6721311475409836,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.5,0.8178807947019867,True,True,False
+605141.0,Mookie Betts,2460,0.21612635078969245,0.5990453460620525,0.12786885245901639,0.12786885245901639,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.033112582781456956,0.16887417218543047,True,True,True
+605170.0,Víctor Caratini,1417,0.23460410557184752,0.6816326530612244,0.22295081967213115,0.6098360655737705,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.26158940397350994,0.10596026490066225,True,False,True
+606192.0,Teoscar Hernández,2105,0.29939516129032256,0.6828391734052112,0.6459016393442623,0.6262295081967213,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.6225165562913907,0.543046357615894,True,True,False
+606466.0,Ketel Marte,2086,0.24814126394052044,0.6712871287128713,0.3180327868852459,0.5245901639344263,False,True,"selective attacker (low chase, high zone swing)","free swinger (high chase, high zone swing)",0.6357615894039735,0.5960264900662252,True,False,False
+607043.0,Brandon Nimmo,2589,0.24448217317487267,0.6612331679659815,0.28852459016393445,0.4426229508196721,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.4503311258278146,0.8410596026490066,True,False,False
+607208.0,Trea Turner,2388,0.3112745098039216,0.7276632302405498,0.7213114754098361,0.8622950819672132,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7880794701986755,0.6788079470198676,True,True,True
+608070.0,José Ramírez,2662,0.2907647907647908,0.6606583072100314,0.5901639344262295,0.4360655737704918,True,False,"chaser, passive in zone (high chase, low zone swing)","patient (low chase, low zone swing)",0.423841059602649,0.39072847682119205,True,False,False
+608324.0,Alex Bregman,1936,0.1984815618221258,0.5956607495069034,0.05573770491803279,0.1180327868852459,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.1357615894039735,0.1357615894039735,True,True,True
+608348.0,Carson Kelly,1638,0.22208588957055214,0.6767922235722965,0.15737704918032788,0.5770491803278689,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.23841059602649006,0.5364238410596026,True,True,False
+608369.0,Corey Seager,1667,0.22977725674091443,0.7813267813267813,0.19344262295081968,0.9672131147540983,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.44039735099337746,0.9966887417218543,True,True,False
+609280.0,Miguel Andújar,1210,0.357487922705314,0.7232597623089984,0.9081967213114754,0.8426229508196721,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+620443.0,Luis Torrens,1063,0.2598752598752599,0.6838487972508591,0.4065573770491803,0.6327868852459017,False,True,"selective attacker (low chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6821192052980133,0.4304635761589404,True,False,False
+621020.0,Dansby Swanson,2476,0.2531328320802005,0.7372947615324472,0.35081967213114756,0.8918032786885246,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.2847682119205298,0.7847682119205298,True,True,True
+621043.0,Carlos Correa,2308,0.2891360136869119,0.6435469710272168,0.5868852459016394,0.3180327868852459,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+621438.0,Tyrone Taylor,1236,0.3026086956521739,0.6505295007564297,0.6754098360655738,0.35081967213114756,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+621439.0,Byron Buxton,2027,0.29429133858267714,0.7418397626112759,0.6131147540983607,0.898360655737705,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7847682119205298,0.9205298013245033,True,True,True
+621493.0,Taylor Ward,2785,0.2055800293685756,0.5390021082220661,0.08524590163934426,0.006557377049180328,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.0033112582781456954,0.013245033112582781,True,True,True
+621566.0,Matt Olson,3159,0.24860853432282004,0.6653696498054474,0.32786885245901637,0.4852459016393443,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.3741721854304636,0.5132450331125827,True,False,False
+624413.0,Pete Alonso,2799,0.2742049469964664,0.6567919075144508,0.49508196721311476,0.4065573770491803,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.31456953642384106,0.4867549668874172,True,True,False
+624424.0,Michael Conforto,2015,0.23255813953488372,0.6617933723196882,0.2098360655737705,0.4524590163934426,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.3543046357615894,0.347682119205298,True,True,False
+624428.0,Adam Frazier,1821,0.29553264604810997,0.7067510548523207,0.6229508196721312,0.7639344262295082,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+624431.0,Jose Trevino,1056,0.3207171314741036,0.5938628158844765,0.7901639344262295,0.10163934426229508,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+624585.0,Jorge Soler,1290,0.24548192771084337,0.6565495207667732,0.2983606557377049,0.40327868852459015,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.3509933774834437,0.695364238410596,True,False,False
+630105.0,Jake Cronenworth,2157,0.21916508538899432,0.6183136899365367,0.14426229508196722,0.19672131147540983,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.41721854304635764,0.2682119205298013,True,True,False
+641355.0,Cody Bellinger,2584,0.3012967200610221,0.6684996072270227,0.6688524590163935,0.49508196721311476,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5496688741721855,0.3675496688741722,True,True,False
+641487.0,J. P. Crawford,2704,0.2178060413354531,0.6479944674965422,0.13442622950819672,0.3377049180327869,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.023178807947019868,0.04304635761589404,True,True,True
+641598.0,Mitch Garver,1161,0.20572450805008943,0.5946843853820598,0.08852459016393442,0.10491803278688525,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+641680.0,Jonah Heim,1699,0.29963459196102316,0.6788154897494305,0.6557377049180327,0.5934426229508196,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7350993377483444,0.46688741721854304,True,False,False
+641857.0,Ryan McMahon,2479,0.2477291494632535,0.6435331230283912,0.31475409836065577,0.31475409836065577,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.38741721854304634,0.2251655629139073,True,True,True
+642133.0,Rowdy Tellez,1280,0.3018867924528302,0.59472049689441,0.6721311475409836,0.10819672131147541,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+642715.0,Willy Adames,2789,0.2682926829268293,0.6787296898079763,0.46229508196721314,0.5901639344262295,False,True,"selective attacker (low chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6490066225165563,0.4503311258278146,True,False,False
+643217.0,Andrew Benintendi,1716,0.28863636363636364,0.7272727272727273,0.580327868852459,0.8590163934426229,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7516556291390728,0.8708609271523179,True,True,False
+643289.0,Mauricio Dubón,1326,0.34603658536585363,0.7194029850746269,0.8852459016393442,0.819672131147541,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8973509933774835,0.8509933774834437,True,True,True
+643376.0,Danny Jansen,1341,0.19631901840490798,0.6531204644412192,0.05245901639344262,0.380327868852459,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+643396.0,Isiah Kiner-Falefa,1613,0.3177570093457944,0.6307870370370371,0.7704918032786885,0.2360655737704918,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+643446.0,Jeff McNeil,1707,0.26841448189762795,0.7560706401766004,0.46557377049180326,0.9344262295081968,False,True,"selective attacker (low chase, high zone swing)","free swinger (high chase, high zone swing)",0.8509933774834437,1.0,True,False,False
+643565.0,Mike Tauchman,1589,0.23796791443850268,0.6706302021403091,0.24918032786885247,0.521311475409836,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+645277.0,Ozzie Albies,2389,0.3349019607843137,0.7782764811490126,0.8426229508196721,0.9606557377049181,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9172185430463576,0.9867549668874173,True,True,True
+646240.0,Rafael Devers,3042,0.2580025608194622,0.702027027027027,0.38688524590163936,0.7475409836065574,False,True,"selective attacker (low chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5331125827814569,0.49337748344370863,True,False,False
+647304.0,Josh Naylor,2011,0.36991485335856195,0.7253668763102725,0.9377049180327869,0.8524590163934426,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9072847682119205,0.7052980132450332,True,True,True
+647351.0,Abraham Toro,1091,0.3502626970227671,0.6557692307692308,0.8918032786885246,0.39672131147540984,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+649966.0,Luis Urías,1297,0.22913256955810146,0.5932944606413995,0.1901639344262295,0.09508196721311475,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+650333.0,Luis Arráez,2429,0.3365638766519824,0.6182380216383307,0.8459016393442623,0.19344262295081968,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7052980132450332,0.24503311258278146,True,True,True
+650402.0,Gleyber Torres,2651,0.1711509715994021,0.6488956587966489,0.009836065573770493,0.34098360655737703,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.013245033112582781,0.5066225165562914,True,False,False
+650489.0,Willi Castro,1732,0.3168433451118963,0.7214043035107588,0.7639344262295082,0.8295081967213115,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9039735099337748,0.8807947019867549,True,True,True
+650490.0,Yandy Díaz,2511,0.2404237978810106,0.6378504672897196,0.2721311475409836,0.2754098360655738,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.45695364238410596,0.5397350993377483,True,False,False
+650859.0,Luis Rengifo,2001,0.30390143737166325,0.7147030185004869,0.6819672131147541,0.7967213114754098,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.5761589403973509,0.7483443708609272,True,True,False
+656180.0,Riley Adams,1154,0.3093145869947276,0.6512820512820513,0.7147540983606557,0.36721311475409835,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+656305.0,Matt Chapman,2206,0.2,0.6376554174067496,0.06885245901639345,0.2721311475409836,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.28807947019867547,0.25165562913907286,True,True,True
+656555.0,Rhys Hoskins,1426,0.19971469329529243,0.6013793103448276,0.06557377049180328,0.13442622950819672,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.09933774834437085,0.33774834437086093,True,True,True
+656716.0,Zach McKinstry,2030,0.26557711950970375,0.653663177925785,0.4426229508196721,0.3836065573770492,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.3675496688741722,0.5033112582781457,True,False,False
+656775.0,Cedric Mullins,2069,0.260019550342131,0.6854684512428298,0.4098360655737705,0.6557377049180327,False,True,"selective attacker (low chase, high zone swing)","free swinger (high chase, high zone swing)",0.5629139072847682,0.7947019867549668,True,False,False
+656811.0,Ryan O'Hearn,2153,0.2677746999076639,0.6663551401869159,0.4557377049180328,0.4918032786885246,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6423841059602649,0.30132450331125826,True,False,False
+656941.0,Kyle Schwarber,3027,0.2160454832596336,0.6398891966759003,0.12459016393442623,0.28852459016393445,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.2682119205298013,0.48344370860927155,True,True,False
+656976.0,Pavin Smith,1255,0.22682119205298013,0.5729646697388633,0.18360655737704917,0.05245901639344262,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+657656.0,Ramón Laureano,1986,0.25717321997874604,0.6717703349282297,0.380327868852459,0.5344262295081967,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+657757.0,Gavin Sheets,2274,0.31302170283806346,0.5947955390334573,0.7245901639344262,0.11147540983606558,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6125827814569537,0.07947019867549669,True,True,True
+660162.0,Yoán Moncada,1125,0.24210526315789474,0.6612612612612613,0.2786885245901639,0.4459016393442623,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+660271.0,Shohei Ohtani,2823,0.26025554808338935,0.6586826347305389,0.4131147540983607,0.4163934426229508,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5364238410596026,0.4370860927152318,True,False,False
+660670.0,Ronald Acuña,1735,0.23271889400921658,0.6920415224913494,0.21311475409836064,0.6819672131147541,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.4139072847682119,0.9437086092715232,True,True,False
+660821.0,Jesús Sánchez,1921,0.3066933066933067,0.6945652173913044,0.7016393442622951,0.6950819672131148,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9105960264900662,0.8211920529801324,True,True,True
+661388.0,William Contreras,2554,0.2529182879377432,0.6784869976359338,0.3475409836065574,0.5836065573770491,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.40728476821192056,0.6225165562913907,True,True,False
+663457.0,Lars Nootbaar,2349,0.21795989537925023,0.5582362728785357,0.1377049180327869,0.03278688524590164,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.03642384105960265,0.009933774834437087,True,True,True
+663538.0,Nico Hoerner,2292,0.3250460405156538,0.632669983416252,0.8098360655737705,0.2459016393442623,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7417218543046358,0.17549668874172186,True,True,True
+663586.0,Austin Riley,1789,0.27855477855477856,0.7228786251342643,0.5245901639344263,0.839344262295082,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.695364238410596,0.652317880794702,True,True,False
+663616.0,Trevor Larnach,2191,0.2748433303491495,0.6229050279329609,0.5016393442622951,0.2098360655737705,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5066225165562914,0.152317880794702,True,False,False
+663624.0,Ryan Mountcastle,1352,0.3944281524926686,0.7582089552238805,0.9672131147540983,0.940983606557377,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+663647.0,Ke'Bryan Hayes,2140,0.26799242424242425,0.6060885608856088,0.45901639344262296,0.15081967213114755,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+663656.0,Kyle Tucker,2270,0.17534246575342466,0.7063829787234043,0.02622950819672131,0.760655737704918,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.1490066225165563,0.9238410596026491,True,True,True
+663697.0,Jonathan India,2333,0.1865530303030303,0.5787000783085356,0.036065573770491806,0.06229508196721312,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+663698.0,Joey Bart,1345,0.23174157303370788,0.5955766192733017,0.2,0.11475409836065574,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+663728.0,Cal Raleigh,2828,0.3185088293001962,0.75211701308699,0.7737704918032787,0.9180327868852459,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8443708609271523,0.7350993377483444,True,True,True
+663757.0,Trent Grisham,2377,0.17213842058562556,0.5792,0.013114754098360656,0.06557377049180328,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.016556291390728478,0.10264900662251655,True,True,True
+663853.0,Romy Gonzalez,1232,0.3498402555910543,0.7343234323432343,0.8885245901639345,0.8754098360655738,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+663886.0,Tyler Stephenson,1376,0.25072886297376096,0.6202898550724638,0.3377049180327869,0.20327868852459016,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.10264900662251655,0.5496688741721855,True,False,False
+663968.0,Jake Mangum,1423,0.43676470588235294,0.784656796769852,0.9934426229508196,0.9737704918032787,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9867549668874173,0.8443708609271523,True,True,True
+663993.0,Nathaniel Lowe,2598,0.2403846153846154,0.6392592592592593,0.26885245901639343,0.2819672131147541,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.33774834437086093,0.3973509933774834,True,True,True
+664023.0,Ian Happ,2669,0.2083000798084597,0.6348870056497176,0.10163934426229508,0.25901639344262295,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.16887417218543047,0.37748344370860926,True,True,True
+664034.0,TY France,1858,0.31374606505771246,0.7348066298342542,0.740983606557377,0.8786885245901639,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7980132450331126,0.9701986754966887,True,True,True
+664040.0,Brandon Lowe,2131,0.31888246628131023,0.7785910338517841,0.7770491803278688,0.9639344262295082,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7450331125827815,0.7814569536423841,True,True,True
+664056.0,Harrison Bader,1921,0.32773938795656465,0.6508810572687225,0.819672131147541,0.35737704918032787,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+664238.0,Dylan Moore,1007,0.2484076433121019,0.6958955223880597,0.32131147540983607,0.7114754098360656,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+664702.0,Myles Straw,1070,0.27291666666666664,0.611864406779661,0.4852459016393443,0.1737704918032787,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.12251655629139073,0.06622516556291391,True,True,False
+664728.0,Kyle Isbel,1416,0.2673716012084592,0.6007957559681698,0.4491803278688525,0.13114754098360656,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7582781456953642,0.1490066225165563,True,False,False
+664761.0,Alec Bohm,1780,0.26322263222632225,0.6690796277145812,0.42295081967213116,0.5049180327868853,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.25496688741721857,0.4768211920529801,True,False,False
+664770.0,Nathan Lukes,1637,0.3142857142857143,0.6401384083044983,0.7442622950819672,0.29180327868852457,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7483443708609272,0.44039735099337746,True,True,False
+664774.0,Lamonte Wade,1034,0.16869918699186992,0.6217712177121771,0.006557377049180328,0.20655737704918034,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+665019.0,Kody Clemens,1512,0.2737276478679505,0.6738853503184713,0.4885245901639344,0.5606557377049181,False,True,"selective attacker (low chase, high zone swing)","free swinger (high chase, high zone swing)",0.7019867549668874,0.6158940397350994,True,False,False
+665161.0,Jeremy Peña,1774,0.35501066098081024,0.6842105263157895,0.9049180327868852,0.6426229508196721,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9437086092715232,0.9304635761589404,True,True,True
+665487.0,Fernando Tatís,2619,0.24411134903640258,0.7011494252873564,0.28524590163934427,0.7377049180327869,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.2947019867549669,0.5695364238410596,True,True,False
+665489.0,Vladimir Guerrero,2492,0.21555915721231766,0.624006359300477,0.12131147540983607,0.21639344262295082,False,False,"patient (low chase, low zone swing)","free swinger (high chase, high zone swing)",0.5794701986754967,0.5629139072847682,True,False,False
+665742.0,Juan Soto,2953,0.157543391188251,0.5539518900343643,0.003278688524590164,0.02622950819672131,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.046357615894039736,0.24172185430463577,True,True,True
+665833.0,Oneil Cruz,2233,0.28213419563459985,0.5823293172690763,0.5442622950819672,0.07540983606557378,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.543046357615894,0.0695364238410596,True,True,False
+665862.0,Jazz Chisholm,2114,0.26752767527675275,0.6786407766990291,0.4524590163934426,0.5868852459016394,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.47019867549668876,0.31456953642384106,True,False,False
+665926.0,Andrés Giménez,1443,0.34502923976608185,0.6693017127799736,0.8754098360655738,0.5081967213114754,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9768211920529801,0.8543046357615894,True,True,False
+665966.0,Carlos Narváez,1812,0.2976324689966178,0.6735135135135135,0.6327868852459017,0.5475409836065573,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.6721854304635762,0.7450331125827815,True,True,False
+666018.0,Jonathan Aranda,1706,0.2797118847539016,0.6849942726231386,0.5311475409836065,0.6491803278688525,True,True,"free swinger (high chase, high zone swing)","patient (low chase, low zone swing)",0.45364238410596025,0.47019867549668876,True,False,False
+666023.0,Freddy Fermin,1345,0.30637636080870917,0.7236467236467237,0.6983606557377049,0.8459016393442623,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+666134.0,Nolan Jones,1691,0.2653061224489796,0.6328555678059536,0.43934426229508194,0.24918032786885247,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+666139.0,Josh Lowe,1814,0.3687089715536105,0.7155555555555555,0.9344262295081968,0.8032786885245902,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8145695364238411,0.9735099337748344,True,True,True
+666158.0,Gavin Lux,2042,0.19461077844311378,0.6509615384615385,0.04590163934426229,0.3639344262295082,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+666160.0,Mickey Moniak,1590,0.37831021437578816,0.7465495608531995,0.9508196721311475,0.9049180327868852,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9834437086092715,0.9635761589403974,True,True,True
+666176.0,Jo Adell,2218,0.3275862068965517,0.7429111531190926,0.8131147540983606,0.9016393442622951,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8178807947019867,0.9172185430463576,True,True,True
+666182.0,Bo Bichette,2293,0.35135135135135137,0.7204688908926962,0.8950819672131147,0.8229508196721311,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9602649006622517,0.5894039735099338,True,True,False
+666185.0,Dylan Carlson,1009,0.1891891891891892,0.6818181818181818,0.03934426229508197,0.6147540983606558,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+666310.0,Bo Naylor,1672,0.25566750629722923,0.6617312072892938,0.3737704918032787,0.4491803278688525,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+666624.0,Christopher Morel,1175,0.30944625407166126,0.786096256684492,0.7180327868852459,0.9770491803278688,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+666969.0,Adolis García,2142,0.3575268817204301,0.6978557504873294,0.9114754098360656,0.7213114754098361,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5165562913907285,0.2913907284768212,True,False,False
+666971.0,Lourdes Gurriel,1992,0.3454913880445795,0.6955223880597015,0.8786885245901639,0.7016393442622951,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+667472.0,Dane Myers,1227,0.23166023166023167,0.6036671368124118,0.19672131147540983,0.14098360655737704,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.2119205298013245,0.20198675496688742,True,True,True
+667670.0,Brent Rooker,2567,0.26521412471825695,0.7532362459546925,0.4360655737704918,0.9278688524590164,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+668227.0,Randy Arozarena,2867,0.25227750525578135,0.6256944444444444,0.3442622950819672,0.22295081967213115,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5827814569536424,0.2814569536423841,True,False,False
+668709.0,JJ Bleday,1321,0.24696969696969698,0.6414523449319214,0.30491803278688523,0.2983606557377049,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.12582781456953643,0.7384105960264901,True,False,True
+668715.0,Spencer Steer,2295,0.24713740458015268,0.673616680032077,0.3081967213114754,0.5508196721311476,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.27483443708609273,0.38741721854304634,True,False,False
+668804.0,Bryan Reynolds,2626,0.25757575757575757,0.7350689127105666,0.3836065573770492,0.8852459016393442,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.2052980132450331,0.7549668874172185,True,True,True
+668901.0,Mark Vientos,1759,0.32992036405005687,0.7079545454545455,0.8295081967213115,0.7737704918032787,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8112582781456954,0.9337748344370861,True,True,True
+668904.0,Royce Lewis,1516,0.31343283582089554,0.6957637997432606,0.7278688524590164,0.7081967213114754,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7185430463576159,0.7516556291390728,True,True,True
+668930.0,Brice Turang,2746,0.2366412213740458,0.6239554317548747,0.24262295081967214,0.21311475409836064,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.17880794701986755,0.2119205298013245,True,True,True
+668939.0,Adley Rutschman,1484,0.2162534435261708,0.5883905013192612,0.13114754098360656,0.08852459016393442,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.25165562913907286,0.06291390728476821,True,True,True
+669016.0,Brandon Marsh,1635,0.2862232779097387,0.6569987389659521,0.5606557377049181,0.4098360655737705,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.8410596026490066,0.6821192052980133,True,False,False
+669065.0,Kyle Stowers,1706,0.2781065088757396,0.794425087108014,0.521311475409836,0.9868852459016394,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7549668874172185,0.9602649006622517,True,True,False
+669127.0,Shea Langeliers,1922,0.31921487603305787,0.7316561844863732,0.780327868852459,0.8721311475409836,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7086092715231788,0.8245033112582781,True,True,True
+669221.0,Sean Murphy,1354,0.2596599690880989,0.6803394625176803,0.40327868852459015,0.6032786885245902,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+669224.0,Austin Wells,1791,0.29105322763306907,0.7147577092511013,0.5934426229508196,0.8,True,True,"free swinger (high chase, high zone swing)","patient (low chase, low zone swing)",0.3708609271523179,0.4966887417218543,True,False,False
+669242.0,Tommy Edman,1306,0.2805872756933116,0.6493506493506493,0.5377049180327869,0.3442622950819672,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5728476821192053,0.34105960264900664,True,True,False
+669257.0,Will Smith,1879,0.19558011049723756,0.5708418891170431,0.04918032786885246,0.04590163934426229,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.06291390728476821,0.24834437086092714,True,True,True
+669289.0,Santiago Espinal,1280,0.2348111658456486,0.6408345752608048,0.22950819672131148,0.29508196721311475,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+669357.0,Nolan Gorman,1648,0.2767527675276753,0.665868263473054,0.5114754098360655,0.4885245901639344,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.6258278145695364,0.6688741721854304,True,False,False
+669364.0,Xavier Edwards,2201,0.2580340264650284,0.6824146981627297,0.3901639344262295,0.6229508196721312,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.152317880794702,0.3543046357615894,True,False,True
+669394.0,Jake Burger,1308,0.3919523099850969,0.7142857142857143,0.9639344262295082,0.7918032786885246,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8211920529801324,0.5198675496688742,True,True,False
+669397.0,Nick Allen,1549,0.24686192468619247,0.6730769230769231,0.3016393442622951,0.5442622950819672,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+669477.0,Casey Schmitt,1321,0.3144560357675112,0.7215384615384616,0.7475409836065574,0.8327868852459016,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8609271523178808,0.8145695364238411,True,True,True
+669701.0,Josh Smith,2250,0.25471698113207547,0.6260504201680672,0.35737704918032787,0.2262295081967213,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+669707.0,Jared Triolo,1439,0.23931623931623933,0.683853459972863,0.25901639344262295,0.6360655737704918,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.24503311258278146,0.2781456953642384,True,False,True
+669720.0,Austin Hays,1548,0.3428927680798005,0.710455764075067,0.8721311475409836,0.7836065573770492,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+669743.0,Alex Call,1291,0.17465753424657535,0.545968882602546,0.022950819672131147,0.013114754098360656,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+669911.0,Michael Toglia,1353,0.30802919708029197,0.6736526946107785,0.7049180327868853,0.5540983606557377,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+670242.0,Matt Wallner,1544,0.28608923884514437,0.7212276214833759,0.5573770491803278,0.8262295081967214,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+670623.0,Isaac Paredes,1939,0.21421215242018538,0.6053719008264463,0.11475409836065574,0.14426229508196722,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.32781456953642385,0.18874172185430463,True,True,True
+670764.0,Taylor Walls,1245,0.20404411764705882,0.6348074179743224,0.07868852459016394,0.25573770491803277,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.15562913907284767,0.15562913907284767,True,True,True
+670770.0,TJ Friedl,2588,0.174512987012987,0.5737463126843658,0.019672131147540985,0.05573770491803279,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+671056.0,Iván Herrera,1808,0.250561797752809,0.6437908496732027,0.3344262295081967,0.32131147540983607,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.4105960264900662,0.17218543046357615,True,True,False
+671218.0,Heliot Ramos,2651,0.2986627043090639,0.6620689655172414,0.6426229508196721,0.45901639344262296,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.7119205298013245,0.6920529801324503,True,False,False
+671277.0,Luis García,1825,0.3782654127481714,0.7142857142857143,0.9475409836065574,0.7918032786885246,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9337748344370861,0.7682119205298014,True,True,True
+671289.0,Tyler Freeman,1622,0.2509505703422053,0.6458583433373349,0.34098360655737703,0.33114754098360655,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+671732.0,Lawrence Butler,2490,0.26097366320830007,0.677445432497979,0.419672131147541,0.580327868852459,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.17218543046357615,0.6357615894039735,True,True,False
+671739.0,Michael Harris,2151,0.4309090909090909,0.7098001902949572,0.9901639344262295,0.780327868852459,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9966887417218543,0.7284768211920529,True,True,True
+672275.0,Patrick Bailey,1706,0.28760529482551145,0.6788571428571428,0.5704918032786885,0.5967213114754099,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.5927152317880795,0.7152317880794702,True,True,False
+672356.0,Gabriel Arias,1789,0.3879310344827586,0.7700348432055749,0.9573770491803278,0.9573770491803278,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+672386.0,Alejandro Kirk,1964,0.29246231155778896,0.6604747162022704,0.6,0.43278688524590164,True,False,"chaser, passive in zone (high chase, low zone swing)","patient (low chase, low zone swing)",0.4768211920529801,0.08278145695364239,True,False,False
+672515.0,Gabriel Moreno,1313,0.2583201267828843,0.6070381231671554,0.39344262295081966,0.16065573770491803,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.4370860927152318,0.029801324503311258,True,True,False
+672580.0,Maikel García,2504,0.2071251035625518,0.5774865073245952,0.09836065573770492,0.05901639344262295,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.10596026490066225,0.019867549668874173,True,True,True
+672640.0,Otto Lopez,2121,0.2932187201528176,0.62756052141527,0.6032786885245902,0.22950819672131148,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6026490066225165,0.20860927152317882,True,True,True
+672695.0,Geraldo Perdomo,2969,0.1863536316947909,0.5635118306351183,0.03278688524590164,0.04262295081967213,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.029801324503311258,0.03642384105960265,True,True,True
+672761.0,Wenceel Pérez,1520,0.32953105196451205,0.6757865937072504,0.8229508196721311,0.5737704918032787,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+672820.0,Lenyn Sosa,2047,0.411313518696069,0.6135458167330677,0.9770491803278688,0.18032786885245902,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+673237.0,Yainer Diaz,1864,0.44660194174757284,0.7817745803357314,0.9967213114754099,0.9704918032786886,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9701986754966887,0.9370860927152318,True,True,True
+673357.0,Luis Robert,1521,0.3241551939924906,0.7645429362880887,0.8,0.9540983606557377,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+673548.0,Seiya Suzuki,2667,0.20392156862745098,0.5912356321839081,0.07540983606557378,0.09180327868852459,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.10927152317880795,0.1291390728476821,True,True,True
+673962.0,Josh Jung,1921,0.3323076923076923,0.6955602536997886,0.8360655737704918,0.7049180327868853,True,True,"free swinger (high chase, high zone swing)","selective attacker (low chase, high zone swing)",0.48344370860927155,0.5463576158940397,True,False,False
+676059.0,Jordan Westburg,1297,0.26424050632911394,0.7263157894736842,0.4262295081967213,0.8557377049180328,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+676391.0,Ernie Clement,1844,0.36219640971488914,0.7157190635451505,0.921311475409836,0.8065573770491803,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9900662251655629,0.8311258278145696,True,True,True
+676475.0,Alec Burleson,1921,0.28870292887029286,0.694300518134715,0.5836065573770491,0.6885245901639344,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9139072847682119,0.847682119205298,True,True,False
+676572.0,Eric Wagaman,1954,0.25614754098360654,0.647239263803681,0.3770491803278688,0.3344262295081967,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+676609.0,José Caballero,1459,0.27212681638044917,0.6168091168091168,0.4819672131147541,0.1901639344262295,False,False,"patient (low chase, low zone swing)","free swinger (high chase, high zone swing)",0.8311258278145696,0.5099337748344371,True,False,False
+676694.0,Jake Meyers,1331,0.23483670295489892,0.688953488372093,0.23278688524590163,0.6688524590163935,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+676914.0,Davis Schneider,1006,0.20955882352941177,0.6818181818181818,0.10491803278688525,0.6147540983606558,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+677587.0,Brayan Rocchio,1390,0.30453879941434847,0.7029702970297029,0.6885245901639344,0.7540983606557377,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7152317880794702,0.6490066225165563,True,True,True
+677594.0,Julio Rodríguez,2487,0.35901509134233517,0.752442996742671,0.9180327868852459,0.9245901639344263,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9370860927152318,0.6655629139072847,True,True,True
+677800.0,Wilyer Abreu,1594,0.28738621586475943,0.7357575757575757,0.5672131147540984,0.8885245901639345,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.5198675496688742,0.609271523178808,True,True,False
+677942.0,Blaze Alexander,1032,0.24497991967871485,0.6797752808988764,0.29180327868852457,0.6,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.4867549668874172,0.9933774834437086,True,True,False
+677950.0,Alek Thomas,1661,0.34595959595959597,0.6858457997698504,0.8819672131147541,0.659016393442623,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+677951.0,Bobby Witt,2504,0.3053557154276579,0.7166799680766162,0.6950819672131148,0.8131147540983606,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7682119205298014,0.5562913907284768,True,True,False
+678246.0,Miguel Vargas,2313,0.21441281138790036,0.6963835155592936,0.1180327868852459,0.7147540983606557,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.056291390728476824,0.6721854304635762,True,True,True
+678554.0,Curtis Mead,1011,0.27655310621242485,0.67578125,0.5081967213114754,0.5704918032786885,True,True,"free swinger (high chase, high zone swing)","patient (low chase, low zone swing)",0.2152317880794702,0.076158940397351,True,False,False
+678662.0,Ezequiel Tovar,1457,0.40803108808290156,0.8248175182481752,0.9704918032786886,1.0,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9801324503311258,0.9900662251655629,True,True,True
+678882.0,Ceddanne Rafaela,2099,0.418426103646833,0.7511825922421949,0.9836065573770492,0.9114754098360656,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",1.0,0.8079470198675497,True,True,True
+679529.0,Spencer Torkelson,2621,0.22317262830482115,0.6599250936329588,0.16393442622950818,0.42950819672131146,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.07947019867549669,0.38079470198675497,True,True,False
+680574.0,Matt McLain,2347,0.26049700085689803,0.5966101694915255,0.4163934426229508,0.12459016393442623,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.31125827814569534,0.22185430463576158,True,True,False
+680718.0,Addison Barger,1933,0.308839190628328,0.6619718309859155,0.7114754098360656,0.4557377049180328,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+680757.0,Steven Kwan,2764,0.2246153846153846,0.5833333333333334,0.17049180327868851,0.07868852459016394,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.019867549668874173,0.0033112582781456954,True,True,True
+680776.0,Jarren Duran,2606,0.31366691560866317,0.6416732438831886,0.7360655737704918,0.3016393442622951,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.7814569536423841,0.6622516556291391,True,False,True
+680777.0,Ryan Jeffers,1872,0.2450261780104712,0.5398037077426391,0.29508196721311475,0.009836065573770493,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.2781456953642384,0.046357615894039736,True,True,True
+680779.0,Henry Davis,1061,0.3409090909090909,0.7560975609756098,0.8688524590163934,0.9377049180327869,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.6192052980132451,0.9271523178807947,True,True,True
+680977.0,Brendan Donovan,1910,0.2472885032537961,0.6093117408906883,0.3114754098360656,0.16721311475409836,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+681082.0,Bryson Stott,2444,0.23488773747841105,0.5536547433903577,0.2360655737704918,0.019672131147540985,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5132450331125827,0.016556291390728478,True,False,False
+681297.0,Colton Cowser,1471,0.23901098901098902,0.6016150740242261,0.25573770491803277,0.1377049180327869,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.4900662251655629,0.1390728476821192,True,True,False
+681351.0,Logan O'Hoppe,1757,0.3167220376522702,0.7377049180327869,0.760655737704918,0.8950819672131147,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+681393.0,Connor Norby,1238,0.3198707592891761,0.7641357027463651,0.7836065573770492,0.9508196721311475,True,True,"free swinger (high chase, high zone swing)","selective attacker (low chase, high zone swing)",0.3973509933774834,0.9403973509933775,True,False,True
+681460.0,Brooks Baldwin,1220,0.33169934640522875,0.7220394736842105,0.8327868852459016,0.8360655737704918,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+681481.0,Kerry Carpenter,1732,0.339907192575406,0.7160919540229885,0.8622950819672132,0.8098360655737705,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8576158940397351,0.5264900662251656,True,True,False
+681624.0,Andy Pages,2317,0.33674418604651163,0.7069243156199678,0.8491803278688524,0.7672131147540984,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6390728476821192,0.4205298013245033,True,False,False
+681715.0,Heriberto Hernandez,1135,0.21314387211367672,0.6853146853146853,0.11147540983606558,0.6524590163934426,False,True,"selective attacker (low chase, high zone swing)","selective attacker (low chase, high zone swing)",0.15894039735099338,0.7218543046357616,True,True,True
+682177.0,Daniel Schneemann,1660,0.2587666263603386,0.6434573829531812,0.39672131147540984,0.3114754098360656,False,False,"patient (low chase, low zone swing)","free swinger (high chase, high zone swing)",0.7268211920529801,0.5165562913907285,True,False,False
+682622.0,Noelvi Marte,1260,0.329635499207607,0.7074721780604134,0.8262295081967214,0.7704918032786885,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+682626.0,Francisco Álvarez,1119,0.2802013422818792,0.6634799235181644,0.5344262295081967,0.46885245901639344,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6589403973509934,0.2052980132450331,True,True,False
+682657.0,Angel Martínez,1762,0.39125560538116594,0.6839080459770115,0.9606557377049181,0.639344262295082,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.9735099337748344,0.4900662251655629,True,False,False
+682663.0,Agustín Ramírez,2110,0.3211091234347048,0.6995967741935484,0.7934426229508197,0.7245901639344262,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.5231788079470199,0.7582781456953642,True,True,False
+682829.0,Elly De La Cruz,2668,0.284992784992785,0.641965678627145,0.5540983606557377,0.30491803278688523,True,False,"chaser, passive in zone (high chase, low zone swing)","patient (low chase, low zone swing)",0.23509933774834438,0.0728476821192053,True,False,False
+682928.0,CJ Abrams,2316,0.3250222617987533,0.6747694886839899,0.8065573770491803,0.5672131147540984,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.890728476821192,0.6589403973509934,True,True,False
+682985.0,Riley Greene,2701,0.31366691560866317,0.7349486049926579,0.7360655737704918,0.8819672131147541,True,True,"free swinger (high chase, high zone swing)","selective attacker (low chase, high zone swing)",0.26490066225165565,0.6854304635761589,True,False,True
+682998.0,Corbin Carroll,2496,0.3166144200626959,0.6688524590163935,0.7573770491803279,0.5016393442622951,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5099337748344371,0.3509933774834437,True,True,False
+683002.0,Gunnar Henderson,2496,0.27684964200477324,0.6747376916868443,0.5147540983606558,0.5639344262295082,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5463576158940397,0.45695364238410596,True,False,False
+683011.0,Anthony Volpe,2381,0.23754448398576514,0.6563245823389021,0.2459016393442623,0.4,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+683146.0,Brett Baty,1743,0.24849939975990396,0.6648351648351648,0.32459016393442625,0.4819672131147541,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.44370860927152317,0.7119205298013245,True,False,False
+683734.0,Andrew Vaughn,1718,0.28489702517162474,0.6587677725118484,0.5508196721311476,0.419672131147541,True,False,"chaser, passive in zone (high chase, low zone swing)","patient (low chase, low zone swing)",0.1423841059602649,0.033112582781456956,True,False,False
+683737.0,Michael Busch,2272,0.22530009233610343,0.6862910008410429,0.17704918032786884,0.6622950819672131,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.23178807947019867,0.3443708609271523,True,False,True
+686217.0,Sal Frelick,2291,0.2592250922509225,0.5956917978458989,0.4,0.12131147540983607,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.18543046357615894,0.12251655629139073,True,True,False
+686469.0,Vinnie Pasquantino,2567,0.3043137254901961,0.6509287925696594,0.6852459016393443,0.36065573770491804,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5662251655629139,0.4337748344370861,True,True,False
+686527.0,Dominic Canzone,1024,0.3678373382624769,0.6811594202898551,0.9311475409836065,0.6065573770491803,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7947019867549668,0.19536423841059603,True,False,True
+686555.0,Isaac Collins,1777,0.18050541516245489,0.6448202959830867,0.029508196721311476,0.32459016393442625,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.08609271523178808,0.09933774834437085,True,True,True
+686611.0,Dylan Crews,1149,0.29401408450704225,0.6626506024096386,0.6065573770491803,0.46229508196721314,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.6688741721854304,0.8841059602649006,True,False,False
+686668.0,Brenton Doyle,1943,0.29949238578680204,0.708768267223382,0.6491803278688525,0.7770491803278688,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+686681.0,Michael Massey,1000,0.3737166324435318,0.6900584795321637,0.940983606557377,0.6754098360655738,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.9238410596026491,0.6324503311258278,True,True,True
+686780.0,Pedro Pagés,1475,0.3582295988934993,0.6702127659574468,0.9147540983606557,0.5147540983606558,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+686797.0,Brooks Lee,2003,0.317429406037001,0.6864754098360656,0.7672131147540984,0.6655737704918033,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8013245033112583,0.8874172185430463,True,True,True
+686948.0,Drake Baldwin,1742,0.2868663594470046,0.7013729977116705,0.5639344262295082,0.7442622950819672,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7781456953642384,0.7715231788079471,True,True,False
+687263.0,Zach Neto,2157,0.29982517482517484,0.6929911154985192,0.659016393442623,0.6852459016393443,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8841059602649006,0.6125827814569537,True,True,True
+687363.0,Victor Scott,1631,0.22560975609756098,0.717632552404439,0.18032786885245902,0.8163934426229508,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+687401.0,Joey Ortiz,1845,0.3277310924369748,0.5711462450592886,0.8163934426229508,0.04918032786885246,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6655629139072847,0.059602649006622516,True,True,True
+687462.0,Spencer Horwitz,1695,0.23200992555831265,0.671541057367829,0.20327868852459016,0.5311475409836065,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.19205298013245034,0.08940397350993377,True,False,False
+687597.0,Jordan Beck,2319,0.2720970537261698,0.6686695278969957,0.4786885245901639,0.49836065573770494,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+689414.0,Liam Hicks,1515,0.17342657342657342,0.55375,0.01639344262295082,0.022950819672131147,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.2980132450331126,0.09602649006622517,True,True,True
+690993.0,Colt Keith,1823,0.2533482142857143,0.6375404530744336,0.3540983606557377,0.26885245901639343,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.20860927152317882,0.2582781456953642,True,True,True
+691016.0,Tyler Soderstrom,2222,0.28832116788321166,0.6820603907637656,0.5770491803278689,0.6196721311475409,True,True,"free swinger (high chase, high zone swing)","selective attacker (low chase, high zone swing)",0.2582781456953642,0.6258278145695364,True,False,False
+691019.0,Kyle Teel,1220,0.233278955954323,0.6556836902800659,0.21639344262295082,0.39344262295081966,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+691023.0,Jordan Walker,1541,0.33980582524271846,0.6722454672245467,0.8590163934426229,0.5409836065573771,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8377483443708609,0.8013245033112583,True,True,False
+691026.0,Masyn Winn,2239,0.2554814108674929,0.619327731092437,0.3704918032786885,0.2,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.16556291390728478,0.08609271523178808,True,True,True
+691176.0,Jasson Domínguez,1686,0.3082039911308204,0.7295918367346939,0.7081967213114754,0.8688524590163934,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+691406.0,Junior Caminero,2481,0.32125984251968503,0.6969446738232865,0.7967213114754098,0.7180327868852459,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5860927152317881,0.26490066225165565,True,False,False
+691594.0,Javier Sanoja,1187,0.3009009009009009,0.5933544303797469,0.6655737704918033,0.09836065573770492,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.9470198675496688,0.4105960264900662,True,True,False
+691718.0,Pete Crow-Armstrong,2249,0.4097279472382523,0.8079150579150579,0.9737704918032787,0.9967213114754099,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.7649006622516556,0.6423841059602649,True,True,True
+691723.0,Coby Mayo,1123,0.2797074954296161,0.6163194444444444,0.5278688524590164,0.18688524590163935,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6291390728476821,0.2947019867549669,True,True,False
+692225.0,Kristian Campbell,1054,0.24091778202676864,0.608286252354049,0.2754098360655738,0.16393442622950818,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+693304.0,Nick Gonzales,1399,0.31530139103554866,0.7952127659574468,0.7508196721311475,0.9901639344262295,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.6158940397350994,0.9470198675496688,True,True,True
+693307.0,Dillon Dingler,1780,0.30365853658536585,0.6427083333333333,0.6786885245901639,0.3081967213114754,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7317880794701986,0.3841059602649007,True,True,True
+694192.0,Jackson Chourio,2099,0.36778398510242083,0.7034146341463414,0.9278688524590164,0.7573770491803279,True,True,"free swinger (high chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.7615894039735099,0.27483443708609273,True,False,True
+694384.0,Nolan Schanuel,2141,0.23950381679389313,0.6514181152790485,0.26229508196721313,0.3704918032786885,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.34105960264900664,0.2152317880794702,True,True,True
+694671.0,Wyatt Langford,2323,0.23377703826955074,0.639607493309545,0.21967213114754097,0.28524590163934427,False,False,"patient (low chase, low zone swing)","selective attacker (low chase, high zone swing)",0.271523178807947,0.6291390728476821,True,False,True
+695336.0,Thomas Saggese,1177,0.34035087719298246,0.6507413509060955,0.8655737704918033,0.3540983606557377,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+695578.0,James Wood,2886,0.24369747899159663,0.5576131687242798,0.2819672131147541,0.029508196721311476,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.0728476821192053,0.056291390728476824,True,True,True
+695657.0,Colson Montgomery,1082,0.3050847457627119,0.7023593466424682,0.6918032786885245,0.7508196721311475,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.6986754966887417,0.8609271523178808,True,True,True
+695734.0,Daylen Lile,1302,0.2673107890499195,0.7518355359765051,0.4459016393442623,0.9147540983606557,False,True,"selective attacker (low chase, high zone swing)","free swinger (high chase, high zone swing)",0.9271523178807947,0.9503311258278145,True,False,False
+696100.0,Hunter Goodman,2147,0.3674008810572687,0.7539525691699605,0.9245901639344263,0.9311475409836065,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.956953642384106,0.9006622516556292,True,True,True
+696285.0,Jacob Young,1317,0.22719734660033167,0.5882352941176471,0.18688524590163935,0.08524590163934426,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.32450331125827814,0.13245033112582782,True,True,True
+700242.0,Trey Sweeney,1185,0.2882882882882883,0.7,0.5737704918032787,0.7278688524590164,True,True,"free swinger (high chase, high zone swing)",,,,False,False,False
+700250.0,Ben Rice,2042,0.21253672869735554,0.6542605288932419,0.10819672131147541,0.38688524590163936,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.20033112582781457,0.3211920529801324,True,True,True
+700337.0,Edgar Quero,1580,0.19148936170212766,0.6845714285714286,0.04262295081967213,0.6459016393442623,False,True,"selective attacker (low chase, high zone swing)",,,,False,False,False
+700932.0,Kyle Manzardo,2016,0.2744479495268139,0.6704225352112676,0.49836065573770494,0.5180327868852459,False,True,"selective attacker (low chase, high zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5993377483443708,0.3079470198675497,True,False,False
+701350.0,Roman Anthony,1271,0.2018348623853211,0.5591572123176661,0.07213114754098361,0.036065573770491806,False,False,"patient (low chase, low zone swing)",,,,False,False,False
+701358.0,Cam Smith,2022,0.2955010224948875,0.6609195402298851,0.6196721311475409,0.43934426229508194,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.5397350993377483,0.7019867549668874,True,False,False
+701538.0,Jackson Merrill,1690,0.3757292882147025,0.7935174069627852,0.9442622950819672,0.9836065573770492,True,True,"free swinger (high chase, high zone swing)","free swinger (high chase, high zone swing)",0.8940397350993378,0.9801324503311258,True,True,True
+701762.0,Nick Kurtz,1944,0.22061855670103092,0.6386036960985626,0.14754098360655737,0.2786885245901639,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.1390728476821192,0.4735099337748344,True,True,False
+702284.0,Cole Young,1025,0.23232323232323232,0.6339622641509434,0.20655737704918034,0.25245901639344265,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5529801324503312,0.5,True,False,False
+702332.0,Caleb Durbin,1800,0.23821039903264812,0.6063720452209661,0.25245901639344265,0.1540983606557377,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.36423841059602646,0.32781456953642385,True,True,True
+702616.0,Jackson Holliday,2424,0.2209405501330967,0.6831148804934464,0.15081967213114755,0.6295081967213115,False,True,"selective attacker (low chase, high zone swing)","patient (low chase, low zone swing)",0.304635761589404,0.3344370860927152,True,False,True
+802415.0,Chandler Simpson,1485,0.29107981220657275,0.6158392434988179,0.5967213114754099,0.18360655737704917,True,False,"chaser, passive in zone (high chase, low zone swing)","patient (low chase, low zone swing)",0.4470198675496689,0.32450331125827814,True,False,False
+805367.0,Chase Meidroth,2041,0.22164412070759626,0.5259259259259259,0.1540983606557377,0.003278688524590164,False,False,"patient (low chase, low zone swing)","patient (low chase, low zone swing)",0.4271523178807947,0.023178807947019868,True,True,False
+805779.0,Jacob Wilson,1725,0.3206197854588796,0.664785553047404,0.7868852459016393,0.4786885245901639,True,False,"chaser, passive in zone (high chase, low zone swing)","free swinger (high chase, high zone swing)",0.9668874172185431,0.7649006622516556,True,False,False
+807713.0,Matt Shaw,1673,0.2969543147208122,0.631638418079096,0.6295081967213115,0.23934426229508196,True,False,"chaser, passive in zone (high chase, low zone swing)",,,,False,False,False
+808982.0,Jung Hoo Lee,2338,0.2230281051677244,0.6453441295546559,0.16065573770491803,0.32786885245901637,False,False,"patient (low chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.5960264900662252,0.31788079470198677,True,False,False
+810938.0,Ben Williamson,1206,0.3333333333333333,0.6064814814814815,0.839344262295082,0.15737704918032788,True,False,"chaser, passive in zone (high chase, low zone swing)","chaser, passive in zone (high chase, low zone swing)",0.6456953642384106,0.026490066225165563,True,True,True

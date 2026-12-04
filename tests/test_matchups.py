@@ -30,3 +30,19 @@ def test_pitcher_types_arsenal_and_role():
     assert set(t["arsenal_size"]) <= {2, 3, 4}
     assert t["large_arsenal"].eq(t["arsenal_size"] >= 4).all()
     assert t["role"].isin(["starter", "reliever"]).all()
+
+
+def test_next_season_stability_and_examples():
+    from src.matchups import add_next_season, examples, stability
+    t0 = batter_types(_pitches(8, "batter"))
+    t1 = t0.copy()
+    t1.loc[t1["batter"] == t1["batter"].iloc[0], "type"] = "something else"   # one player changes type
+    bt = add_next_season(t0, t1, "batter")
+    assert bt["in_next_season"].all() and (~bt["same_type_next"]).sum() == 1
+    for _, g in bt.groupby("type"):
+        ex, _ = examples(g)
+        assert ex["same_type_next"].all()                                   # unstable players are never examples
+    s = stability(bt, add_next_season(pitcher_types(_pitches(20, "pitcher")),
+                                      pitcher_types(_pitches(20, "pitcher")), "pitcher"))
+    assert s.set_index("side").loc["batter", "same_type_share"] == 7 / 8
+    assert s.set_index("side").loc["pitcher", "same_type_share"] == 1.0

@@ -32,6 +32,7 @@ MIN_PITCHES_PITCHER = 750    # pitches thrown in the type season (a full-time re
 ARSENAL_MIN_SHARE = 0.05     # a pitch type counts toward arsenal size if used at least this often
 LARGE_ARSENAL = 4            # 4+ pitch types = large arsenal; 2-3 = small
 N_EXAMPLES = 5
+CLEAR_MARGIN = 0.10          # an example player sits outside the 40th-60th percentile on every split, in both seasons
 TYPE_BOOT_REPS = 100
 MIN_TYPE_PLAYERS = 15        # a pitcher type with fewer players is merged with its other-arsenal sibling
 
@@ -56,6 +57,7 @@ def batter_types(df: pd.DataFrame) -> pd.DataFrame:
                       "chase_rate": df[df["p_act"] == "chase"].groupby("batter")["swing"].mean(),
                       "zone_swing_rate": df[df["p_act"] == "zone"].groupby("batter")["swing"].mean()})
     t = t[t["pitches"] >= MIN_PITCHES_BATTER].copy()
+    t["chase_pct"], t["zone_swing_pct"] = t["chase_rate"].rank(pct=True), t["zone_swing_rate"].rank(pct=True)
     t["high_chase"] = t["chase_rate"] > t["chase_rate"].median()
     t["high_zone_swing"] = t["zone_swing_rate"] > t["zone_swing_rate"].median()
     t["type"] = [BATTER_NAMES[(c, z)] for c, z in zip(t["high_chase"], t["high_zone_swing"])]
@@ -76,6 +78,7 @@ def pitcher_types(df: pd.DataFrame) -> pd.DataFrame:
                       "starts": (first == 1).groupby("pitcher").sum()})
     t = t[t["pitches"] >= MIN_PITCHES_PITCHER].copy()
     t["starter_share"] = t["starts"] / t["appearances"]
+    t["zone_pct"], t["whiff_pct"] = t["zone_rate"].rank(pct=True), t["whiff_rate"].rank(pct=True)
     t["role"] = np.where(t["starter_share"] >= 0.5, "starter", "reliever")
     t["high_zone"] = t["zone_rate"] > t["zone_rate"].median()
     t["high_whiff"] = t["whiff_rate"] > t["whiff_rate"].median()
@@ -117,14 +120,61 @@ def player_names(cfg: dict, batter_ids, pitcher_ids) -> dict:
     return {int(i): m.get(int(i), str(int(i))) for i in list(batter_ids) + list(pitcher_ids)}
 
 
+SPLIT_PCTS = {"batter": ["chase_pct", "zone_swing_pct"], "pitcher": ["zone_pct", "whiff_pct"]}
+
+
+def add_next_season(t: pd.DataFrame, nxt: pd.DataFrame, side: str) -> pd.DataFrame:
+    """Classify the same players in the game season by the same rule (that season's medians) and mark who keeps
+    their type and who sits clearly away from every median split in both seasons."""
+    pcts = SPLIT_PCTS[side]
+    cols = ["type"] + (["large_arsenal"] if side == "pitcher" else []) + pcts
+    t = t.join(nxt.set_index(side)[cols].add_suffix("_next"), on=side)
+    if side == "batter":
+        same = t["type"] == t["type_next"]
+    else:  # same zone and whiff halves; arsenal must match unless the type was merged across arsenal sizes
+        prefix = lambda x: x.str.rsplit(", ", n=1).str[0]
+        same = (prefix(t["type"]) == prefix(t["type_next"])) & (
+            t["type"].str.endswith("any arsenal") | (t["large_arsenal"] == t["large_arsenal_next"]))
+    t["in_next_season"] = t["type_next"].notna()
+    t["same_type_next"] = same & t["in_next_season"]
+    clear = lambda c: (t[c] - 0.5).abs() >= CLEAR_MARGIN
+    t["clear_both_seasons"] = np.logical_and.reduce([clear(c) & clear(c + "_next") for c in pcts])
+    return t
+
+
+def stability(bt: pd.DataFrame, pt: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for side, t in (("batter", bt), ("pitcher", pt)):
+        both = t[t["in_next_season"]]
+        rows.append({"side": side, "players": len(t), "players_both_seasons": len(both),
+                     "same_type_share": both["same_type_next"].mean(),
+                     "stable_and_clear": int((both["same_type_next"] & both["clear_both_seasons"]).sum()),
+                     **{f"same_half_{c[:-4]}": ((both[c] > 0.5) == (both[c + "_next"] > 0.5)).mean()
+                        for c in SPLIT_PCTS[side]}})
+    return pd.DataFrame(rows)
+
+
+def examples(g: pd.DataFrame) -> tuple[pd.DataFrame, str]:
+    """Most-used players who keep the type in the game season and sit clearly inside it in both seasons; topped up
+    with players who merely keep the type if there are too few."""
+    keep = g[g["same_type_next"]]
+    pick = keep[keep["clear_both_seasons"]].nlargest(N_EXAMPLES, "pitches")
+    if len(pick) == N_EXAMPLES:
+        return pick, "stable and clear"
+    rest = keep.drop(pick.index).nlargest(N_EXAMPLES - len(pick), "pitches")
+    return pd.concat([pick, rest]), f"stable and clear ({len(pick)}), topped up with stable"
+
+
 def definitions(bt: pd.DataFrame, pt: pd.DataFrame, names: dict) -> pd.DataFrame:
     rows = []
     for side, t, feats in [("batter", bt, ["chase_rate", "zone_swing_rate"]),
                            ("pitcher", pt, ["zone_rate", "whiff_rate", "arsenal_size", "starter_share"])]:
         for typ, g in t.groupby("type"):
-            top = g.nlargest(N_EXAMPLES, "pitches")
+            top, rule = examples(g)
+            both = g[g["in_next_season"]]
             row = {"side": side, "type": typ, "players": len(g), "pitches": int(g["pitches"].sum()),
-                   "examples": "; ".join(names[i] for i in top[side])}
+                   "examples": "; ".join(names[i] for i in top[side]), "examples_rule": rule,
+                   "players_both_seasons": len(both), "same_type_share": both["same_type_next"].mean()}
             row.update({f"mean_{f}": g[f].mean() for f in feats})
             if side == "pitcher":
                 row["starters"] = int((g["role"] == "starter").sum())
@@ -209,7 +259,9 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config()
     df, *_ = load_actions(TYPE_SEASON, cfg)
-    bt, pt = batter_types(df), pitcher_types(df)
+    nxt, *_ = load_actions(GAME_SEASON, cfg)
+    bt = add_next_season(batter_types(df), batter_types(nxt), "batter")
+    pt = add_next_season(pitcher_types(df), pitcher_types(nxt), "pitcher")
     names = player_names(cfg, bt["batter"], pt["pitcher"])
     bt.insert(1, "name", bt["batter"].map(names))
     pt.insert(1, "name", pt["pitcher"].map(names))
@@ -217,7 +269,10 @@ def main():
     pt.to_csv(TABLES / "types_pitchers.csv", index=False)
     defs = definitions(bt, pt, names)
     defs.to_csv(TABLES / "type_definitions.csv", index=False)
-    print(defs[["side", "type", "players", "examples"]].to_string(index=False))
+    stab = stability(bt, pt)
+    stab.to_csv(TABLES / "type_stability.csv", index=False)
+    print(stab.round(3).to_string(index=False))
+    print(defs[["side", "type", "players", "same_type_share", "examples_rule", "examples"]].to_string(index=False))
     by_count, summary = solve_pairings(cfg, bt, pt)
     summary = summary.merge(bootstrap_values(cfg, bt, pt, TYPE_BOOT_REPS), on=["batter_type", "pitcher_type"])
     by_count.to_csv(TABLES / "type_games_by_count.csv", index=False)

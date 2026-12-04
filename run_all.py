@@ -9,7 +9,8 @@ import numpy as np
 import pandas as pd
 
 from count_game import all_equilibria_table
-from src import baseline, compare, estimate, figures, labels, matchups, observed, paper_tables, robustness, site, situations
+from src import (baseline, compare, estimate, figures, labels, matchups, observed, paper_tables, reading,
+                 robustness, site, situations)
 from src.estimate import default_variant, variant_name
 from src.labels import TABLES
 from src.pull import ROOT, load_config
@@ -83,10 +84,34 @@ def write_results(cfg: dict, summaries: dict):
         md_table(pd.read_csv(TABLES / "situations_equilibria.csv").pivot_table(
             index=["count", "player", "action"], columns="situation", values="lp_prob").reset_index()),
         "",
+        "Observed vs equilibrium in each situation, 3-ball counts (blind = main model; read = at calibrated p*):",
+        "",
+        md_table(pd.read_csv(TABLES / "situations_observed.csv").query("count.str.startswith('3')", engine="python")[
+            ["situation", "count", "n", "obs_swing", "eq_swing", "read_swing", "obs_chase", "eq_chase", "read_chase"]]),
+        "",
         "RE24 (runs to end of half-inning):",
         "",
         md_table(pd.read_csv(TABLES / "re24.csv").pivot(index="runners", columns="outs", values="re")
                  .reindex(situations.RUNNERS).reset_index()),
+        "",
+        "## Pitch reading (signal extension, from Mario and Andrew's model)",
+        "",
+        "Calibration (p* fit to swing rates on zone and chase pitches; value, strikeout / walk rates and the pitcher's "
+        "mix are not used in the fit):",
+        "",
+        md_table(pd.read_csv(TABLES / "reading_calibration.csv").set_index("calibration").T.reset_index(names="quantity")),
+        "",
+        "Sweep over read accuracy p (selected values; full table in `reading_sweep.csv`):",
+        "",
+        md_table(pd.read_csv(TABLES / "reading_sweep.csv").query("p in [0, 0.25, 0.5, 0.6, 0.65, 0.7, 0.75, 0.8, 0.9, 1]")[
+            ["p", "value_0_0", "eq_chase_w", "obs_chase_w", "eq_chase_w_no_3ball", "obs_chase_w_no_3ball", "eq_swing_zone_w", "eq_swing_chase_w", "k_rate", "bb_rate",
+             "value_corr", "batter_gain_per100", "pitcher_gain_per100", "fit_rmse"]]),
+        "",
+        "By count at the calibrated p* (s_Z, s_C = swing probability when the read says zone / chase):",
+        "",
+        md_table(pd.read_csv(TABLES / "reading_by_count.csv").query("p > 0.5")[
+            ["count", "n", "value", "s_Z", "s_C", "eq_swing_zone", "obs_swing_zone", "eq_swing_chase", "obs_swing_chase",
+             "eq_chase", "obs_chase", "p_min_feasible", "best_p_this_count", "batter_gain_per100", "pitcher_gain_per100"]]),
         "",
         "## Robustness",
         "",
@@ -105,6 +130,10 @@ def write_results(cfg: dict, summaries: dict):
         "## Type vs type (types from 2025, games on 2026 pitches)",
         "",
         md_table(pd.read_csv(TABLES / "type_definitions.csv").drop(columns=["pitches"])),
+        "",
+        "Type stability, 2025 -> 2026 (same rule, each season's own medians):",
+        "",
+        md_table(pd.read_csv(TABLES / "type_stability.csv")),
         "",
         md_table(pd.read_csv(TABLES / "type_games.csv")[["batter_type", "pitcher_type", "pitches", "value_0_0",
                  "value_0_0_p05", "value_0_0_p95", "eq_chase_w", "obs_chase_w", "batter_gain_per100",
@@ -159,6 +188,7 @@ def main():
         }
     observed.main(["--season", str(chk)])
     baseline.main([])
+    reading.main()
     situations.main()
     paper_tables.main()
     robustness.main([])

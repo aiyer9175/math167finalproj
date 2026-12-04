@@ -8,8 +8,11 @@
    values = mean payoff of balls in play by (count, action pair), shrunk toward that situation's pair mean pooled
    over counts. Outcome probabilities reuse the league-wide estimates (§4.3).
 
+4. Observed play in each situation (swing and chase shares, swings on zone / chase pitches) next to the equilibrium,
+   both blind (the main model) and at the calibrated read accuracy p* from src.reading, if that has been run.
+
 Usage: python -m src.situations
-Writes re24.csv, situations_terminal_values.csv, situations_equilibria.csv to outputs/tables/.
+Writes re24.csv, situations_terminal_values.csv, situations_equilibria.csv, situations_observed.csv to outputs/tables/.
 """
 from __future__ import annotations
 
@@ -23,6 +26,7 @@ from src.estimate import COUNTS, default_variant, load_actions, params_path
 from src.labels import TABLES
 from src.observed import PA_KEY, TERMINAL_EVENTS
 from src.pull import load_config, pull_season
+from src.reading import observed, solve_reading_game
 
 RUNNERS = ["---", "1--", "-2-", "12-", "--3", "1-3", "-23", "123"]
 SITUATIONS = {
@@ -132,7 +136,10 @@ def run(cfg: dict):
     pitches, *_ = load_actions(season, cfg)
     pitches = pitches.merge(pa[PA_KEY + ["outs", "runners", "payoff"]], on=PA_KEY, how="inner")
 
-    tv_rows, eq_rows = [], []
+    cal = TABLES / "reading_calibration.csv"
+    p_star = (pd.read_csv(cal).set_index("calibration").filter(like="calibrated p*", axis=0)["p"].iloc[0]
+              if cal.exists() else None)
+    tv_rows, eq_rows, obs_rows = [], [], []
     for name, sel in SITUATIONS.items():
         pa_sit = pa[sel(pa["outs"], pa["runners"]) & pa["kind"].notna()]
         p_sit = pitches[sel(pitches["outs"], pitches["runners"])]
@@ -146,22 +153,36 @@ def run(cfg: dict):
                         "n_pa": len(pa_sit), "n_pitches": len(p_sit)})
         alleq = all_equilibria_table(sol)
         eq_rows.append(alleq.assign(situation=name))
+        o = observed(p_sit).assign(situation=name)
+        o["eq_swing"] = [sol.p[st][1] for st in COUNTS]
+        o["eq_chase"] = [sol.q[st][1] for st in COUNTS]
+        if p_star is not None:
+            rd = solve_reading_game(sp, p_star)
+            o["p_star"] = p_star
+            for k in ["swing", "swing_zone", "swing_chase"]:
+                o[f"read_{k}"] = [rd[st][k] for st in COUNTS]
+            o["read_chase"] = [rd[st]["q_chase"] for st in COUNTS]
+        obs_rows.append(o)
     tv = pd.DataFrame(tv_rows)
     eq = pd.concat(eq_rows, ignore_index=True)
-    return re, tv, eq, checks
+    obs = pd.concat(obs_rows, ignore_index=True)
+    return re, tv, eq, obs, checks
 
 
 def main():
     cfg = load_config()
-    re, tv, eq, checks = run(cfg)
+    re, tv, eq, obs, checks = run(cfg)
     re.to_csv(TABLES / "re24.csv", index=False)
     tv.to_csv(TABLES / "situations_terminal_values.csv", index=False)
     eq.to_csv(TABLES / "situations_equilibria.csv", index=False)
+    obs.to_csv(TABLES / "situations_observed.csv", index=False)
     print(re.pivot(index="runners", columns="outs", values="re").reindex(RUNNERS).round(3).to_string())
     print(checks)
     print(tv.round(3).to_string(index=False))
     sel = eq[eq["count"].isin(["0-0", "1-2", "3-1"]) & eq["action"].isin(["swing", "chase"])]
     print(sel.pivot_table(index=["count", "action"], columns="situation", values="lp_prob").round(3).to_string())
+    print(obs.shape)
+    print(obs[obs["count"].str.startswith("3")].head(5).round(3).to_string(index=False))
 
 
 if __name__ == "__main__":

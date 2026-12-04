@@ -153,6 +153,26 @@ Unique equilibrium in 12 of 12 counts. Saddle points: none.
 | 3-2 | pitcher | chase | 0.233 | 0.168 | 0.230 | 0.182 | 0.399 |
 | 3-2 | pitcher | zone | 0.767 | 0.832 | 0.770 | 0.818 | 0.601 |
 
+Observed vs equilibrium in each situation, 3-ball counts (blind = main model; read = at calibrated p*):
+
+| situation | count | n | obs_swing | eq_swing | read_swing | obs_chase | eq_chase | read_chase |
+|---|---|---|---|---|---|---|---|---|
+| all states (reference) | 3-0 | 7088.000 | 0.083 | 0.787 | 0.892 | 0.370 | 0.123 | 0.054 |
+| all states (reference) | 3-1 | 14833.000 | 0.540 | 0.848 | 0.930 | 0.372 | 0.056 | 0.020 |
+| all states (reference) | 3-2 | 35700.000 | 0.706 | 0.843 | 0.906 | 0.401 | 0.233 | 0.126 |
+| bases empty, 0 out | 3-0 | 1616.000 | 0.054 | 0.847 | 0.928 | 0.348 | 0.065 | 0.026 |
+| bases empty, 0 out | 3-1 | 3472.000 | 0.541 | 0.000 | 0.000 | 0.359 | 0.000 | 0.000 |
+| bases empty, 0 out | 3-2 | 8773.000 | 0.709 | 0.864 | 0.925 | 0.390 | 0.168 | 0.087 |
+| runner on 3rd, <2 out | 3-0 | 61.000 | 0.164 | 0.787 | 0.888 | 0.361 | 0.175 | 0.072 |
+| runner on 3rd, <2 out | 3-1 | 125.000 | 0.664 | 0.802 | 0.898 | 0.336 | 0.152 | 0.062 |
+| runner on 3rd, <2 out | 3-2 | 311.000 | 0.727 | 0.769 | 0.823 | 0.466 | 0.399 | 0.246 |
+| bases loaded, 2 out | 3-0 | 76.000 | 0.039 | 0.921 | 0.000 | 0.303 | 0.012 | 0.000 |
+| bases loaded, 2 out | 3-1 | 149.000 | 0.497 | 0.000 | 0.000 | 0.383 | 0.000 | 0.000 |
+| bases loaded, 2 out | 3-2 | 384.000 | 0.714 | 0.851 | 0.911 | 0.419 | 0.230 | 0.124 |
+| runner on 1st, <2 out | 3-0 | 1022.000 | 0.101 | 0.000 | 0.000 | 0.383 | 0.000 | 0.000 |
+| runner on 1st, <2 out | 3-1 | 2033.000 | 0.543 | 0.000 | 0.000 | 0.370 | 0.000 | 0.000 |
+| runner on 1st, <2 out | 3-2 | 4428.000 | 0.701 | 0.848 | 0.915 | 0.407 | 0.182 | 0.095 |
+
 RE24 (runs to end of half-inning):
 
 | runners | 0 | 1 | 2 |
@@ -165,6 +185,81 @@ RE24 (runs to end of half-inning):
 | 1-3 | 1.852 | 1.224 | 0.482 |
 | -23 | 2.021 | 1.412 | 0.624 |
 | 123 | 2.500 | 1.619 | 0.771 |
+
+## Pitch reading (signal extension, from Mario and Andrew's model)
+
+Calibration (p* fit to swing rates on zone and chase pitches; value, strikeout / walk rates and the pitcher's mix are not used in the fit):
+
+| quantity | p = 0.5 (blind: main model) | calibrated p* (equilibrium swing rates) | sensitivity: calibrated without 3-0 and 3-1 |
+|---|---|---|---|
+| p | 0.500 | 0.691 | 0.696 |
+| value_0_0 | -0.068 | -0.028 | -0.027 |
+| empirical_value_0_0 | 0.003 | 0.003 | 0.003 |
+| value_corr | 0.997 | 0.982 | 0.982 |
+| value_mad | 0.086 | 0.059 | 0.058 |
+| value_mad_rel_00 | 0.019 | 0.028 | 0.029 |
+| eq_chase_w | 0.566 | 0.445 | 0.442 |
+| obs_chase_w | 0.495 | 0.495 | 0.495 |
+| eq_chase_w_no_3ball | 0.599 | 0.476 | 0.473 |
+| obs_chase_w_no_3ball | 0.504 | 0.504 | 0.504 |
+| eq_swing_w | 0.555 | 0.572 | 0.573 |
+| obs_swing_w | 0.476 | 0.476 | 0.476 |
+| eq_swing_zone_w | 0.559 | 0.728 | 0.732 |
+| obs_swing_zone_w | 0.667 | 0.667 | 0.667 |
+| eq_swing_chase_w | 0.550 | 0.396 | 0.393 |
+| obs_swing_chase_w | 0.280 | 0.280 | 0.280 |
+| k_rate | 0.354 | 0.258 | 0.256 |
+| bb_rate | 0.010 | 0.005 | 0.005 |
+| actual_k_rate | 0.224 | 0.224 | 0.224 |
+| actual_bb_rate | 0.082 | 0.082 | 0.082 |
+| batter_gain_per100 | 1.215 | 0.706 | 0.713 |
+| pitcher_gain_per100 | -0.612 | 0.307 | 0.326 |
+| fit_rmse | 0.242 | 0.173 | 0.173 |
+| p_br_best_response_fit | 0.690 | 0.690 | 0.690 |
+| br_fit_rmse_at_p_br | 0.163 | 0.163 | 0.163 |
+| p_min_feasible_max | 0.771 | 0.771 | 0.771 |
+| revealed_command_3_0 | 0.630 | 0.630 | 0.630 |
+| revealed_command_3_0_3_1 | 0.628 | 0.628 | 0.628 |
+| per_count_p_min | 0.500 | 0.500 | 0.500 |
+| per_count_p_max | 0.940 | 0.940 | 0.940 |
+| p_star_p05 | 0.683 | 0.683 | 0.683 |
+| p_star_p95 | 0.702 | 0.702 | 0.702 |
+| gap_out_of_zone_p05 | -0.052 | -0.052 | -0.052 |
+| gap_out_of_zone_p95 | 0.002 | 0.002 | 0.002 |
+| share_reps_eq_below_observed | 0.860 | 0.860 | 0.860 |
+| bootstrap_reps | 50.000 | 50.000 | 50.000 |
+
+Sweep over read accuracy p (selected values; full table in `reading_sweep.csv`):
+
+| p | value_0_0 | eq_chase_w | obs_chase_w | eq_chase_w_no_3ball | obs_chase_w_no_3ball | eq_swing_zone_w | eq_swing_chase_w | k_rate | bb_rate | value_corr | batter_gain_per100 | pitcher_gain_per100 | fit_rmse |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.000 | 0.027 | 0.000 | 0.495 | 0.000 | 0.504 | 1.000 | 0.043 | 0.095 | 0.000 | 0.915 | 1.344 | 1.511 | 0.336 |
+| 0.250 | -0.016 | 0.413 | 0.495 | 0.443 | 0.504 | 0.782 | 0.353 | 0.226 | 0.003 | 0.974 | 0.809 | 0.584 | 0.181 |
+| 0.500 | -0.068 | 0.566 | 0.495 | 0.599 | 0.504 | 0.559 | 0.550 | 0.354 | 0.010 | 0.997 | 1.215 | -0.612 | 0.242 |
+| 0.600 | -0.047 | 0.525 | 0.495 | 0.559 | 0.504 | 0.646 | 0.468 | 0.306 | 0.008 | 0.991 | 0.655 | -0.132 | 0.192 |
+| 0.650 | -0.037 | 0.507 | 0.495 | 0.542 | 0.504 | 0.691 | 0.428 | 0.279 | 0.007 | 0.987 | 0.646 | 0.112 | 0.177 |
+| 0.700 | -0.026 | 0.440 | 0.495 | 0.471 | 0.504 | 0.736 | 0.390 | 0.253 | 0.005 | 0.981 | 0.721 | 0.347 | 0.173 |
+| 0.750 | -0.016 | 0.413 | 0.495 | 0.443 | 0.504 | 0.782 | 0.353 | 0.226 | 0.003 | 0.974 | 0.809 | 0.584 | 0.181 |
+| 0.800 | -0.006 | 0.389 | 0.495 | 0.418 | 0.504 | 0.827 | 0.317 | 0.199 | 0.002 | 0.966 | 0.896 | 0.813 | 0.197 |
+| 0.900 | 0.013 | 0.349 | 0.495 | 0.378 | 0.504 | 0.919 | 0.245 | 0.146 | 0.000 | 0.943 | 1.068 | 1.221 | 0.252 |
+| 1.000 | 0.027 | 0.000 | 0.495 | 0.000 | 0.504 | 1.000 | 0.074 | 0.095 | 0.000 | 0.915 | 1.344 | 1.511 | 0.336 |
+
+By count at the calibrated p* (s_Z, s_C = swing probability when the read says zone / chase):
+
+| count | n | value | s_Z | s_C | eq_swing_zone | obs_swing_zone | eq_swing_chase | obs_swing_chase | eq_chase | obs_chase | p_min_feasible | best_p_this_count | batter_gain_per100 | pitcher_gain_per100 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0-0 | 180040 | -0.028 | 0.931 | 0.000 | 0.644 | 0.444 | 0.287 | 0.157 | 0.718 | 0.451 | 0.643 | 0.620 | 0.092 | 1.046 |
+| 0-1 | 91462 | -0.067 | 1.000 | 0.005 | 0.693 | 0.737 | 0.312 | 0.279 | 0.340 | 0.540 | 0.729 | 0.730 | 0.005 | -0.163 |
+| 0-2 | 47716 | -0.120 | 0.960 | 0.000 | 0.664 | 0.866 | 0.296 | 0.324 | 0.852 | 0.676 | 0.771 | 0.740 | 0.074 | 0.142 |
+| 1-0 | 68324 | -0.013 | 1.000 | 0.156 | 0.740 | 0.589 | 0.417 | 0.217 | 0.252 | 0.438 | 0.686 | 0.650 | 0.158 | 0.671 |
+| 1-1 | 70848 | -0.053 | 1.000 | 0.115 | 0.727 | 0.771 | 0.388 | 0.309 | 0.294 | 0.489 | 0.731 | 0.760 | 0.135 | -0.250 |
+| 1-2 | 69411 | -0.108 | 1.000 | 0.090 | 0.719 | 0.883 | 0.371 | 0.376 | 0.499 | 0.616 | 0.754 | 0.740 | 0.092 | 0.033 |
+| 2-0 | 23016 | 0.014 | 1.000 | 0.342 | 0.797 | 0.551 | 0.545 | 0.191 | 0.179 | 0.399 | 0.680 | 0.570 | 0.578 | 1.097 |
+| 2-1 | 36397 | -0.029 | 1.000 | 0.377 | 0.808 | 0.777 | 0.569 | 0.316 | 0.202 | 0.421 | 0.730 | 0.800 | 0.642 | 0.157 |
+| 2-2 | 59242 | -0.086 | 1.000 | 0.301 | 0.784 | 0.887 | 0.517 | 0.421 | 0.377 | 0.524 | 0.733 | 0.820 | 0.536 | -1.047 |
+| 3-0 | 7088 | 0.073 | 1.000 | 0.660 | 0.895 | 0.114 | 0.765 | 0.029 | 0.056 | 0.370 | 0.543 | 0.500 | 5.433 | 2.722 |
+| 3-1 | 14833 | 0.025 | 1.000 | 0.768 | 0.928 | 0.708 | 0.839 | 0.256 | 0.024 | 0.372 | 0.726 | 0.500 | 8.762 | 0.371 |
+| 3-2 | 35700 | -0.028 | 1.000 | 0.710 | 0.910 | 0.886 | 0.799 | 0.437 | 0.135 | 0.401 | 0.725 | 0.940 | 5.954 | 0.334 |
 
 ## Robustness
 
@@ -227,19 +322,26 @@ Bootstrap (games resampled):
 
 ## Type vs type (types from 2025, games on 2026 pitches)
 
-| side | type | players | examples | mean_chase_rate | mean_zone_swing_rate | mean_zone_rate | mean_whiff_rate | mean_arsenal_size | mean_starter_share | starters |
-|---|---|---|---|---|---|---|---|---|---|---|
-| batter | chaser, passive in zone (high chase, low zone swing) | 50 | Elly De La Cruz; José Ramírez; Heliot Ramos; Jarren Duran; Cody Bellinger | 0.313 | 0.637 | nan | nan | nan | nan | nan |
-| batter | free swinger (high chase, high zone swing) | 102 | Cal Raleigh; Riley Greene; Manny Machado; Eugenio Suárez; Christian Walker | 0.332 | 0.722 | nan | nan | nan | nan | nan |
-| batter | patient (low chase, low zone swing) | 103 | Matt Olson; Kyle Schwarber; Geraldo Perdomo; Juan Soto; James Wood | 0.230 | 0.618 | nan | nan | nan | nan | nan |
-| batter | selective attacker (low chase, high zone swing) | 50 | Rafael Devers; Francisco Lindor; Willy Adames; Aaron Judge; Bryan Reynolds | 0.243 | 0.694 | nan | nan | nan | nan | nan |
-| pitcher | edge/out-of-zone, misses bats, 2-3 pitches | 38 | Dylan Cease; Kevin Gausman; Framber Valdez; Jack Flaherty; Spencer Strider | nan | nan | 0.474 | 0.323 | 2.763 | 0.137 | 5.000 |
-| pitcher | edge/out-of-zone, misses bats, 4+ pitches | 70 | Carlos Rodón; Max Fried; Robbie Ray; Jesús Luzardo; Freddy Peralta | nan | nan | 0.480 | 0.292 | 4.471 | 0.555 | 38.000 |
-| pitcher | edge/out-of-zone, pitches to contact, any arsenal | 74 | Logan Webb; Zac Gallen; Luis Castillo; Brandon Pfaadt; Brady Singer | nan | nan | 0.493 | 0.225 | 4.811 | 0.678 | 51.000 |
-| pitcher | strike-thrower, misses bats, 2-3 pitches | 32 | Cristopher Sánchez; Chris Sale; Hunter Greene; Ben Brown; Tony Santillan | nan | nan | 0.531 | 0.300 | 2.719 | 0.182 | 7.000 |
-| pitcher | strike-thrower, misses bats, 4+ pitches | 42 | Garrett Crochet; Tarik Skubal; Joe Ryan; Shane Baz; Bryan Woo | nan | nan | 0.530 | 0.288 | 4.524 | 0.636 | 26.000 |
-| pitcher | strike-thrower, pitches to contact, 2-3 pitches | 28 | Lucas Giolito; Drew Rasmussen; Shota Imanaga; Tanner Gordon; Eduard Bazardo | nan | nan | 0.545 | 0.216 | 2.750 | 0.183 | 5.000 |
-| pitcher | strike-thrower, pitches to contact, 4+ pitches | 80 | Yusei Kikuchi; Tanner Bibee; Jake Irvin; Sandy Alcantara; Mitch Keller | nan | nan | 0.530 | 0.216 | 4.812 | 0.620 | 52.000 |
+| side | type | players | examples | examples_rule | players_both_seasons | same_type_share | mean_chase_rate | mean_zone_swing_rate | mean_zone_rate | mean_whiff_rate | mean_arsenal_size | mean_starter_share | starters |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| batter | chaser, passive in zone (high chase, low zone swing) | 50 | Luis Arráez; Nico Hoerner; José Altuve; Gavin Sheets; Otto Lopez | stable and clear | 33 | 0.576 | 0.313 | 0.637 | nan | nan | nan | nan | nan |
+| batter | free swinger (high chase, high zone swing) | 102 | Cal Raleigh; Julio Rodríguez; Ozzie Albies; Trea Turner; Salvador Pérez | stable and clear | 75 | 0.773 | 0.332 | 0.722 | nan | nan | nan | nan | nan |
+| batter | patient (low chase, low zone swing) | 103 | Geraldo Perdomo; Juan Soto; James Wood; Taylor Ward; Steven Kwan | stable and clear | 74 | 0.676 | 0.230 | 0.618 | nan | nan | nan | nan | nan |
+| batter | selective attacker (low chase, high zone swing) | 50 | Bryan Reynolds; Dansby Swanson; Miguel Vargas; George Springer; Kyle Tucker | stable and clear | 35 | 0.429 | 0.243 | 0.694 | nan | nan | nan | nan | nan |
+| pitcher | edge/out-of-zone, misses bats, 2-3 pitches | 38 | Jack Flaherty; Bryan Abreu; Devin Williams; Camilo Doval; Mason Miller | stable and clear | 20 | 0.500 | nan | nan | 0.474 | 0.323 | 2.763 | 0.137 | 5.000 |
+| pitcher | edge/out-of-zone, misses bats, 4+ pitches | 70 | Carlos Rodón; Hunter Brown; José Soriano; Jacob deGrom; Zack Wheeler | stable and clear | 43 | 0.535 | nan | nan | 0.480 | 0.292 | 4.471 | 0.555 | 38.000 |
+| pitcher | edge/out-of-zone, pitches to contact, any arsenal | 74 | Zac Gallen; Merrill Kelly; Clay Holmes; Eduardo Rodriguez; Chris Paddack | stable and clear | 51 | 0.471 | nan | nan | 0.493 | 0.225 | 4.811 | 0.678 | 51.000 |
+| pitcher | strike-thrower, misses bats, 2-3 pitches | 32 | Cade Smith; Abner Uribe; Enyel De Los Santos; Bryan Baker; Dylan Lee | stable and clear | 20 | 0.400 | nan | nan | 0.531 | 0.300 | 2.719 | 0.182 | 7.000 |
+| pitcher | strike-thrower, misses bats, 4+ pitches | 42 | Tarik Skubal; Jacob Misiorowski; Ian Seymour; Raisel Iglesias; Aroldis Chapman | stable and clear | 28 | 0.500 | nan | nan | 0.530 | 0.288 | 4.524 | 0.636 | 26.000 |
+| pitcher | strike-thrower, pitches to contact, 2-3 pitches | 28 | Eduard Bazardo; Tyler Rogers; Matt Svanson; Taylor Rogers; Tim Hill | stable and clear | 15 | 0.467 | nan | nan | 0.545 | 0.216 | 2.750 | 0.183 | 5.000 |
+| pitcher | strike-thrower, pitches to contact, 4+ pitches | 80 | Yusei Kikuchi; Tanner Bibee; Sandy Alcantara; Mitch Keller; Zack Littell | stable and clear | 49 | 0.735 | nan | nan | 0.530 | 0.216 | 4.812 | 0.620 | 52.000 |
+
+Type stability, 2025 -> 2026 (same rule, each season's own medians):
+
+| side | players | players_both_seasons | same_type_share | stable_and_clear | same_half_chase | same_half_zone_swing | same_half_zone | same_half_whiff |
+|---|---|---|---|---|---|---|---|---|
+| batter | 305 | 217 | 0.654 | 90 | 0.839 | 0.765 | nan | nan |
+| pitcher | 364 | 226 | 0.540 | 71 | nan | nan | 0.757 | 0.801 |
 
 | batter_type | pitcher_type | pitches | value_0_0 | value_0_0_p05 | value_0_0_p95 | eq_chase_w | obs_chase_w | batter_gain_per100 | pitcher_gain_per100 | actual_k_rate | actual_bb_rate |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -355,6 +457,10 @@ Bootstrap (games resampled):
 ### fig12_type_matchups
 
 ![fig12_type_matchups](outputs/figures/fig12_type_matchups.png)
+
+### fig13_reading
+
+![fig13_reading](outputs/figures/fig13_reading.png)
 
 ### fig1_payoff_heatmaps
 
