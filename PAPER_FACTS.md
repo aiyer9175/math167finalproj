@@ -45,6 +45,25 @@ Main model: 2025 regular season, about 704k pitches; batter take/swing x pitcher
   - Mario and Andrew's `full_game`, imported unchanged;
   - report P(swing | read zone) and P(swing | read chase) (Kuhn);
   - p and 1 - p give the same game.
+  - General form. Each count's 2x2 (batter's view; entries include the value of the next count; at two strikes they depend on the count's own value through the foul loop):
+
+    | | zone | chase |
+    |---|---|---|
+    | take | a | b |
+    | swing | c | d |
+
+    The 4x2 with a read right with probability p; rows are plans (action if the read says zone / action if it says chase):
+
+    | plan | vs zone | vs chase |
+    |---|---|---|
+    | take / take | a | b |
+    | take / swing | p·a + (1-p)·c | (1-p)·b + p·d |
+    | swing / take | p·c + (1-p)·a | (1-p)·d + p·b |
+    | swing / swing | c | d |
+
+  - Checks: at p = 0.5 the middle rows are 50/50 blends of take and swing, so the game reduces to the 2x2; at p = 1, swing / take is [c, b] (swing at every strike, take every ball); p -> 1 - p swaps the middle rows.
+  - The construction is linear in (a, b, c, d), so the foul loop is solved the same way as in the 2x2.
+  - Mario and Andrew's `full_game` orders rows swing-first (S, T); ours are take-first. Same math (`tests/test_site.py` checks it); take plan names from this table.
 
 ## B3. The 3-0 puzzle and the 3-ball counts (#32)
 
